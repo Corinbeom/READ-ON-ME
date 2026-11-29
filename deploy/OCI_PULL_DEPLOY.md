@@ -14,11 +14,12 @@ GitHub Actions가 검증한 Spring과 AI 이미지를 GHCR에 게시하면, OCI�
 
 웹은 OCI의 `/server-release.json`에서 필요한 서버 커밋이 확인된 뒤 게시됩니다. 앞서 게시한 서버 업데이트가 대기 중이면 웹 변경도 그 업데이트를 기다립니다. Pages의 `/release.json`에서 `commit`은 웹 커밋이고 `serverCommit`은 게시할 때 확인한 서버 커밋입니다. GitHub Actions의 수동 실행으로 현재 main의 서버 이미지를 다시 빌드할 수 있습니다. 베이스 이미지나 외부 의존성만 갱신할 때도 이 경로를 사용합니다.
 
-기존 OCI에 적용할 때는 첫 AI 단독 게시 전에 `/opt/readonme/pull-server-release.sh`를 이 버전으로 교체합니다. 교체 전 `.oci-deploy/in-progress`가 없는지 확인하고 기존 스크립트를 보관합니다. 설치 후 서비스가 사용하는 레지스트리 설정으로 `--check`를 실행합니다. 실행 중인 Spring의 컨테이너 ID와 시작 시각은 `docker inspect`로 배포 전후 대조할 수 있습니다.
+기존 OCI에 적용할 때는 첫 AI 단독 게시 전에 `/opt/readonme/pull-server-release.sh`를 이 버전으로 교체합니다. GitHub 병합은 OCI의 이 파일을 자동 갱신하지 않습니다. 교체 전 `.oci-deploy/in-progress`가 없는지 확인하고 기존 스크립트를 보관합니다. 설치 후 서비스가 사용하는 레지스트리 설정으로 `--check`를 실행합니다. 실행 중인 Spring의 컨테이너 ID와 시작 시각은 `docker inspect`로 배포 전후 대조할 수 있습니다.
 
 ## 장애와 복구
 
 - 새 이미지를 전송한 뒤 현재 데이터베이스를 `.oci-deploy/db-backup.dump`에 백업합니다. 배포가 시작되면 Spring 준비 상태를 확인한 뒤 AI를 시작합니다. 둘 다 실행되면 새 커밋을 공개합니다.
+- 갈피 릴리스도 바뀌면 AI의 `/api/ai/reviewed-release`를 내부에서 먼저 호출해 색인·정책 지문 검증이 끝날 때까지 기다립니다. 활성화 전의 일시적인 503은 재시도하고, 검증이 성공한 뒤에야 Spring의 공개 가용성 검사를 통과시킵니다. 새 코퍼스의 첫 검증은 캐시가 비어 있어 일반 호출 제한보다 오래 걸릴 수 있습니다.
 - 준비 상태 검사에 실패하면 백업한 이미지 조합으로 복구합니다. AI 단독 변경은 복구할 때도 실행 중인 Spring을 유지합니다. 이전 스키마와 호환 여부가 중요한 변경은 배포 전에 확인합니다. DB 백업을 이용한 복원은 별도로 판단해 실행합니다.
 - 변경 도중 서비스가 중단되면 다음 실행에서 이전 이미지를 복원합니다. 실패한 동일 게시 시도는 반복 적용하지 않습니다. 원인을 해결한 뒤 실패한 서버 게시 실행이 현재 main이면 전체 작업을 재실행합니다. CI는 기존 다이제스트 두 개를 새 시도 번호로 다시 게시합니다. 후속 웹 변경이 이전 서버를 기다리는 상황이면 현재 main에서 Validation을 수동 실행해 서버를 재게시합니다. 이 경우 같은 main의 push 실행 전체를 다시 실행해 웹이 새 서버 커밋을 확인하게 합니다.
 - 상태는 `journalctl -u readonme-pull-deploy.service`와 `/server-release.json`에서 확인합니다. 자동 적용 후 운영 중인 버전으로 Compose 명령을 실행할 때는 `-f compose.beta.yml -f .oci-deploy/active.yml`을 함께 지정합니다. 런타임 볼륨은 기존 프로젝트를 계속 사용합니다.

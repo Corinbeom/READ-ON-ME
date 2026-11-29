@@ -65,6 +65,21 @@ elif args[0] == "exec":
             print(f"X-Readonme-AI-Route: {target}")
         else:
             print('{"data":true}')
+    elif args[2] == "python" and args[3] == "-c" and "reviewed-release" in args[4]:
+        failures = int(Path("warm-failures").read_text()) if Path("warm-failures").exists() else int(os.getenv("WARM_FAILURES", "0"))
+        if not Path("warm-failures").exists() and failures:
+            Path("warm-failures").write_text(str(failures))
+        if failures:
+            Path("warm-failures").write_text(str(failures - 1))
+            sys.exit(1)
+        if os.getenv("FAIL_STANDBY") and args[1] == "standby":
+            sys.exit(2)
+        if os.getenv("FAIL_CANONICAL") and args[1] == "ai" and images["ai"] == os.environ["LABELS"].split()[2]:
+            sys.exit(2)
+        if os.getenv("WRONG_WARM_RELEASE"):
+            print(json.dumps({"release": "e" * 64}))
+        else:
+            print(json.dumps({"release": args[-1]}))
     elif os.getenv("FAIL_STANDBY") and args[1] == "standby":
         sys.exit(2)
     elif os.getenv("FAIL_CANONICAL") and args[1] == "ai" and images["ai"] == os.environ["LABELS"].split()[2]:
@@ -155,6 +170,19 @@ class PullServerReleaseTest(unittest.TestCase):
         self.assertTrue((self.root / ".oci-deploy/db-backup.dump").is_file())
         self.assertEqual(self.mutations(), [("stop", "backend"), ("stop", "ai"), ("up", "backend"), ("up", "ai")])
         self.assertEqual((self.root / "drain-events").read_text().splitlines(), ["pause", "resume"])
+
+    def test_waits_for_ai_release_verification_before_spring_availability(self):
+        (self.root / "warm-failures").write_text("2")
+        result = self.deploy()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        calls = [json.loads(line) for line in (self.root / "calls.jsonl").read_text().splitlines()]
+        warm_indexes = [i for i, args in enumerate(calls)
+                        if len(args) > 4 and args[2:4] == ["python", "-c"] and "reviewed-release" in args[4]]
+        spring = next(i for i, args in enumerate(calls)
+                      if args[0] == "exec" and args[2] == "curl"
+                      and any("/api/ai/availability" in value for value in args))
+        self.assertGreaterEqual(len(warm_indexes), 3)
+        self.assertLess(warm_indexes[-1], spring)
 
     def test_unhealthy_ai_rolls_back_and_skips_the_same_attempt(self):
         result = self.deploy(FAIL_AI="1")

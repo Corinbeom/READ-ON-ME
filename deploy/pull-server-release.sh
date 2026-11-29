@@ -111,6 +111,35 @@ spring_ai_ready() {
         python3 -c 'import json, sys; sys.exit(0 if json.load(sys.stdin).get("data") is bool(sys.argv[1]) else 1)' "$release"
 }
 
+reviewed_ai_ready() {
+    local ai release
+    ai=$("${base[@]}" ps -q ai) || return 1
+    [[ -n $ai ]] || return 1
+    release=$(docker exec "$ai" printenv GALPI_REVIEWED_RELEASE) || return 1
+    [[ -z $release ]] && return 0
+    [[ $release =~ ^[0-9a-f]{64}$ ]] || return 1
+    docker exec "$ai" python -c '
+import json, os, sys
+from urllib.request import Request, urlopen
+from urllib.error import HTTPError, URLError
+
+expected = sys.argv[1]
+if os.getenv("GALPI_REVIEWED_RELEASE", "") != expected:
+    sys.exit(2)
+request = Request("http://127.0.0.1:8000/api/ai/reviewed-release",
+                  headers={"X-Internal-Token": os.environ["INTERNAL_API_TOKEN"]})
+try:
+    with urlopen(request, timeout=540) as response:
+        body = json.load(response)
+        sys.exit(0 if body.get("release") == expected else 2)
+except HTTPError as error:
+    # The corpus switch may still be in progress; retry until it is active.
+    sys.exit(1 if error.code == 503 else 2)
+except (URLError, TimeoutError):
+    sys.exit(1)
+' "$release"
+}
+
 apply_images() {
     local override=$1 target_spring=$2 target_ai=$3 running_spring backend wanted current restart=false
     local compose=( "${base[@]}" -f "$override" )
@@ -140,6 +169,7 @@ apply_images() {
     wait_for_health 24 "${compose[@]}" exec -T ai python -c "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=3).close()" || return 1
     [[ "$(container_image backend)" == "$target_spring" && "$(container_image ai)" == "$target_ai" ]] || return 1
     if [[ $(cat "$state/in-progress") == drained ]]; then
+        wait_for_health 60 reviewed_ai_ready || return 1
         wait_for_health 12 spring_ai_ready "$override" || return 1
     fi
     return 0
