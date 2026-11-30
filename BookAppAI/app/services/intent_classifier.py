@@ -110,6 +110,12 @@ PRACTICAL_FORM_TERMS = ("방법", "가이드", "실전", "입문", "기초", "�
 STORY_FORM_TERMS = ("이야기", "스토리", "서사", "동화", "소설", "회고록", "실화")
 # In a reader's discussion request, 이야기 describes an activity, not the book's form.
 READER_DISCUSSION = re.compile(r"이야기(?:를)?\s*(?:하고|해\s*보고|나누고)\s*싶")
+# A simile ("이야기처럼 읽을") or a story the reader writes down is not a request for fiction.
+NOT_STORY_FORM = re.compile(
+    r"이야기\s*(?:처럼|같이)|이야기(?:를)?\s*(?:같이\s*|함께\s*)?(?:책으로\s*|글로\s*)?(?:남기|쓰|써|기록)"
+)
+# "배우며 살아가는 이웃" describes someone else's life, not what the reader wants to learn.
+NOT_PRACTICAL_FORM = re.compile(r"배우(?:며|면서)\s*(?:살|사는|지내|자라|성장)")
 CONVERSATION_EXAMPLES = re.compile(r"(?<![가-힣])대화(?:의)?\s*(?:예시|사례)")
 
 CONSTRAINT_KEYWORDS = ["최근", "신간", "짧은", "두꺼운", "한국", "번역", "입문", "심화"]
@@ -169,8 +175,9 @@ class IntentAnalyzer:
         elif focus_author:
             query_type = "author"
 
-        form_query = READER_DISCUSSION.sub("", lower)
-        if any(term in lower for term in PRACTICAL_FORM_TERMS):
+        form_query = NOT_STORY_FORM.sub("", READER_DISCUSSION.sub("", lower))
+        practical_query = NOT_PRACTICAL_FORM.sub("", lower)
+        if any(term in practical_query for term in PRACTICAL_FORM_TERMS):
             requested_form = "PRACTICAL"
         elif any(term in form_query for term in STORY_FORM_TERMS) or (
             query_type in {"mood", "author_similar"} and not genre
