@@ -14,11 +14,17 @@ from app.services.search_timing import measure_search_db
 from app.services import corpus_ingestion
 from app.services.release_status import confirm_release_status
 from app.services.reviewed_corpus import search_reviewed, read_inputs
-from app.services.reviewed_release import configured_release, require_release, verified_index
+from app.services.reviewed_release import configured_release, verified_index
 from app.security import require_internal_token
 from app.schemas import KeywordRequest, SingleBookRequest, AiSearchRequest, HomePicksRequest, ReadingTagsRequest, ReadingKeywordPicksRequest
 
 router = APIRouter()
+
+
+async def released_books(db, release):
+    """Books of the verified release; call inside a REPEATABLE READ transaction."""
+    index = await verified_index(db, release)
+    return {isbn: (edition.fields, edition.tags) for isbn, edition in index.items()}
 # --- Endpoints ---
 
 @router.post("/api/books/fetch-and-filter", status_code=202, dependencies=[Depends(require_internal_token), Depends(require_verified_corpus)])
@@ -71,16 +77,18 @@ async def reviewed_detail(isbn: str, x_reviewed_release: str = Header(), release
                           db: AsyncSession = Depends(get_db)):
     if release != x_reviewed_release:
         raise HTTPException(status_code=503, detail="AI_SEARCH_MAINTENANCE")
-    await require_release(db, release)
     from sqlalchemy import text
     from app.corpus_policy import EMBEDDING_USES
     from app.services.embedding_backend import GEMINI_EMBEDDING_MODEL
 
-    fields, version = await read_inputs(db, isbn, EMBEDDING_USES)
-    indexed = await db.scalar(text("""
-        SELECT 1 FROM corpus_derived_artifacts WHERE isbn=:isbn AND input_version=:version
-        AND kind='embedding' AND model_version=:model
-    """), {"isbn": isbn, "version": version, "model": GEMINI_EMBEDDING_MODEL})
+    async with db.begin():
+        await db.execute(text("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ"))
+        await verified_index(db, release)
+        fields, version = await read_inputs(db, isbn, EMBEDDING_USES)
+        indexed = await db.scalar(text("""
+            SELECT 1 FROM corpus_derived_artifacts WHERE isbn=:isbn AND input_version=:version
+            AND kind='embedding' AND model_version=:model
+        """), {"isbn": isbn, "version": version, "model": GEMINI_EMBEDDING_MODEL})
     if not indexed:
         raise HTTPException(status_code=404, detail="No reviewed detail")
     return {"isbn13": isbn, **fields}
@@ -156,7 +164,7 @@ async def keyword_books(x_reviewed_release: str | None = Header(default=None)):
     async with database.async_session() as db, db.begin():
         from sqlalchemy import text
         await db.execute(text("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ"))
-        return await require_release(db, x_reviewed_release)
+        return await released_books(db, x_reviewed_release)
 
 
 @router.post("/api/user/reading-tags", dependencies=[Depends(require_internal_token)])
@@ -183,6 +191,6 @@ async def get_home_picks(request: HomePicksRequest, x_reviewed_release: str = He
     from sqlalchemy import text
     async with db.begin():
         await db.execute(text("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ"))
-        books = await require_release(db, release)
+        books = await released_books(db, release)
         shelf = await shelf_keywords(db, request.reading, 12, enqueue_missing=False)
         return home_picks(books, shelf["keywords"], set(request.owned) | set(request.reading), request.peers)

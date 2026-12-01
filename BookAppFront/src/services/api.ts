@@ -326,7 +326,6 @@ export const bookApi = {
 
   getBookDetail: (isbn: string, signal?: AbortSignal, options?: Pick<LocalRequestOptions, 'handleErrorLocally'>) =>
     api.get(`/api/books/detail/${isbn}`, { signal, ...options }),
-  getPopularBooks: () => api.get('/api/books/popular'),
   test: () => api.get('/api/books/test'),
 
   getBookEditions: (isbn: string) => api.get(`/api/books/${isbn}/editions`),

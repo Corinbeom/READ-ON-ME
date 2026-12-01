@@ -142,34 +142,6 @@ public class BookService {
                 .collect(Collectors.toList());
     }
 
-    // 인기 도서 조회 — 매 요청마다 COUNT 집계를 피하기 위해 1시간 캐시
-    @Cacheable(value = "popularBooksCache", key = "'catalog-v2:' + #limit", condition = "@galpiAvailability.release() == ''")
-    public List<Book> getPopularBooks(int limit) {
-        List<Object[]> raw = userBookStatusRepository.findPopularBooksByStatuses(
-                List.of(ReadingStatus.READING, ReadingStatus.COMPLETED)
-        );
-        if (raw.isEmpty()) {
-            return bookRepository.findTopNByOrderByCreatedAtDesc(limit).stream().map(this::forDisplay).toList();
-        }
-
-        LinkedHashMap<Long, Long> orderedIds = new LinkedHashMap<>();
-        for (Object[] row : raw) {
-            Long bookId = ((Number) row[0]).longValue();
-            Long count = ((Number) row[1]).longValue();
-            orderedIds.put(bookId, count);
-            if (orderedIds.size() >= limit) break;
-        }
-
-        List<Book> books = bookRepository.findAllById(orderedIds.keySet());
-        Map<Long, Book> bookById = books.stream().collect(Collectors.toMap(Book::getId, b -> b));
-
-        return orderedIds.keySet().stream()
-                .map(bookById::get)
-                .filter(java.util.Objects::nonNull)
-                .map(this::forDisplay)
-                .collect(Collectors.toList());
-    }
-
     public List<Book> getBooksByIds(List<Long> ids) {
         return bookRepository.findAllById(ids).stream().map(this::forDisplay).toList();
     }

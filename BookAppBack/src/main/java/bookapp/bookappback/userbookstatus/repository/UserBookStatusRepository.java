@@ -44,13 +44,4 @@ public interface UserBookStatusRepository extends JpaRepository<UserBookStatus, 
     @Modifying
     @Query("DELETE FROM UserBookStatus entry WHERE entry.user.id = :userId AND entry.book.id = :bookId")
     void removeLibraryEntry(@Param("userId") Long userId, @Param("bookId") Long bookId);
-
-    @Query("""
-            SELECT ubs.book.id, COUNT(ubs.id) as popularity
-            FROM UserBookStatus ubs
-            WHERE ubs.status IN :statuses
-            GROUP BY ubs.book.id
-            ORDER BY popularity DESC
-            """)
-    List<Object[]> findPopularBooksByStatuses(@Param("statuses") List<ReadingStatus> statuses);
 }
