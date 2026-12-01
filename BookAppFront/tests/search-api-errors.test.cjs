@@ -20,6 +20,7 @@ function loadApi() {
       if (name.endsWith('readingStatus')) return { ReadingStatus: {} };
       if (name.endsWith('/alert')) return { default: (...args) => alerts.push(args) };
       if (name.endsWith('apiErrorHandler')) return { handleApiError: () => 'API failure' };
+      if (name.endsWith('sessionRefresh')) return { createSessionRefresher: () => async () => ({ status: 'invalid' }) };
       throw new Error(`Unexpected import ${name}`);
     },
   };

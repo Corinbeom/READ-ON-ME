@@ -13,6 +13,7 @@ public class JwtConfig {
     
     private String secret = "";
     private Long expiration = 86400000L; // 24시간
+    private Long refreshExpirationDays = 30L;
 
     // Default constructor
     public JwtConfig() {}
@@ -30,12 +31,13 @@ public class JwtConfig {
         if (o == null || getClass() != o.getClass()) return false;
         JwtConfig jwtConfig = (JwtConfig) o;
         return java.util.Objects.equals(secret, jwtConfig.secret) &&
-               java.util.Objects.equals(expiration, jwtConfig.expiration);
+               java.util.Objects.equals(expiration, jwtConfig.expiration) &&
+               java.util.Objects.equals(refreshExpirationDays, jwtConfig.refreshExpirationDays);
     }
 
     @Override
     public int hashCode() {
-        return java.util.Objects.hash(secret, expiration);
+        return java.util.Objects.hash(secret, expiration, refreshExpirationDays);
     }
 
     @Override
@@ -43,6 +45,7 @@ public class JwtConfig {
         return "JwtConfig{" +
                 "secret='[PROTECTED]'" +
                 ", expiration=" + expiration +
+                ", refreshExpirationDays=" + refreshExpirationDays +
                 '}';
     }
 }

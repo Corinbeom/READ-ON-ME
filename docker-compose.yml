@@ -51,6 +51,7 @@ services:
       CORS_URL: ${CORS_URL}
       JWT_SECRET: ${JWT_SECRET}
       JWT_EXPIRED: ${JWT_EXPIRED:-3600000}
+      JWT_REFRESH_DAYS: ${JWT_REFRESH_DAYS:-30}
 
       # JVM 메모리 튜닝(중요)
       JAVA_OPTS: "-XX:MaxRAMPercentage=60 -XX:InitialRAMPercentage=20 -Dfile.encoding=UTF-8"

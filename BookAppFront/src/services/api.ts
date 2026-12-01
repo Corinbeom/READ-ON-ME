@@ -1,5 +1,5 @@
 // BookAppFront/src/services/api.ts
-import axios, { AxiosError, isCancel } from 'axios';
+import axios, { AxiosError, InternalAxiosRequestConfig, isCancel } from 'axios';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Platform } from 'react-native';
 import Constants from 'expo-constants';
@@ -8,6 +8,7 @@ import type { HomeRecommendations } from '../types/homeRecommendations';
 import type { BookDto } from '../types/BookDto';
 import type { AiSearchTiming } from '../utils/aiSearchTiming';
 import type { KakaoExchange, KakaoStart } from '../utils/kakaoLogin';
+import { createSessionRefresher } from '../utils/sessionRefresh';
 import type { FeedbackCategory, FeedbackStatus, RecommendationRating } from '../utils/feedback';
 import customAlert from '../utils/alert'; // 이미 있는 Alert 유틸
 import { handleApiError } from '../utils/apiErrorHandler'; // 아래에 따로 만들 파일
@@ -65,6 +66,8 @@ const galpiAvailabilityPath = '/api/ai/availability';
 const dailyChoicesPath = '/api/books/daily-choices';
 const readingKeywordPicksPath = '/api/books/reading-keyword-picks';
 const kakaoAuthPath = '/api/users/kakao/';
+const tokenRefreshPath = '/api/users/token/refresh';
+const signOutPath = '/api/users/signout';
 const feedbackPath = '/api/feedback';
 const operationsPath = '/api/operations';
 
@@ -78,6 +81,8 @@ api.interceptors.request.use(async (config) => {
     '/api/users/signin',
     '/api/users/signup',
     kakaoAuthPath,
+    tokenRefreshPath,
+    signOutPath,
     feedbackPath,
   ];
   
@@ -103,6 +108,8 @@ const silentPaths = [
   '/api/users/signin',
   '/api/users/signup',
   kakaoAuthPath,
+  tokenRefreshPath,
+  signOutPath,
   feedbackPath,
   operationsPath,
 ];
@@ -163,16 +170,44 @@ export function observeSessionExpiry(listener: (token: string) => void) {
   return () => { if (onExpiredSession === listener) onExpiredSession = undefined; };
 }
 
+let onSessionRefreshed: ((token: string) => void) | undefined;
+
+export function observeSessionRefresh(listener: (token: string) => void) {
+  onSessionRefreshed = listener;
+  return () => { if (onSessionRefreshed === listener) onSessionRefreshed = undefined; };
+}
+
+export const refreshSession = createSessionRefresher({
+  storage: AsyncStorage,
+  // A bare request keeps the response interceptor from refreshing recursively.
+  exchange: async (refreshToken) => (await axios.post(`${API_BASE_URL}${tokenRefreshPath}`, { refresh_token: refreshToken }, {
+    timeout: 15000,
+    headers: { 'Content-Type': 'application/json' },
+  })).data?.data,
+  statusOf: (error) => (error as AxiosError).response?.status,
+  onRefreshed: (token) => onSessionRefreshed?.(token),
+});
+
 // ✅ 전역 인터셉터 — 모든 API 오류를 한 곳에서 처리
 api.interceptors.response.use(
   (response) => response,
-  (error: AxiosError) => {
+  async (error: AxiosError) => {
     if (isCancel(error)) return Promise.reject(error);
     const url = error.config?.url ?? '';
     const bearer = error.config?.headers?.Authorization;
     const body = error.response?.data as { code?: string } | undefined;
     if (error.response?.status === 401 && body?.code === 'SESSION_EXPIRED' &&
         typeof bearer === 'string' && bearer.startsWith('Bearer ')) {
+      const config = error.config as (InternalAxiosRequestConfig & { sessionRetried?: boolean }) | undefined;
+      if (config && !config.sessionRetried) {
+        const refreshed = await refreshSession();
+        if (refreshed.status === 'refreshed') {
+          config.sessionRetried = true;
+          config.headers.Authorization = `Bearer ${refreshed.token}`;
+          return api.request(config);
+        }
+        if (refreshed.status === 'unavailable') return Promise.reject(error);
+      }
       onExpiredSession?.(bearer.slice(7));
       return Promise.reject(error);
     }
@@ -203,6 +238,9 @@ export const authApi = {
 
   exchangeKakao: (data: KakaoExchange) =>
     api.post(kakaoAuthPath + 'exchange', data, { timeout: 15000 }),
+
+  signOut: (refreshToken: string) =>
+    api.post(signOutPath, { refresh_token: refreshToken }),
 
   getProfile: (token: string) =>
     api.get('/api/users/profile', {

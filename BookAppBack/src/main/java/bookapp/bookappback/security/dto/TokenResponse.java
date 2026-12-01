@@ -20,6 +20,12 @@ public class TokenResponse {
     
     private UserResponse user;
 
+    @JsonProperty("refresh_token")
+    private String refreshToken;
+
+    @JsonProperty("refresh_expires_in")
+    private Long refreshExpiresIn;
+
     // Default constructor
     public TokenResponse() {}
 
@@ -47,12 +53,14 @@ public class TokenResponse {
         return java.util.Objects.equals(accessToken, that.accessToken) &&
                java.util.Objects.equals(tokenType, that.tokenType) &&
                java.util.Objects.equals(expiresIn, that.expiresIn) &&
-               java.util.Objects.equals(user, that.user);
+               java.util.Objects.equals(user, that.user) &&
+               java.util.Objects.equals(refreshToken, that.refreshToken) &&
+               java.util.Objects.equals(refreshExpiresIn, that.refreshExpiresIn);
     }
 
     @Override
     public int hashCode() {
-        return java.util.Objects.hash(accessToken, tokenType, expiresIn, user);
+        return java.util.Objects.hash(accessToken, tokenType, expiresIn, user, refreshToken, refreshExpiresIn);
     }
 
     @Override
@@ -61,6 +69,8 @@ public class TokenResponse {
                 "accessToken='[PROTECTED]'" +
                 ", tokenType='" + tokenType + '\'' +
                 ", expiresIn=" + expiresIn +
+                ", refreshToken='[PROTECTED]'" +
+                ", refreshExpiresIn=" + refreshExpiresIn +
                 ", user=" + user +
                 '}';
     }

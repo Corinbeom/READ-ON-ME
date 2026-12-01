@@ -35,12 +35,17 @@ class UserServiceTest {
     @Mock
     private JwtUtil jwtUtil;
 
+    @Mock
+    private RefreshTokenService refreshTokens;
+
     @InjectMocks
     private UserService userService;
 
     @BeforeEach
     void setUp() {
         MockitoAnnotations.openMocks(this);
+        when(refreshTokens.issue(anyLong())).thenAnswer(call ->
+                new RefreshTokenService.Issued("refresh-" + call.getArgument(0), call.getArgument(0), 2592000L));
     }
 
     // ✅ 회원가입 성공 케이스
@@ -103,7 +108,48 @@ class UserServiceTest {
         when(jwtUtil.generateToken(anyLong(), eq(user.getEmail()))).thenReturn("fake.jwt.token");
         when(jwtUtil.getExpirationTimeInSeconds()).thenReturn(3600L);
 
-        assertDoesNotThrow(() -> userService.signIn(request));
+        var response = assertDoesNotThrow(() -> userService.signIn(request));
+        assertEquals("fake.jwt.token", response.getAccessToken());
+        assertEquals("refresh-10", response.getRefreshToken());
+        assertEquals(2592000L, response.getRefreshExpiresIn());
+    }
+
+    @Test
+    @DisplayName("로그인 연장 - 교체된 갱신 토큰으로 새 접근 토큰 발급")
+    void refresh_issuesAccessTokenForRotatedRefreshToken() {
+        User user = new User("test@example.com", "encodedPassword", "nickname", null, null);
+        user.setId(10L);
+        when(refreshTokens.rotate("old")).thenReturn(new RefreshTokenService.Issued("new", 10L, 2592000L));
+        when(userRepository.findById(10L)).thenReturn(Optional.of(user));
+        when(jwtUtil.generateToken(10L, "test@example.com")).thenReturn("next.jwt");
+
+        var response = userService.refresh("old");
+
+        assertEquals("next.jwt", response.getAccessToken());
+        assertEquals("new", response.getRefreshToken());
+    }
+
+    @Test
+    @DisplayName("비밀번호 변경 - 모든 기기의 갱신 토큰 무효화")
+    void changePassword_revokesEveryRefreshToken() {
+        User user = new User("test@example.com", "encodedPassword", "nickname", null, null);
+        user.setId(10L);
+        when(userRepository.findById(10L)).thenReturn(Optional.of(user));
+        when(passwordEncoder.matches("old", "encodedPassword")).thenReturn(true);
+        when(passwordEncoder.encode("new-password")).thenReturn("encodedNew");
+
+        userService.changePassword(10L, new bookapp.bookappback.security.dto.ChangePasswordRequest("old", "new-password"));
+
+        verify(refreshTokens).revokeAll(10L);
+    }
+
+    @Test
+    @DisplayName("로그아웃 - 갱신 토큰이 없거나 잘못돼도 성공")
+    void signOut_toleratesMissingOrInvalidRefreshToken() {
+        doThrow(new UserExceptions.InvalidRefreshTokenException()).when(refreshTokens).revoke("bad");
+        assertDoesNotThrow(() -> userService.signOut(null));
+        assertDoesNotThrow(() -> userService.signOut("bad"));
+        verify(refreshTokens).revoke("bad");
     }
 
     @Test

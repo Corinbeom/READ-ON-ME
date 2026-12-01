@@ -39,4 +39,10 @@ public class UserExceptions {
             super(HttpStatus.NOT_FOUND, "EMAIL_NOT_FOUND", "이메일을 찾을 수 없습니다. EMAIL=" + email);
         }
     }
+
+    public static class InvalidRefreshTokenException extends AppException {
+        public InvalidRefreshTokenException() {
+            super(HttpStatus.UNAUTHORIZED, "REFRESH_INVALID", "로그인 세션이 만료되었어요. 다시 로그인해주세요.");
+        }
+    }
 }

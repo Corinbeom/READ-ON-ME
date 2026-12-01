@@ -24,6 +24,7 @@ AI 코퍼스 수집의 `CORPUS_SIMILARITY_THRESHOLD` 기본값은 `0.45`입니�
 
 - **JWT_SECRET**: JWT 서명 키 (기본값은 예시이므로 반드시 변경 권장)
 - **JWT_EXPIRED**: JWT 만료(ms)
+- **JWT_REFRESH_DAYS**: 갱신 토큰 수명(일). 기본값 `30`. 접근 토큰이 만료되면 앱이 이 토큰으로 새 접근 토큰을 받아 로그인을 유지합니다.
 - **CORS_URL**: 허용할 Origin (예: `http://localhost:8081`)
 
 ### DB/Redis (기본값 제공됨)
