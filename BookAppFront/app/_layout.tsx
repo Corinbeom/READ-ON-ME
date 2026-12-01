@@ -19,7 +19,7 @@ import { SCREEN_LAYOUT } from '@/src/styles/screenLayout';
 import { Typography } from '@/src/styles/designTokens';
 import { getProfile, setToken, logout } from '@/src/store/authSlice';
 
-import { observeSessionExpiry } from '@/src/services/api';
+import { observeSessionExpiry, observeSessionRefresh, refreshSession } from '@/src/services/api';
 import { authReturnParams } from '@/src/utils/aiSearchEntry';
 import { sessionExpiresAt } from '@/src/utils/sessionExpiry';
 import customAlert from '@/src/utils/alert';
@@ -27,6 +27,10 @@ import customAlert from '@/src/utils/alert';
 function HomeHeaderButton() {
   return <AppButton title="홈으로" variant="ghost" onPress={() => router.replace('/')} />;
 }
+
+// Renew a little before expiry so requests in flight never meet an expired access token.
+const REFRESH_AHEAD_MS = 5 * 60 * 1000;
+const REFRESH_RETRY_MS = 30000;
 
 function SessionRestorer() {
   const dispatch = useDispatch<AppDispatch>();
@@ -52,6 +56,9 @@ function SessionRestorer() {
   }, [dispatch]);
 
   useEffect(() => observeSessionExpiry(expire), [expire]);
+  useEffect(() => observeSessionRefresh(next => {
+    if (store.getState().auth.token !== next) dispatch(setToken(next));
+  }), [dispatch]);
   useEffect(() => {
     let active = true;
     void AsyncStorage.getItem('accessToken').then(saved => {
@@ -64,19 +71,31 @@ function SessionRestorer() {
     if (!token) return;
     const end = sessionExpiresAt(token);
     if (end === null) return;
+    let active = true;
     let timer: ReturnType<typeof setTimeout>;
     const check = () => {
       clearTimeout(timer);
-      const remaining = end - Date.now();
-      if (remaining <= 0) {
-        if (AppState.currentState !== 'background' && AppState.currentState !== 'inactive') expire(token);
-      } else {
-        timer = setTimeout(check, Math.min(remaining, 2147483647));
+      const wait = end - REFRESH_AHEAD_MS - Date.now();
+      if (wait > 0) {
+        timer = setTimeout(check, Math.min(wait, 2147483647));
+        return;
       }
+      if (AppState.currentState === 'background' || AppState.currentState === 'inactive') return;
+      void refreshSession().then(result => {
+        if (!active || store.getState().auth.token !== token) return;
+        if (result.status === 'unavailable') {
+          timer = setTimeout(check, REFRESH_RETRY_MS);
+        } else if (result.status === 'invalid') {
+          // Sessions from before refresh tokens keep working until their access token expires.
+          const left = end - Date.now();
+          if (left <= 0) expire(token);
+          else timer = setTimeout(() => expire(token), Math.min(left, 2147483647));
+        }
+      });
     };
     check();
     const sub = AppState.addEventListener('change', state => { if (state === 'active') check(); });
-    return () => { clearTimeout(timer); sub.remove(); };
+    return () => { active = false; clearTimeout(timer); sub.remove(); };
   }, [token, expire]);
 
   useEffect(() => {
@@ -86,8 +105,14 @@ function SessionRestorer() {
     const restore = async () => {
       const result = await dispatch(getProfile(token));
       if (!active || store.getState().auth.token !== token || !getProfile.rejected.match(result)) return;
-      if (result.payload === 401 || result.payload === 403) expire(token);
-      else timer = setTimeout(restore, 30000);
+      if (result.payload !== 401 && result.payload !== 403) {
+        timer = setTimeout(restore, REFRESH_RETRY_MS);
+        return;
+      }
+      const refreshed = await refreshSession();
+      if (!active || store.getState().auth.token !== token) return;
+      if (refreshed.status === 'invalid') expire(token);
+      else if (refreshed.status === 'unavailable') timer = setTimeout(restore, REFRESH_RETRY_MS);
     };
     void restore();
     return () => { active = false; clearTimeout(timer); };

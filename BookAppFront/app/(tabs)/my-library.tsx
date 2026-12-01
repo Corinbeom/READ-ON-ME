@@ -19,7 +19,7 @@ import BookCover from '@/components/BookCover';
 import { libraryBookCount, type UserLibrary } from '@/src/utils/libraryOverview';
 import customAlert from '@/src/utils/alert';
 import type { AppDispatch, RootState } from '@/src/store';
-import { logout } from '@/src/store/authSlice';
+import { signOut } from '@/src/store/authSlice';
 import { markAllNotificationsAsRead, markNotificationAsRead } from '@/src/store/notificationSlice';
 import type { BookDto } from '@/src/types/BookDto';
 import type { Review } from '@/src/types/review';
@@ -55,7 +55,7 @@ export default function MyLibraryScreen() {
 
   const handleLogout = () => customAlert('로그아웃', '정말로 로그아웃 하시겠습니까?', [
     { text: '취소', style: 'cancel' },
-    { text: '로그아웃', style: 'destructive', onPress: () => { dispatch(logout()); router.replace('/(tabs)'); } },
+    { text: '로그아웃', style: 'destructive', onPress: () => { void dispatch(signOut()); router.replace('/(tabs)'); } },
   ]);
   const openBookListModal = (title: string, status: ReadingStatus) => setList({ title, status });
   const openReviewListModal = () => setList({ title: '내가 쓴 리뷰' });

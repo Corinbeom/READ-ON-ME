@@ -67,6 +67,7 @@ public class SecurityConfig {
                             return new AuthorizationDecision(current.isAuthenticated() && operationsAccess.allows(current.getPrincipal()));
                         })
                         .requestMatchers("/api/users/signup", "/api/users/signin").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/users/token/refresh", "/api/users/signout").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/users/kakao/start", "/api/users/kakao/exchange").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/feedback").permitAll()
                         .requestMatchers("/api/books/search", "/api/books/detail/**", "/api/books/popular/naru", "/api/books/*/editions", "/api/books/test", "/api/books/details").permitAll() // 책 조회는 인증 없이 허용

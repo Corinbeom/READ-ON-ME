@@ -21,6 +21,7 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
@@ -31,6 +32,7 @@ public class UserService implements UserDetailsService {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
     private final JwtUtil jwtUtil;
+    private final RefreshTokenService refreshTokens;
 
     @Override
     @Transactional(readOnly = true)
@@ -81,7 +83,6 @@ public class UserService implements UserDetailsService {
         );
     }
 
-    @Transactional(readOnly = true)
     public TokenResponse signIn(SignInRequest request) {
         User user = userRepository.findByEmail(request.getEmail())
                 .orElseThrow(UserExceptions.InvalidLoginException::new);
@@ -118,8 +119,34 @@ public class UserService implements UserDetailsService {
     }
 
     private TokenResponse issueToken(User user) {
+        return withAccessToken(user, refreshTokens.issue(user.getId()));
+    }
+
+    // Rotation and its token are committed by RefreshTokenService before the access token is signed.
+    @Transactional(propagation = Propagation.NOT_SUPPORTED)
+    public TokenResponse refresh(String refreshToken) {
+        RefreshTokenService.Issued rotated = refreshTokens.rotate(refreshToken);
+        User user = userRepository.findById(rotated.userId())
+                .orElseThrow(UserExceptions.InvalidRefreshTokenException::new);
+        return withAccessToken(user, rotated);
+    }
+
+    @Transactional(propagation = Propagation.NOT_SUPPORTED)
+    public void signOut(String refreshToken) {
+        if (refreshToken == null || refreshToken.isBlank()) return;
+        try {
+            refreshTokens.revoke(refreshToken);
+        } catch (UserExceptions.InvalidRefreshTokenException ignored) {
+            // Signing out succeeds even when the client holds no usable refresh token.
+        }
+    }
+
+    private TokenResponse withAccessToken(User user, RefreshTokenService.Issued refresh) {
         String token = jwtUtil.generateToken(user.getId(), new UserDetailsImpl(user).getUsername());
-        return new TokenResponse(token, jwtUtil.getExpirationTimeInSeconds(), toResponse(user));
+        TokenResponse response = new TokenResponse(token, jwtUtil.getExpirationTimeInSeconds(), toResponse(user));
+        response.setRefreshToken(refresh.token());
+        response.setRefreshExpiresIn(refresh.expiresInSeconds());
+        return response;
     }
 
     private UserResponse toResponse(User user) {
@@ -180,5 +207,6 @@ public class UserService implements UserDetailsService {
 
         user.setPassword(passwordEncoder.encode(request.getNewPassword()));
         userRepository.save(user);
+        refreshTokens.revokeAll(userId);
     }
 }

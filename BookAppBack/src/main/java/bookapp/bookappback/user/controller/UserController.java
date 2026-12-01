@@ -54,6 +54,21 @@ public class UserController {
         return ResponseEntity.ok(new ApiResponse<>(true, "로그인 성공", tokenResponse));
     }
 
+    public record RefreshRequest(@com.fasterxml.jackson.annotation.JsonProperty("refresh_token") @Size(max = 200) String refreshToken) {}
+
+    @PostMapping("/token/refresh")
+    @Operation(summary = "로그인 연장", description = "갱신 토큰을 새 갱신 토큰과 접근 토큰으로 교체합니다.")
+    public ResponseEntity<ApiResponse<TokenResponse>> refresh(@Valid @RequestBody RefreshRequest request) {
+        return ResponseEntity.ok(new ApiResponse<>(true, "로그인 연장", userService.refresh(request.refreshToken())));
+    }
+
+    @PostMapping("/signout")
+    @Operation(summary = "로그아웃", description = "이 기기의 갱신 토큰 계열을 무효화합니다.")
+    public ResponseEntity<ApiResponse<Void>> signOut(@RequestBody(required = false) RefreshRequest request) {
+        userService.signOut(request == null ? null : request.refreshToken());
+        return ResponseEntity.ok(new ApiResponse<>(true, "로그아웃", null));
+    }
+
     @GetMapping("/profile")
     @Operation(summary = "프로필 조회", description = "현재 로그인한 사용자의 프로필 정보를 조회합니다.")
     @SecurityRequirement(name = "bearerAuth")

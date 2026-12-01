@@ -29,11 +29,16 @@ const initialState: AuthState = {
   error: null,
 };
 
-async function persistSignIn(result: { success?: boolean; data?: { access_token?: string; user?: User }; message?: string }) {
+async function persistSignIn(result: {
+  success?: boolean;
+  data?: { access_token?: string; refresh_token?: string; user?: User };
+  message?: string;
+}) {
   const token = result.data?.access_token;
   const user = result.data?.user;
   if (!result.success || !token || !user) throw new Error(result.message || '로그인에 실패했습니다.');
-  await AsyncStorage.setItem('accessToken', token);
+  const refresh = result.data?.refresh_token;
+  await AsyncStorage.multiSet(refresh ? [['accessToken', token], ['refreshToken', refresh]] : [['accessToken', token]]);
   return { token, user };
 }
 
@@ -101,7 +106,7 @@ const authSlice = createSlice({
       state.token = null;
       state.isAuthenticated = false;
       state.error = null;
-      AsyncStorage.removeItem('accessToken');
+      AsyncStorage.multiRemove(['accessToken', 'refreshToken']);
     },
     clearError: (state) => {
       state.error = null;
@@ -175,4 +180,11 @@ const authSlice = createSlice({
 });
 
 export const { logout, clearError, setToken, setProfileNickname } = authSlice.actions;
+
+/** Ends this device's session on the server as well; local sign-out happens even if that call fails. */
+export const signOut = createAsyncThunk('auth/signOut', async (_, { dispatch }) => {
+  const refresh = await AsyncStorage.getItem('refreshToken');
+  if (refresh) await authApi.signOut(refresh).catch(() => undefined);
+  dispatch(logout());
+});
 export default authSlice.reducer;
