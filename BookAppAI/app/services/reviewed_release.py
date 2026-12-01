@@ -105,3 +105,22 @@ async def require_index(db, release, *, with_vectors):
 
 async def require_release(db, release):
     return _books(await require_index(db, release, with_vectors=False))
+
+
+_GENERATION = text("SELECT generation FROM corpus_release_generation WHERE singleton")
+_verified_index = None
+
+
+async def verified_index(db, release):
+    """Reuse a verified index while this snapshot's release generation is unchanged.
+
+    Call inside a REPEATABLE READ transaction. Every change to an input of the
+    release proof replaces the generation in the same transaction.
+    """
+    global _verified_index
+    generation = (await db.execute(_GENERATION)).scalar_one()
+    if _verified_index is not None and _verified_index[:2] == (release, generation):
+        return _verified_index[2]
+    index = await require_index(db, release, with_vectors=False)
+    _verified_index = (release, generation, index)
+    return index

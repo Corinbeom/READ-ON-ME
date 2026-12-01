@@ -44,7 +44,8 @@ async def export(db, base):
     release, _ = await fingerprint(db)
     target = await inventory(db, release)
     new = additions(base["editions"], target["editions"])
-    require(new, "No new editions")
+    # A search code or model change keeps every edition but needs graded runs under its new release.
+    require(new or release != base["release"], "No new editions or release change")
     ids = [int(fid) for version, _, _ in new.values() for fid in version.split(",")]
     fields = await rows(db, "SELECT * FROM corpus_field_versions WHERE id=ANY(:ids) AND current ORDER BY id", ids=ids)
     for row in fields:
@@ -68,7 +69,10 @@ async def export(db, base):
 
 def validate(bundle):
     new = bundle["additions"]
-    require(new and not (new.keys() & bundle["base"]["editions"].keys()), "Expected new ISBNs only")
+    require(not (new.keys() & bundle["base"]["editions"].keys()), "Expected new ISBNs only")
+    require(new or (bundle["release"] != bundle["base"].get("release")
+                    and not (bundle["fields"] or bundle["policies"] or bundle["artifacts"])),
+            "Expected new editions or a runs-only release change")
     fields = defaultdict(dict)
     policies = set()
     ids = set()
@@ -94,14 +98,19 @@ def validate(bundle):
         for r in runs), "Two passing runs for the target release required")
 
 
-async def insert_exact(db, table, source, records, scope, *, identity=False):
-    # Every table name and source query here comes from the stage function.
+ARTIFACT_COLUMNS = ("isbn", "input_version", "kind", "model_version", "context_key", "result")
+
+
+async def insert_exact(db, table, source, records, scope, *, identity=False, columns=None):
+    # Every table name, column list and source query here comes from the stage function.
     params = {"records": json.dumps(records, ensure_ascii=False)}
     override = " OVERRIDING SYSTEM VALUE" if identity else ""
-    await db.execute(text(f"INSERT INTO {table}{override} {source} ON CONFLICT DO NOTHING"), params)
+    target = f"{table} ({', '.join(columns)})" if columns else table
+    stored = ", ".join("t." + column for column in columns) if columns else "t.*"
+    await db.execute(text(f"INSERT INTO {target}{override} {source} ON CONFLICT DO NOTHING"), params)
     differ = await db.scalar(text(f"""WITH incoming AS ({source})
         SELECT EXISTS (SELECT * FROM incoming EXCEPT
-          SELECT t.* FROM {table} t WHERE {scope} IN (SELECT {scope} FROM incoming))"""), params)
+          SELECT {stored} FROM {table} t WHERE {scope} IN (SELECT {scope} FROM incoming))"""), params)
     require(not differ, f"Existing {table} row differs from the bundle")
 
 
@@ -120,7 +129,9 @@ async def stage(db, b):
             source = """SELECT isbn,input_version,kind,model_version,context_key,CAST(result_json AS jsonb)
                  FROM jsonb_to_recordset(CAST(:records AS jsonb)) AS x(isbn text,input_version text,
                  kind text,model_version text,context_key text,result_json text)"""
-        await insert_exact(db, table, source, b[key], scope, identity=key == "fields")
+        # The generated pgvector column is derived from result and is never copied.
+        columns = ARTIFACT_COLUMNS if key == "artifacts" else None
+        await insert_exact(db, table, source, b[key], scope, identity=key == "fields", columns=columns)
     await db.execute(text("""SELECT setval(pg_get_serial_sequence('corpus_field_versions','id'),
         greatest((SELECT max(id) FROM corpus_field_versions),
                  (SELECT last_value FROM corpus_field_versions_id_seq)))"""))

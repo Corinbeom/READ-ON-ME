@@ -186,6 +186,42 @@ async def rank_reviewed(db, query, isbns, outcome=None, requested_form="ANY", ch
     return books
 
 
+_EDITION_EMBEDDINGS = """
+    FROM unnest(CAST(:isbns AS text[]), CAST(:versions AS text[])) AS edition(isbn, version)
+    JOIN corpus_derived_artifacts e ON (e.isbn, e.input_version) = (edition.isbn, edition.version)
+    WHERE e.kind = 'embedding' AND e.model_version = :model AND e.context_key = ''
+"""
+
+
+def _edition_params(editions):
+    from app.services.embedding_backend import GEMINI_EMBEDDING_MODEL
+
+    return {"isbns": [isbn for isbn, _ in editions], "versions": [edition.version for _, edition in editions],
+            "model": GEMINI_EMBEDDING_MODEL}
+
+
+async def _mean_embedding(db, editions):
+    query_vector = (await db.execute(text("SELECT CAST(avg(e.embedding) AS text) " + _EDITION_EMBEDDINGS),
+                                     _edition_params(editions))).scalar_one()
+    if query_vector is None:
+        raise CorpusPermissionError("AI_SEARCH_MAINTENANCE")
+    return query_vector
+
+
+async def _rank_by_embedding(db, editions, query_vector):
+    """Order verified editions by inner product, highest first and then by ISBN."""
+    if not editions:
+        return []
+    ranked = (await db.execute(text(
+        "SELECT e.isbn " + _EDITION_EMBEDDINGS
+        + " AND e.embedding IS NOT NULL ORDER BY e.embedding <#> CAST(:query AS vector), e.isbn"
+    ), {**_edition_params(editions), "query": query_vector})).scalars().all()
+    # Every verified edition has exactly one embedding; a gap means the release is not servable.
+    if len(ranked) != len(editions):
+        raise CorpusPermissionError("AI_SEARCH_MAINTENANCE")
+    return ranked
+
+
 async def search_reviewed(db, query, outcome=None, *, index=None, timings=None):
     """Pilot retrieval in the reviewed embedding space, limited to current, permitted inputs."""
     import_start = perf_counter()
@@ -199,13 +235,13 @@ async def search_reviewed(db, query, outcome=None, *, index=None, timings=None):
     if outcome is not None:
         outcome.update(status="NO_MATCH", reason_code="NO_VERIFIED_CANDIDATES")
     if index is None:
-        index = await load_index(db, with_vectors=True)
+        index = await load_index(db, with_vectors=False)
     intent = await IntentAnalyzer().analyze(query)
     winners = award_candidates(query)
     practical = intent.requested_form == "PRACTICAL" or (
         intent.requested_form != "STORY" and (intent.domain in {"비즈니스", "금융", "심리", "자기계발"} or "저축" in query)
     )
-    vectors = []
+    editions = []
     for isbn, edition in index.items():
         if (winners is not None and isbn not in winners) or edition.tags is None:
             continue
@@ -214,35 +250,35 @@ async def search_reviewed(db, query, outcome=None, *, index=None, timings=None):
             continue
         if intent.requested_form == "STORY" and book_type != "STORY":
             continue
-        vectors.append((isbn, edition.fields, edition.vector))
+        editions.append((isbn, edition))
     if intent.reference_author:
-        anchors = [v for _, f, v in vectors if intent.reference_author == f["authors"]]
+        anchors = [item for item in editions if intent.reference_author == item[1].fields["authors"]]
         if not anchors:
             return []
-        qv = [sum(values)/len(anchors) for values in zip(*anchors)]
-        vectors = [item for item in vectors if item[1]["authors"] != intent.reference_author]
+        query_vector = await _mean_embedding(db, anchors)
+        editions = [item for item in editions if item[1].fields["authors"] != intent.reference_author]
     else:
         author = intent.focus_author
-        for _, fields, _ in vectors:
-            name = fields["authors"]
+        for _, edition in editions:
+            name = edition.fields["authors"]
             if query.startswith((name + " 작가가 쓴", name + " 작가가 지은")):
                 author = name
                 break
         if author:
-            vectors = [item for item in vectors if item[1]["authors"] == author]
-        if not vectors:
+            editions = [item for item in editions if item[1].fields["authors"] == author]
+        if not editions:
             return []
         embed_start = perf_counter()
         try:
-            qv = await embedding_backend._embed(query, "RETRIEVAL_QUERY")
+            query_vector = json.dumps(await embedding_backend._embed(query, "RETRIEVAL_QUERY"))
         finally:
             if timings is not None:
                 timings["embed_ms"] = (perf_counter() - embed_start) * 1000
     score_start = perf_counter()
-    vectors.sort(key=lambda item: sum(a*b for a,b in zip(qv, item[2])), reverse=True)
+    ranked = await _rank_by_embedding(db, editions, query_vector)
     if timings is not None:
         timings["vector_score_ms"] = (perf_counter() - score_start) * 1000
-    candidates = [{"isbn": isbn, **fields} for isbn, fields, _ in vectors]
+    candidates = [{"isbn": isbn, **index[isbn].fields} for isbn in ranked]
     selected = exclude_comparison_work(query, candidates)[:10]
     return await rank_reviewed(db, query, [book["isbn"] for book in selected], outcome,
                                "PRACTICAL" if practical else intent.requested_form, checked_form=True, timings=timings)

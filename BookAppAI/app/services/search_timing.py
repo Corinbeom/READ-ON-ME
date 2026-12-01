@@ -8,8 +8,9 @@ from sqlalchemy.sql.elements import TextClause
 
 @contextmanager
 def measure_search_db(session, timings):
-    # The released index is already in memory. The first search SQL locks the
-    # selected candidates. After the reranker returns, SQL reads/stores receipts.
+    # The released index is already in memory. The first search SQL ranks the
+    # permitted editions in pgvector, then the shortlist is locked and read.
+    # After the reranker returns, SQL reads/stores receipts.
     started = perf_counter()
     first_statement = None
 
