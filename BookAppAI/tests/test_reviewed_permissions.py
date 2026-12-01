@@ -211,7 +211,7 @@ async def test_search_timing_records_blocked_release_without_query(monkeypatch, 
 
     denied = AsyncMock(side_effect=CorpusPermissionError("AI_SEARCH_MAINTENANCE"))
     search = AsyncMock()
-    monkeypatch.setattr(data_builder, "require_index", denied)
+    monkeypatch.setattr(data_builder, "verified_index", denied)
     monkeypatch.setattr(data_builder, "search_reviewed", search)
     job = "6c92ebee-5776-47a2-9799-2ad274ce95e7"
     with caplog.at_level("INFO", logger="uvicorn.error"), pytest.raises(CorpusPermissionError):

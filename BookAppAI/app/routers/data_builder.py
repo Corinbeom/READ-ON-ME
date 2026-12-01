@@ -14,7 +14,7 @@ from app.services.search_timing import measure_search_db
 from app.services import corpus_ingestion
 from app.services.release_status import confirm_release_status
 from app.services.reviewed_corpus import search_reviewed, read_inputs
-from app.services.reviewed_release import configured_release, require_index, require_release
+from app.services.reviewed_release import configured_release, require_release, verified_index
 from app.security import require_internal_token
 from app.schemas import KeywordRequest, SingleBookRequest, AiSearchRequest, HomePicksRequest, ReadingTagsRequest, ReadingKeywordPicksRequest
 
@@ -112,7 +112,7 @@ async def ai_search(
             try:
                 from sqlalchemy import text
                 await db.execute(text("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ"))
-                index = await require_index(db, release, with_vectors=True)
+                index = await verified_index(db, release)
                 index_ready = perf_counter()
                 with measure_search_db(db, timings):
                     results = await search_reviewed(db, request.query, outcome, index=index, timings=timings)
