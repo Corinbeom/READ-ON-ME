@@ -50,12 +50,10 @@ public class RedisConfig {
         // 캐시별 TTL 개별 설정
         Map<String, RedisCacheConfiguration> cacheConfigs = Map.of(
             // 카카오 검색 결과: 책 목록은 자주 변하지 않으므로 6시간 유지
-            "bookSearchCache", defaultConfig.entryTtl(Duration.ofHours(6)),
-            // 인기 도서: 1시간마다 갱신하여 최신 트렌드 반영
-            "popularBooksCache", defaultConfig.entryTtl(Duration.ofHours(1))
+            "bookSearchCache", defaultConfig.entryTtl(Duration.ofHours(6))
         );
 
-        log.info("Redis CacheManager initialized. default TTL=6h, popularBooksCache TTL=1h");
+        log.info("Redis CacheManager initialized. default TTL=6h");
         return RedisCacheManager.RedisCacheManagerBuilder
                 .fromConnectionFactory(cf)
                 .cacheDefaults(defaultConfig)

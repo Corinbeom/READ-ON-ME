@@ -61,7 +61,7 @@ async def test_home_route_uses_catalog_only_shelf_and_requires_matching_release(
         async with AsyncSession(engine) as db:
             yield db
 
-    monkeypatch.setattr(data_builder, "require_release", reviewed)
+    monkeypatch.setattr(data_builder, "released_books", reviewed)
     monkeypatch.setenv("INTERNAL_API_TOKEN", "fixture")
     monkeypatch.setenv("GALPI_REVIEWED_RELEASE", release)
     monkeypatch.setitem(app.dependency_overrides, database.get_db, session)
