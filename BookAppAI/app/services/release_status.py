@@ -4,7 +4,7 @@ import asyncio
 
 from sqlalchemy import text
 
-from app.services.reviewed_release import require_release
+from app.services.reviewed_release import verified_index
 
 
 _generation = text("SELECT generation FROM corpus_release_generation WHERE singleton")
@@ -27,6 +27,7 @@ async def confirm_release_status(db, release):
             key = (release, generation)
             if key == _verified:
                 return
-            await require_release(db, release)
+            # Filling the shared index lets the deploy readiness check warm search and book routes.
+            await verified_index(db, release)
         # Publish only after checking the generation and corpus in one committed snapshot.
         _verified = key

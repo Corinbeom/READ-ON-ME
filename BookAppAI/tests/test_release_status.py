@@ -13,6 +13,7 @@ from app.routers.data_builder import release_status
 from app.services import release_status as status
 from app.services.embedding_backend import GEMINI_EMBEDDING_MODEL
 from app.services.gemini_tagger import GEMINI_DEFAULT_MODEL
+from app.services import reviewed_release
 from app.services.reviewed_release import fingerprint
 
 
@@ -69,8 +70,9 @@ async def graded_release(engine):
 
 @pytest.mark.asyncio
 async def test_polls_share_proof_until_committed_input_changes(engine, graded_release, monkeypatch):
-    full_check = AsyncMock(wraps=status.require_release)
-    monkeypatch.setattr(status, "require_release", full_check)
+    full_check = AsyncMock(wraps=reviewed_release.require_index)
+    monkeypatch.setattr(reviewed_release, "require_index", full_check)
+    monkeypatch.setattr(reviewed_release, "_verified_index", None)
     monkeypatch.setattr(status, "_verify_lock", asyncio.Lock())
 
     async def probe(release=graded_release):
@@ -159,3 +161,19 @@ async def test_missing_generation_never_serves_cached_status(engine, graded_rele
     finally:
         async with AsyncSession(engine) as writer, writer.begin():
             await writer.execute(text("INSERT INTO corpus_release_generation VALUES (true, :g)"), {"g": generation})
+
+
+@pytest.mark.asyncio
+async def test_status_check_warms_the_index_used_by_search_and_book_routes(engine, graded_release, monkeypatch):
+    full_check = AsyncMock(wraps=reviewed_release.require_index)
+    monkeypatch.setattr(reviewed_release, "require_index", full_check)
+    monkeypatch.setattr(reviewed_release, "_verified_index", None)
+    monkeypatch.setattr(status, "_verified", None)
+    monkeypatch.setattr(status, "_verify_lock", asyncio.Lock())
+
+    async with AsyncSession(engine) as db:
+        assert await release_status(graded_release, db) == {"release": graded_release}
+    async with AsyncSession(engine) as db, db.begin():
+        await db.execute(text("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ"))
+        assert len(await reviewed_release.verified_index(db, graded_release)) >= 30
+    full_check.assert_awaited_once()
