@@ -1,0 +1,1271 @@
+[
+ {
+  "isbn": "9788966260959",
+  "field": "title",
+  "value": "클린코드 : 애자일 소프트웨어 장인 정신",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000228755",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788966260959",
+  "field": "authors",
+  "value": "로버트 C. 마틴 지음 ; 박재호, 이해영 [공]옮김",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000228755",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788966260959",
+  "field": "contents",
+  "value": "이름 하나, 함수 하나를 어떻게 지어야 남이 읽기 쉬운 코드가 될까. 로버트 C. 마틴은 의미 있는 이름, 작은 함수, 주석과 형식, 오류 처리, 단위 테스트를 장별로 다룬다. 이어 문제 있는 코드를 고쳐 가는 사례 연구와 코드 냄새 목록을 붙였다.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261130/editions.json#9788966260959",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788966262335",
+  "field": "title",
+  "value": "함께 자라기  : 애자일로 가는 길",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000236252",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788966262335",
+  "field": "authors",
+  "value": "김창준 지음",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000236252",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788966262335",
+  "field": "contents",
+  "value": "경력이 쌓이면 전문성도 저절로 따라올까. 애자일 코치 김창준은 학습을 뜻하는 '자라기'와 협력을 뜻하는 '함께'를 축으로 의도적 수련, 실수 관리, 팀의 신뢰와 학습을 다룬다. 마지막 부에서는 조직에 애자일을 들여오는 방법을 살핀다.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261130/editions.json#9788966262335",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9791162242742",
+  "field": "title",
+  "value": "리팩터링 : 코드 구조를 체계적으로 개선하여 효율적인 리팩터링 구현하기",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000228808",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9791162242742",
+  "field": "authors",
+  "value": "마틴 파울러 지음 ; 개앞맵시, 남기혁 [공]옮김",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000228808",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9791162242742",
+  "field": "contents",
+  "value": "기능은 그대로 두고 코드 구조만 고치려면 어디서부터 손대야 할까. 마틴 파울러는 예제 프로그램을 단계별로 쪼개는 시연으로 시작해 리팩터링의 원칙과 코드에서 나는 악취를 설명한다. 2판은 자바스크립트 예제로 기법 카탈로그를 정리했다.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261130/editions.json#9791162242742",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9791191652406",
+  "field": "title",
+  "value": "알고리즘의 블랙박스 : 그 뉴스는 왜, 어떻게 우리에게 추천되었나",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000290509",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9791191652406",
+  "field": "authors",
+  "value": "오세욱 지음",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000290509",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9791191652406",
+  "field": "contents",
+  "value": "포털이 보여 주는 뉴스는 누가, 어떤 기준으로 골랐을까. 기자 출신 연구자 오세욱은 미디어가 소프트웨어화를 거쳐 알고리즘화되는 과정을 짚는다. 뉴스 추천의 논리, 자동화가 낳는 편향과 차별, 저널리즘이 기술을 감시하는 사례를 다룬다.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261130/editions.json#9791191652406",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788965962366",
+  "field": "title",
+  "value": "대량살상 수학무기 : 어떻게 빅데이터는 불평등을 확산하고 민주주의를 위협하는가",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#DNL000015140",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788965962366",
+  "field": "authors",
+  "value": "캐시 오닐 지음  ; 김정혜 옮김",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#DNL000015140",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788965962366",
+  "field": "contents",
+  "value": "재범 위험을 점치는 모형은 정말 공정할까. 수학자이자 헤지펀드 퀀트, 데이터과학자로 일한 캐시 오닐은 교육과 노동, 광고, 보험, 정치에 쓰이는 알고리즘 모형을 살핀다. 그 모형들이 편견을 코드로 옮겨 불평등을 키우는 방식을 짚는다.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261130/editions.json#9788965962366",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9791164051557",
+  "field": "title",
+  "value": "알고리즘이 지배한다는 착각 : 수학으로 밝혀낸 빅데이터의 진실",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000294858",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9791164051557",
+  "field": "authors",
+  "value": "데이비드 섬프터 지음 ; 전대호 옮김",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000294858",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9791164051557",
+  "field": "contents",
+  "value": "페이스북은 정말 나를 속속들이 알고 있을까. 응용수학자 데이비드 섬프터는 데이터를 직접 계산하며 알고리즘이 우리를 분석하고, 영향을 미치고, 닮아 간다는 주장을 차례로 검증한다. 필터버블과 가짜뉴스, 인공지능을 둘러싼 우려가 부풀려진 지점을 짚는다.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261130/editions.json#9791164051557",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9791195824908",
+  "field": "title",
+  "value": "블랙박스 사회",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000044845",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9791195824908",
+  "field": "authors",
+  "value": "프랭크 파스콸레 지음 ; 이시은 옮김",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000044845",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9791195824908",
+  "field": "contents",
+  "value": "입력과 결과는 보이는데 그 사이에서 무슨 일이 일어나는지는 알 수 없는 시스템이 있다. 법학자 프랭크 파스콸레는 평판, 검색, 금융 세 분야에서 감춰진 알고리즘을 살핀다. 감시하는 쪽을 감시하는 방법과 알기 쉬운 사회로 가는 길을 모색한다.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261130/editions.json#9791195824908",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9791188941896",
+  "field": "title",
+  "value": "AI 지도책 : 세계의 부와 권력을 재편하는 인공지능의 실체",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000319147",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9791188941896",
+  "field": "authors",
+  "value": "케이트 크로퍼드 지음 ; 노승영 옮김",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000319147",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9791188941896",
+  "field": "contents",
+  "value": "인공지능을 만들려면 무엇을 땅에서 캐내고 누가 일해야 할까. 연구자 케이트 크로퍼드는 네바다의 리튬 광산과 아마존 창고, 데이터 센터와 이미지 데이터베이스를 찾아간다. AI를 자원과 노동, 데이터를 끌어모아 권력을 집중시키는 체계로 그린다.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261130/editions.json#9791188941896",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788935212057",
+  "field": "title",
+  "value": "알고리즘, 인생을 계산하다 : 일상의 모든 문제를 단숨에 해결하는 생각의 혁명",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000100265",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788935212057",
+  "field": "authors",
+  "value": "브라이언 크리스천, 톰 그리피스 [공]지음 ; 이한음 옮김",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000100265",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788935212057",
+  "field": "contents",
+  "value": "집을 몇 채 둘러본 뒤에 계약하는 게 좋을까. 브라이언 크리스천과 톰 그리피스는 최적 멈춤, 탐색과 이용, 정렬, 캐싱, 베이즈 규칙, 게임 이론 같은 컴퓨터과학의 알고리즘을 일상의 선택 문제에 대입한다. 모두 열한 개 장으로 짜였다.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261130/editions.json#9788935212057",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788935212828",
+  "field": "title",
+  "value": "실리콘밸리의 팀장들 : 까칠한 인재마저 사로잡은 그들의 지독한 솔직함",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000135969",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788935212828",
+  "field": "authors",
+  "value": "킴 스콧 지음 ; 박세연 옮김",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000135969",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788935212828",
+  "field": "contents",
+  "value": "일을 못하는 팀원에게 끝내 말하지 못하면 어떤 일이 벌어질까. 구글과 애플에서 관리자로 일한 킴 스콧은 1부에서 '완전한 솔직함'이라는 관계 원칙을 설명한다. 2부는 일대일 회의와 조언, 보상, 채용과 해고에 쓸 실무 도구를 다룬다.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261130/editions.json#9788935212828",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788927810872",
+  "field": "title",
+  "value": "처음 리더가 된 당신에게 : 팀 운영부터 성과 관리까지 한국형 리더를 위한 맞춤 바이블",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000209074",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788927810872",
+  "field": "authors",
+  "value": "박태현 지음",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000209074",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788927810872",
+  "field": "contents",
+  "value": "막 팀장이 된 사람은 첫 90일을 어떻게 보내야 할까. 조직개발 전문가 박태현은 리더의 철학, 근태와 회의 같은 조직 운영, 성과 관리, 동기 유발을 장별로 다룬다. 2020년 개정판에는 원온원 미팅과 90년대생과 일하는 법을 더했다.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261130/editions.json#9788927810872",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9791189576653",
+  "field": "title",
+  "value": "좋은 피드백 나쁜 피드백 = Good feedback bad feedback  : 슬기로운 직장 생활의 기술",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000236802",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9791189576653",
+  "field": "authors",
+  "value": "나카하라 준 지음 ; 신충 옮김",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000236802",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9791189576653",
+  "field": "contents",
+  "value": "부하 직원에게 쓴소리를 해야 할 때 어떻게 말을 꺼내야 할까. 일본에서 인재 육성을 연구해 온 나카하라 준은 코칭만으로 사람을 키우기 어려워진 직장 환경을 짚는다. 이어 피드백을 다섯 단계로 나눈 기본 모델을 사례와 일러스트로 설명한다.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261130/editions.json#9791189576653",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9791185121147",
+  "field": "title",
+  "value": "비폭력 대화",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000068787",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9791185121147",
+  "field": "authors",
+  "value": "마셜 B. 로젠버그 지음 ; 캐서린 한 옮김",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000068787",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9791185121147",
+  "field": "contents",
+  "value": "상대를 탓하지 않고 내 마음을 전하려면 어떻게 말해야 할까. 마셜 B. 로젠버그가 관찰, 느낌, 욕구, 부탁의 네 단계로 이루어진 비폭력대화 모델을 사례와 함께 설명한다. 공감하며 듣기와 분노 표현, 갈등 중재까지 일상 대화에 적용하는 방법을 다룬다.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261130/editions.json#9791185121147",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9791185952987",
+  "field": "title",
+  "value": "(비울수록 사람을 더 채우는)말 그릇",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000100811",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9791185952987",
+  "field": "authors",
+  "value": "김윤나 지음",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000100811",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9791185952987",
+  "field": "contents",
+  "value": "같은 말을 해도 왜 어떤 사람의 말은 상처가 될까. 십여 년간 사람들을 코칭해 온 김윤나는 말솜씨보다 말을 담는 그릇을 키워야 한다고 보고, 감정과 생각의 공식, 말 습관부터 살핀다. 이어 사실과 감정을 듣는 법과 질문하는 법을 사례로 풀어낸다.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261130/editions.json#9791185952987",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788957369876",
+  "field": "title",
+  "value": "도대체 왜 그렇게 말해요? : 함부로 말하는 사람 때문에 상처받는 당신을 위한 대화의 기술",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000115763",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788957369876",
+  "field": "authors",
+  "value": "바바라 베르크한 지음 ; 강민경 옮김",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000115763",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788957369876",
+  "field": "contents",
+  "value": "무례한 말을 들었을 때 화를 내거나 참는 것 말고 다른 길은 없을까. 독일의 커뮤니케이션 전문가 바바라 베르크한이 막말과 간섭, 비꼬는 말에 대응하는 열여섯 가지 전략을 정리했다. 워크숍에서 만난 사람들의 사례로 침착하게 되받는 법을 보여 준다.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261130/editions.json#9788957369876",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788998010454",
+  "field": "title",
+  "value": "작은 집 작은 살림",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000021133",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788998010454",
+  "field": "authors",
+  "value": "박현정 지음",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000021133",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788998010454",
+  "field": "contents",
+  "value": "낡고 웃풍이 드는 작은 집도 아끼며 가꾸면 어떤 모습이 될까. 화가 박현정이 서울 구기동 언덕의 작은 집에서 부엌을 꾸리고 텃밭과 바느질을 즐기는 살림 이야기를 계절별로 엮었다. 요리 모임 '요리 없는 식탁'의 간단한 레시피도 담았다.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261130/editions.json#9788998010454",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9791156160915",
+  "field": "title",
+  "value": "(작은 공간을 두 배로 늘려주는)정리와 수납 아이디어 343",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000021128",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9791156160915",
+  "field": "authors",
+  "value": "오렌지페이지 지음",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000021128",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9791156160915",
+  "field": "contents",
+  "value": "좁은 집에서도 물건 둘 자리를 더 찾아낼 수 있을까. 오렌지페이지가 정리 전문가와 스타일리스트들이 사는 아파트와 단독주택을 사례별로 찾아가 수납 방법을 사진으로 보여 준다. 숨은 공간을 쓰는 요령과 스타일리스트의 정리 원칙도 함께 소개한다.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261130/editions.json#9791156160915",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788946420243",
+  "field": "title",
+  "value": "아무것도 없는 방에 살고 싶다",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000021977",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788946420243",
+  "field": "authors",
+  "value": "미니멀 라이프 연구회 지음 ; 김윤경 옮김",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000021977",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788946420243",
+  "field": "contents",
+  "value": "물건을 줄이면 생활은 실제로 어떻게 달라질까. 미니멀 라이프 연구회가 만화가 유루리 마이, 정리 전문가 사카구치 유코 등 열 명의 미니멀리스트를 찾아가 그들의 방과 살림을 소개한다. 불필요한 물건을 버린 뒤 얻은 시간과 여유를 각자의 말로 전한다.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261130/editions.json#9788946420243",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788932319711",
+  "field": "title",
+  "value": "도시에 살기 위해 진화 중입니다 : 도시 생활자가 된 동식물의 진화 이야기",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000143012",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788932319711",
+  "field": "authors",
+  "value": "메노 스힐트하위전 지음 ; 제효영 옮김",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000143012",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788932319711",
+  "field": "contents",
+  "value": "소음과 불빛, 중금속으로 가득한 도시에서 동식물은 어떻게 살아남을까. 생물학자 메노 스힐트하위전이 도시에 자리 잡은 새와 곤충, 식물이 짧은 기간에 진화하는 사례를 살핀다. 끝에서는 다윈의 시각을 빌려 도시 설계에 대한 제안을 내놓는다.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261130/editions.json#9788932319711",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9791187071013",
+  "field": "title",
+  "value": "동네 걷기 동네 계획",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000024400",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9791187071013",
+  "field": "authors",
+  "value": "박소현, 최이명, 서한림 [공]지음",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000024400",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9791187071013",
+  "field": "contents",
+  "value": "사람들은 동네에서 어디까지 걸어 다닐까. 박소현, 최이명, 서한림은 30~40대 전업주부의 보행 경로를 GPS로 추적해 장보기, 등하굣길, 마을버스, 공원, 우회 보행을 분석했다. 오래된 동네와 새 동네를 비교하며 걷기 중심의 동네 계획을 모색한다.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261130/editions.json#9791187071013",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788932472959",
+  "field": "title",
+  "value": "도시는 무엇으로 사는가",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000042186",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788932472959",
+  "field": "authors",
+  "value": "유현준 지음",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000042186",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788932472959",
+  "field": "contents",
+  "value": "왜 테헤란로보다 명동 거리를 걷고 싶어질까. 유현준은 거리의 이벤트 요소, 휴먼 스케일, 공간과 권력의 관계 같은 개념으로 도시가 사람의 행동과 감정에 미치는 영향을 설명한다. 뉴욕과 강남, 강북의 사례로 도시가 자라고 변하는 방식을 살핀다.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261130/editions.json#9788932472959",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788976827340",
+  "field": "title",
+  "value": "미국 대도시의 죽음과 삶",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000093076",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788976827340",
+  "field": "authors",
+  "value": "제인 제이콥스 지음  ; 유강은 옮김",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000093076",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788976827340",
+  "field": "contents",
+  "value": "대규모 재개발은 도시를 정말 살기 좋게 만들까. 제인 제이콥스는 1950년대 미국 도시를 관찰하며 정통 도시계획을 비판하고, 보도와 근린공원이 하는 일을 살핀다. 용도의 혼합, 작은 블록, 오래된 건물, 집중을 도시 다양성의 조건으로 제시한다.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261130/editions.json#9788976827340",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788903221074",
+  "field": "title",
+  "value": "재즈, 그 넓고 깊은 바다",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000027546",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788903221074",
+  "field": "authors",
+  "value": "박용민 글·그림",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000027546",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788903221074",
+  "field": "contents",
+  "value": "재즈가 어렵게 느껴진다면 어디서부터 들어야 할까. 박용민은 스윙과 비밥, 쿨 재즈 같은 갈래를 먼저 정리한 뒤 피아노, 트럼펫, 색소폰 등 악기별 연주자에 관한 에세이를 이어 간다. 서울과 도쿄, 뉴욕에서 겪은 재즈 현장과 직접 그린 그림도 실었다.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261130/editions.json#9788903221074",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9791195282302",
+  "field": "title",
+  "value": "재즈 입문",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000030121",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9791195282302",
+  "field": "authors",
+  "value": "권오경 지음",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000030121",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9791195282302",
+  "field": "contents",
+  "value": "재즈를 처음 공부할 때 무엇부터 알아야 할까. 권오경은 재즈의 정의와 이론, 연주 방식과 스타일을 설명한 뒤 초기 형성기부터 1980년대 이후와 라틴 재즈까지 역사를 따라간다. 악기별 주요 연주자와 음반, 공연 산업도 함께 다룬다.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261130/editions.json#9791195282302",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788932317427",
+  "field": "title",
+  "value": "그 남자의 재즈 일기",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000028524",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788932317427",
+  "field": "authors",
+  "value": "황덕호 지음",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000028524",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788932317427",
+  "field": "contents",
+  "value": "재즈를 처음 들을 때 무엇부터 귀에 담아야 할까. 재즈 평론가 황덕호가 리듬과 블루스 형식, 악기 소리 같은 기초에서 출발해 비밥과 쿨, 하드밥으로 이어지는 흐름을 짚는다. 역사적 명반 50장과 그 너머의 음반들을 일기 형식으로 소개한다.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261130/editions.json#9788932317427",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9791130400778",
+  "field": "title",
+  "value": "커팅 리듬, 영화 편집의 비밀",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000046708",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9791130400778",
+  "field": "authors",
+  "value": "캐런 펄먼 지음 ; 김진희 옮김",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000046708",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9791130400778",
+  "field": "contents",
+  "value": "컷을 언제 넘겨야 장면이 살아날까. 캐런 펄먼은 영화의 리듬을 물리적 움직임, 감정, 사건의 세 갈래로 나누고 편집자가 이를 감지해 쌓아 가는 과정을 분석한다. 안무와 편집을 견주고 대화 장면과 추격 장면을 사례로 든다.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261130/editions.json#9791130400778",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788997716227",
+  "field": "title",
+  "value": "월터 머치와의 대화 : 영화 편집의 예술과 기술",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000231980",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788997716227",
+  "field": "authors",
+  "value": "마이클 온다치 지음 ; 이태선 옮김",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000231980",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788997716227",
+  "field": "contents",
+  "value": "숏은 어느 순간에 끊어야 할까. 소설가 마이클 온다치가 〈대부〉와 〈지옥의 묵시록〉의 필름과 사운드를 편집한 월터 머치와 다섯 차례 나눈 대화를 묶었다. 코폴라, 루카스와 일한 일화와 영상과 소리를 맞추는 방식이 오간다.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261130/editions.json#9788997716227",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9791188862849",
+  "field": "title",
+  "value": "봉준호의 영화 언어",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000254086",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9791188862849",
+  "field": "authors",
+  "value": "이상용 지음",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000254086",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9791188862849",
+  "field": "contents",
+  "value": "영화평론가 이상용이 〈백색인〉부터 〈기생충〉까지 봉준호의 장편 7편과 단편 5편을 함께 읽는다. 작품을 하나씩 따로 다루기보다 편지, 추격, 괴물, 보는 것 같은 낱말을 따라 여러 영화를 엮으며 감독이 거듭 쓰는 영화의 언어를 정리한다.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261130/editions.json#9791188862849",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788958721505",
+  "field": "title",
+  "value": "나는 걷는다 끝",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000025998",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788958721505",
+  "field": "authors",
+  "value": "베르나르 올리비에, 베네딕트 플라테 [공]지음 ; 이재형 옮김",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000025998",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788958721505",
+  "field": "contents",
+  "value": "일흔이 넘어 다시 길을 나설 이유가 있을까. 실크로드를 홀로 걸었던 베르나르 올리비에가 연인 베네딕트 플라테와 프랑스 리옹에서 이탈리아와 발칸반도를 지나 이스탄불까지 걸었다. 두 번째 구간부터는 두 사람이 같은 길을 각자 기록한다.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261130/editions.json#9788958721505",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788956607382",
+  "field": "title",
+  "value": "산티아고 길에서 나를 만나다",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000025777",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788956607382",
+  "field": "authors",
+  "value": "하페 케르켈링 지음 ; 박민숙 옮김",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000025777",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788956607382",
+  "field": "contents",
+  "value": "독일의 코미디언이자 방송인 하페 케르켈링이 프랑스 생장피드포르에서 산티아고 데 콤포스텔라까지 걸은 순례를 날짜별 일기로 적었다. 길에서 만난 순례자들과의 일화 사이로 자신의 정체성과 신의 존재에 대한 물음을 이어 간다.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261130/editions.json#9788956607382",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788983509116",
+  "field": "title",
+  "value": "부엔 카미노! 산티아고를 걷다",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000024866",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788983509116",
+  "field": "authors",
+  "value": "구철헌 글·사진",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000024866",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788983509116",
+  "field": "contents",
+  "value": "구철헌은 프랑스 생장에서 산티아고 데 콤포스텔라를 지나 땅끝 피스테라까지 40여 일 동안 걸으며 찍은 사진과 글을 엮었다. 간소함, 내려놓음, 동행자 같은 주제로 장을 나누고, 순례를 몸으로 드리는 예배로 바라보는 신앙인의 시선을 담았다.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261130/editions.json#9788983509116",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9791187142652",
+  "field": "title",
+  "value": "물건으로 읽는 세계사 : 세계사에서 포착한 물건들의 파란만장한 연대기",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000099978",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9791187142652",
+  "field": "authors",
+  "value": "미야자키 마사카츠 지음 ; 박현아 옮김",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000099978",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9791187142652",
+  "field": "contents",
+  "value": "커피 하우스에서 어떻게 보험이 생겨났을까. 미야자키 마사카츠는 큰 강 유역, 대초원, 대양, 산업 도시, 글로벌 세계라는 다섯 무대를 따라 달력과 동전에서 설탕, 철도, 냉장고까지 서른일곱 가지 물건이 역사에서 맡은 역할을 짚는다.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261130/editions.json#9791187142652",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788998822088",
+  "field": "title",
+  "value": "음식으로 읽는 한국 생활사",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000039641",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788998822088",
+  "field": "authors",
+  "value": "윤덕노 지음",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000039641",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788998822088",
+  "field": "contents",
+  "value": "동짓날에는 왜 팥죽을 먹고 잔칫날에는 왜 국수를 낼까. 윤덕노는 밥과 죽, 국, 면, 찌개, 해산물, 김치 등으로 나눈 100가지 음식의 유래와 얽힌 기록을 따라가며, 한국인이 먹어 온 음식에 담긴 생활과 풍속을 살핀다.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261130/editions.json#9788998822088",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788978893176",
+  "field": "title",
+  "value": "유물로 읽는 이집트 문명",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000107341",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788978893176",
+  "field": "authors",
+  "value": "김문환 글·사진",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000107341",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788978893176",
+  "field": "contents",
+  "value": "김문환은 기원전 5000년 무렵 나일 강 유역의 농경 문화에서 2011년 민주화 혁명까지 이집트의 7000년 역사를 시대순으로 정리한다. 왕조마다 주요 파라오와 피라미드, 신전, 투탕카몬의 유물 같은 유산을 사진과 함께 설명한다.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261130/editions.json#9788978893176",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788936476977",
+  "field": "title",
+  "value": "이민자들",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000121017",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788936476977",
+  "field": "authors",
+  "value": "W. G. 제발트 지음 ; 이재영 옮김",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000121017",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788936476977",
+  "field": "contents",
+  "value": "고향을 떠난 사람들은 무엇을 끝내 놓지 못했을까. W. G. 제발트의 화자는 집주인이던 의사, 초등학교 은사, 미국으로 건너간 친척 할아버지, 유대인 화가 네 사람의 생을 증언과 사진, 현장 여행으로 되짚는다. 사실과 허구를 섞은 네 편의 이야기다.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261130/editions.json#9788936476977",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9791162997192",
+  "field": "title",
+  "value": "주민자치 잘 될 거야 : 주민자치 재도약을 꿈꾸며 권역별 18개 지역을 두 발로 탐방한 현장 이야기",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000139176",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9791162997192",
+  "field": "authors",
+  "value": "박진호 지음",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000139176",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9791162997192",
+  "field": "contents",
+  "value": "동네 일을 주민이 스스로 정하는 자리는 실제로 어떻게 굴러갈까. 청주에서 동장을 지낸 박진호가 권역별 18개 주민자치회를 찾아가 운영 사례를 살폈다. 일본과 미국 등 외국 사례와 읍·면·동 직능단체, 자신의 공직 경험도 함께 정리한다.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261130/editions.json#9791162997192",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9791188501007",
+  "field": "title",
+  "value": "풀뿌리운동, 새로운 복원",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000069412",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9791188501007",
+  "field": "authors",
+  "value": "이호 지음",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000069412",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9791188501007",
+  "field": "contents",
+  "value": "사람들 곁에서 함께 움직이며 사회를 바꾸는 일은 어떻게 이어져 왔을까. 이호는 풀뿌리운동이 무엇인지 정의하고, 1990년대 이후 마을만들기와 작은도서관, 지역화폐 운동의 흐름을 짚는다. 주민 조직과 지역정치를 둘러싼 쟁점과 앞으로의 방향도 다룬다.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261130/editions.json#9791188501007",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9791155310434",
+  "field": "title",
+  "value": "풀뿌리민주주의와 아나키즘",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000037620",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9791155310434",
+  "field": "authors",
+  "value": "하승우 지음",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000037620",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9791155310434",
+  "field": "contents",
+  "value": "민주주의를 선거가 아닌 살림살이의 문제로 보면 무엇이 달라질까. 하승우는 아나키즘의 시각으로 계와 두레, 일제강점기 자치 공동체에서 해방 이후까지 한국 풀뿌리운동의 역사를 읽는다. 분권과 연방주의를 통해 풀뿌리민주주의의 이론적 틀을 세우려 한다.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261130/editions.json#9791155310434",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788959130351",
+  "field": "title",
+  "value": "(말맛을 더하고 글맛을 깨우는)우리말 어원 이야기",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000020130",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788959130351",
+  "field": "authors",
+  "value": "조항범 지음",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000020130",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788959130351",
+  "field": "contents",
+  "value": "감기를 왜 고뿔이라 불렀고, 김치는 어디서 온 말일까. 어원을 연구해 온 국어학자 조항범이 가랑비, 깡패, 누나처럼 흔히 쓰는 낱말 104개를 자모순으로 골랐다. 낱말마다 옛 형태와 뜻이 오늘날까지 어떻게 바뀌어 왔는지 짚어 준다.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261130/editions.json#9788959130351",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788972436812",
+  "field": "title",
+  "value": "우리말의 뿌리",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000069296",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788972436812",
+  "field": "authors",
+  "value": "정소문 지음",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000069296",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788972436812",
+  "field": "contents",
+  "value": "박·석·김이라는 성씨에는 어떤 옛말이 숨어 있을까. 정소문은 의식주와 몸, 방향과 산에 관한 낱말을 주제별로 나누어 우리말의 원래 모습을 추적한다. 아리랑의 뜻에 대한 해석과 함께 『삼국사기』 지리지에 실린 옛 지명 풀이도 실었다.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261130/editions.json#9788972436812",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788950961701",
+  "field": "title",
+  "value": "(역사와 어원으로 찾아가는)우리 땅 이야기",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000026458",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788950961701",
+  "field": "authors",
+  "value": "최재용 지음",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000026458",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788950961701",
+  "field": "contents",
+  "value": "황산벌은 정말 피로 물든 누런 벌판이었을까. 최재용은 옛 문헌과 국어학 연구를 근거로 북한을 포함한 여러 땅 이름이 어디서 왔는지 풀어 간다. 비슷한 지명을 묶어 유래를 비교하며 잘못 알려진 이야기들을 바로잡으려 한다.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261130/editions.json#9788950961701",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9791196874407",
+  "field": "title",
+  "value": "나에게 주는 마지막 선물 자서전, 쉽게 쓰는 101가지 문답",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000217686",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9791196874407",
+  "field": "authors",
+  "value": "김현옥 지음",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000217686",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9791196874407",
+  "field": "contents",
+  "value": "내세울 것 없이 살았다고 여기는 사람도 자서전을 쓸 수 있을까. 김현옥은 어린 시절부터 은퇴 이후까지 나이대별 예문을 따라 자기 삶을 적어 보게 한다. 자료 모으기와 제목 짓기, 맞춤법, 인쇄와 보관까지 책 한 권을 만드는 과정을 안내한다.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261130/editions.json#9791196874407",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9791185346489",
+  "field": "title",
+  "value": "나의 인생 이야기 자서전 쓰기 : 누구나 쉽게 시작하는 자서전 집필 가이드",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000285203",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9791185346489",
+  "field": "authors",
+  "value": "조성일 지음",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000285203",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9791185346489",
+  "field": "contents",
+  "value": "카톡을 보낼 줄 알면 자서전도 쓸 수 있을까. 조성일은 평소 쓰는 말을 문장으로 옮기는 연습에서 출발해 연보 작성, 키워드 뽑기, 기획과 취재, 퇴고와 출간까지 여덟 단계로 자서전 쓰기를 나눈다. 메모가 글로 바뀌는 과정을 사례로 보여 준다.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261130/editions.json#9791185346489",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788955612080",
+  "field": "title",
+  "value": "자기 역사를 쓴다는 것 : 역사의 흐름속에서 개인이 삶을 기록하는 방법",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000228489",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788955612080",
+  "field": "authors",
+  "value": "다치바나 다카시 지음 ; 이언숙 옮김",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000228489",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788955612080",
+  "field": "contents",
+  "value": "한 사람의 일생을 적다 보면 그가 지나온 시대도 함께 적히게 된다. 일본의 저술가 다치바나 다카시는 자서전 대신 자기 역사 쓰기를 제안하며 연표를 만들어 기억을 되살리는 법을 설명한다. 개인의 일화를 역사적 사건과 겹쳐 기록하는 방법을 다룬다.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261130/editions.json#9788955612080",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9791188990238",
+  "field": "title",
+  "value": "우리말의 탄생 : 최초의 국어사전 만들기 50년의 역사",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000119352",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9791188990238",
+  "field": "authors",
+  "value": "최경봉 지음",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000119352",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9791188990238",
+  "field": "contents",
+  "value": "말을 모아 사전 한 권을 엮는 데 왜 50년이 걸렸을까. 최경봉은 서울역 창고에서 나온 원고 뭉치에서 출발해 『조선말큰사전』이 완성되기까지를 따라간다. 주시경과 광문회, 조선어학회 사람들이 어떤 말을 싣고 어떻게 표준을 정했는지 다룬다.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261130/editions.json#9791188990238",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788971994443",
+  "field": "title",
+  "value": "한글의 탄생 : <문자>라는 기적",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000116833",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788971994443",
+  "field": "authors",
+  "value": "노마 히데키 지음 ; 김진아, 김기연, 박수진 [공]옮김",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000116833",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788971994443",
+  "field": "contents",
+  "value": "문자를 새로 만든다는 것은 어떤 일이었을까. 일본의 한국어학자 노마 히데키는 한자와 구결로 글을 읽던 시대에서 출발해 훈민정음이 소리를 형태로 옮긴 원리를 풀어 간다. 정음이 지식의 판도를 바꾸고 글꼴로 발전해 온 과정까지 살핀다.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261130/editions.json#9788971994443",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788997379293",
+  "field": "title",
+  "value": "방언정담",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000020123",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788997379293",
+  "field": "authors",
+  "value": "한성우 지음",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000020123",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "isbn": "9788997379293",
+  "field": "contents",
+  "value": "서울 사람도 사투리를 쓴다면 표준어란 무엇일까. 국어학자 한성우가 남도에서 두만강까지 방언을 조사하며 만난 사람과 풍경을 적었다. 말 속에 쌓인 삶과 역사를 읽고, 사투리를 둘러싼 편견과 지역 갈등의 문제도 짚는다.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261130/editions.json#9788997379293",
+  "checked_on": "2026-12-01"
+ }
+]

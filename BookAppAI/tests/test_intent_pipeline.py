@@ -17,6 +17,11 @@ from app.services.prompt_templates import PromptTemplateBuilder
     ("실화를 읽고 독서 모임에서 이야기해 보고 싶어요", "STORY"),
     ("서점 주인의 이야기를 읽고 모임에서 이야기하고 싶어요", "STORY"),
     ("가족의 대화 예시를 독서 모임에서 나눌 수 있는 소설", "STORY"),
+    ("매일 쓰는 우리말의 유래를 이야기처럼 읽을 수 있는 책이 있을까요?", "ANY"),
+    ("아버지가 살아온 이야기를 같이 책으로 남기고 싶어요. 처음으로 자기 삶을 글로 쓰는 데 도움이 될 책 있나요?", "ANY"),
+    ("새로운 나라에서 언어를 배우며 살아가는 이웃의 이야기가 궁금해요.", "STORY"),
+    ("월급을 받기 시작한 사회초년생이 예산과 저축을 배우기 좋은 책", "PRACTICAL"),
+    ("상실을 겪은 뒤 일상을 회복해 가는 이야기가 읽고 싶어", "STORY"),
 ])
 async def test_conversation_examples_and_narrative_requests(query, form):
     assert (await IntentAnalyzer().analyze(query)).requested_form == form
