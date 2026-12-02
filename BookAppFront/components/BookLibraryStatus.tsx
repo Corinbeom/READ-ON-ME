@@ -2,12 +2,11 @@ import { type ReactNode, useCallback, useState } from 'react';
 import { ActivityIndicator, Text, View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
 import { useDispatch, useSelector } from 'react-redux';
-import { bookApi } from '@/src/services/api';
 import AppButton from '@/components/ui/AppButton';
 import { Colors } from '@/constants/Colors';
 import { useColorScheme } from '@/hooks/useColorScheme';
 import type { AppDispatch, RootState } from '@/src/store';
-import { emptyLibraryStatus, fetchLibraryStatus, libraryStatusKey, readingStatusLabels, saveLibraryStatus, selectedByIsbn } from '@/src/store/libraryStatusSlice';
+import { emptyLibraryStatus, fetchLibraryStatus, libraryStatusKey, readingStatusLabels, saveLibraryStatus, saveLibraryStatusByIsbn, selectedByIsbn } from '@/src/store/libraryStatusSlice';
 import { ReadingStatus } from '@/src/types/readingStatus';
 import { getBookLibraryStatusStyles } from './styles/BookLibraryStatus.styles';
 
@@ -33,9 +32,9 @@ export function NewBookLibraryStatus({ isbn, userId, onSaved }: { isbn: string; 
     setSaving(true);
     setError(false);
     try {
-      const { data } = await bookApi.updateBookStatusByIsbn(isbn, status, { handleErrorLocally: true });
-      dispatch(selectedByIsbn({ userId, bookId: data, status }));
-      onSaved(data);
+      const bookId = await dispatch(saveLibraryStatusByIsbn({ isbn, status })).unwrap();
+      dispatch(selectedByIsbn({ userId, bookId, status }));
+      onSaved(bookId);
     } catch {
       setError(true);
     } finally {

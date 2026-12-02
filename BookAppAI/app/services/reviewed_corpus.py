@@ -222,13 +222,19 @@ async def _rank_by_embedding(db, editions, query_vector):
     return ranked
 
 
-async def search_reviewed(db, query, outcome=None, *, index=None, timings=None):
-    """Pilot retrieval in the reviewed embedding space, limited to current, permitted inputs."""
-    import_start = perf_counter()
+def search_modules():
+    """Imports search dependencies lazily to avoid an import cycle; startup calls this so the first search does not pay."""
     from app.services.reviewed_release import load_index
     from app.services import embedding_backend
     from app.services.intent_classifier import IntentAnalyzer
     from app.services.reference_search import exclude_comparison_work
+    return load_index, embedding_backend, IntentAnalyzer, exclude_comparison_work
+
+
+async def search_reviewed(db, query, outcome=None, *, index=None, timings=None):
+    """Pilot retrieval in the reviewed embedding space, limited to current, permitted inputs."""
+    import_start = perf_counter()
+    load_index, embedding_backend, IntentAnalyzer, exclude_comparison_work = search_modules()
 
     if timings is not None:
         timings["candidate_import_ms"] = (perf_counter() - import_start) * 1000

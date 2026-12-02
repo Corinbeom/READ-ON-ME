@@ -18,6 +18,7 @@ from app.corpus_policy import CorpusPermissionError, hold_pending_jobs
 from app.routers import data_builder, recommendation
 from app.services.shelf_keywords import run_worker as run_shelf_keyword_worker
 from app.services.model_http import model_tls_context
+from app.services.reviewed_corpus import search_modules
 from app.security import require_internal_token
 import app.database as _db
 from app.config import validate_prod_config
@@ -39,6 +40,7 @@ async def lifespan(app: FastAPI):
         except OSError:
             # A provider configuration error must not take the local API down at startup.
             logging.getLogger("uvicorn.error").warning("Could not prepare model provider TLS trust store")
+        search_modules()
     _db.init_db()           # 검증 통과 후 엔진 생성
     try:
         if temporary:

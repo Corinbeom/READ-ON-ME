@@ -333,7 +333,7 @@ export const operationsApi = {
 };
 
 // 🔹 책 관련 API
-type LocalRequestOptions = { signal?: AbortSignal; handleErrorLocally?: boolean };
+type LocalRequestOptions = { signal?: AbortSignal; handleErrorLocally?: boolean; timeout?: number };
 export type ReadingKeywordPick = Pick<BookDto, 'isbn13' | 'title' | 'authors' | 'thumbnail'>;
 
 export interface DailyBookChoice {
