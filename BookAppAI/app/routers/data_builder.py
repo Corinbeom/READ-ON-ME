@@ -3,7 +3,7 @@ from time import perf_counter
 from typing import Annotated
 from fastapi import APIRouter, Depends, HTTPException, Header, Response
 from sqlalchemy.ext.asyncio import AsyncSession
-from app.corpus_policy import require_verified_corpus
+from app.corpus_policy import CorpusPermissionError, require_verified_corpus
 from app import database
 from app.database import get_db
 from app.services.daily_choices import daily_choices, korean_today
@@ -84,7 +84,11 @@ async def reviewed_detail(isbn: str, x_reviewed_release: str = Header(), release
     async with db.begin():
         await db.execute(text("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ"))
         await verified_index(db, release)
-        fields, version = await read_inputs(db, isbn, EMBEDDING_USES)
+        try:
+            fields, version = await read_inputs(db, isbn, EMBEDDING_USES)
+        except CorpusPermissionError:
+            # An edition outside the reviewed corpus is absent, not an outage; the release proof above still gates 503.
+            raise HTTPException(status_code=404, detail="No reviewed detail") from None
         indexed = await db.scalar(text("""
             SELECT 1 FROM corpus_derived_artifacts WHERE isbn=:isbn AND input_version=:version
             AND kind='embedding' AND model_version=:model

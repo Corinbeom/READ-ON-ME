@@ -64,6 +64,29 @@ export const saveLibraryStatus = createAsyncThunk<ReadingStatus, LibraryStatusTa
   } }
 );
 
+// A first save by ISBN can outlast the default timeout while the server looks up the catalog.
+const isbnSaveTimeoutMs = 30000;
+const libraryLists = {
+  [ReadingStatus.TO_READ]: 'toReadBooks', [ReadingStatus.READING]: 'readingBooks', [ReadingStatus.COMPLETED]: 'completedBooks',
+} as const;
+
+export const saveLibraryStatusByIsbn = createAsyncThunk<number, { isbn: string; status: ReadingStatus }>(
+  'libraryStatus/saveByIsbn',
+  async ({ isbn, status }) => {
+    try {
+      const { data } = await bookApi.updateBookStatusByIsbn(isbn, status, { handleErrorLocally: true, timeout: isbnSaveTimeoutMs });
+      return data;
+    } catch (failure) {
+      // The server keeps saving after the client gives up, so check before reporting a failure.
+      const { data } = await bookApi.getUserLibrary({ handleErrorLocally: true });
+      const books = (data as Partial<UserLibrary> | undefined)?.[libraryLists[status]];
+      const saved = Array.isArray(books) ? books.find((book) => book.isbn13 === isbn) : undefined;
+      if (saved) return saved.id;
+      throw failure;
+    }
+  }
+);
+
 export const removeLibraryBook = createAsyncThunk<void, LibraryStatusTarget, { state: StateView }>(
   'libraryStatus/remove',
   async ({ bookId }) => { await bookApi.removeLibraryBook(bookId, { handleErrorLocally: true }); },

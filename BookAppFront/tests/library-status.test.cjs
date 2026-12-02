@@ -199,3 +199,42 @@ test('logout clears private selections and ignores late writes even after the sa
   await qa.store.dispatch(qa.saveLibraryStatus({ userId: 88, bookId: 12, status: 'READING' }));
   assert.equal(qa.calls.save.length, 1);
 });
+
+function setupIsbnSave() {
+  const qa = setup();
+  const calls = { saveByIsbn: [], load: 0 };
+  const handlers = { saveByIsbn: async () => ({ data: 41 }), load: async () => emptyLibrary() };
+  const source = readFileSync(path.join(__dirname, '../src/store/libraryStatusSlice.ts'), 'utf8');
+  const { outputText } = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 } });
+  const api = {
+    updateBookStatusByIsbn: (isbn, status, options) => {
+      assert.equal(options.handleErrorLocally, true);
+      assert.ok(options.timeout > 10000);
+      calls.saveByIsbn.push({ isbn, status });
+      return handlers.saveByIsbn();
+    },
+    getUserLibrary: () => { calls.load++; return handlers.load(); },
+  };
+  const context = { exports: {}, require(name) {
+    if (name === '@reduxjs/toolkit') return require('@reduxjs/toolkit');
+    if (name.endsWith('/api')) return { bookApi: api };
+    if (name.endsWith('/readingStatus')) return { ReadingStatus };
+    throw new Error('Unexpected import '+name);
+  } };
+  vm.runInNewContext(outputText, context);
+  return { store: qa.store, calls, handlers, save: (arg) => qa.store.dispatch(context.exports.saveLibraryStatusByIsbn(arg)).unwrap() };
+}
+
+test('an ISBN save that times out is confirmed from the library before it is reported as failed', async () => {
+  const qa = setupIsbnSave();
+  assert.equal(await qa.save({ isbn: '9788936434267', status: 'TO_READ' }), 41);
+  assert.equal(qa.calls.load, 0);
+
+  qa.handlers.saveByIsbn = async () => { throw new Error('timeout of 30000ms exceeded'); };
+  qa.handlers.load = async () => ({ data: { readingBooks: [], completedBooks: [], toReadBooks: [{ id: 52, isbn13: '9788936434267' }] } });
+  assert.equal(await qa.save({ isbn: '9788936434267', status: 'TO_READ' }), 52);
+
+  await assert.rejects(qa.save({ isbn: '9788936434267', status: 'READING' }), { message: /timeout/ });
+  qa.handlers.load = async () => ({ data: {} });
+  await assert.rejects(qa.save({ isbn: '9788936434267', status: 'TO_READ' }), { message: /timeout/ });
+});

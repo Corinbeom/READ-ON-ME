@@ -100,12 +100,25 @@ public class BookService {
     @Transactional
     public Long resolveSelectedIsbn(String raw) {
         String isbn = IsbnNormalizer.toIsbn13(raw);
+        long started = System.nanoTime();
         return bookRepository.lockByIsbn(isbn).map(Book::getId).orElseGet(() -> {
+            long locked = System.nanoTime();
             Book reviewed = release.isBlank() ? null : reviewedCatalog.reviewedDetail(isbn, release);
+            long checked = System.nanoTime();
             Book catalog = reviewed == null ? lookup(isbn) : null;
+            long found = System.nanoTime();
             if (bookRepository.insertIdentity(isbn) == 1 && catalog != null) recordSelection(catalog);
-            return bookRepository.lockByIsbn(isbn).orElseThrow().getId();
+            Long id = bookRepository.lockByIsbn(isbn).orElseThrow().getId();
+            long done = System.nanoTime();
+            log.info("selected_isbn_resolved source={} lock_ms={} reviewed_ms={} catalog_ms={} store_ms={} total_ms={}",
+                    reviewed != null ? "REVIEWED" : "CATALOG", millis(started, locked), millis(locked, checked),
+                    millis(checked, found), millis(found, done), millis(started, done));
+            return id;
         });
+    }
+
+    private static long millis(long from, long to) {
+        return (to - from) / 1_000_000;
     }
 
     private void recordSelection(Book book) {
