@@ -53,11 +53,10 @@ async def test_unverified_release_still_reports_maintenance(monkeypatch, client)
     read_inputs.assert_not_awaited()
 
 
-def test_search_modules_are_importable_before_the_first_search():
-    import sys
-    from app.services.reviewed_corpus import search_modules
 
-    load_index, embedding_backend, analyzer, exclude = search_modules()
-    assert callable(load_index) and callable(exclude) and isinstance(analyzer, type)
-    assert {"app.services.intent_classifier", "app.services.reference_search"} <= set(sys.modules)
-    assert embedding_backend is sys.modules["app.services.embedding_backend"]
+def test_galpi_search_modules_are_preloaded_at_startup():
+    import sys
+    from app.main import SEARCH_MODULES, preload_search_modules
+
+    preload_search_modules()
+    assert set(SEARCH_MODULES) <= set(sys.modules)
