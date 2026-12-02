@@ -48,7 +48,9 @@ services:
       CORS_URL: ${WEB_ORIGIN:?required}
       AI_SEARCH_MAX_CONCURRENT: "1"
       SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE: "4"
-      SERVER_TOMCAT_THREADS_MAX: "40"
+      SERVER_TOMCAT_THREADS_MAX: "20"
+      # glibc creates up to 8 malloc arenas per CPU; on the 1GB VM they held 104MB.
+      MALLOC_ARENA_MAX: "2"
       SERVER_TOMCAT_THREADS_MIN_SPARE: "2"
       JAVA_OPTS: -Xms64m -Xmx192m -XX:MaxMetaspaceSize=128m -XX:ReservedCodeCacheSize=32m -XX:MaxDirectMemorySize=32m -Xss512k -XX:ActiveProcessorCount=1
     ports: [127.0.0.1:18080:8080]
