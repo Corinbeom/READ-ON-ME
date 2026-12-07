@@ -9,7 +9,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.database import get_db
 from app.schemas import ContentRecommendRequest, PickFromListRequest
 from app.security import require_internal_token
-from app.services.reviewed_corpus import pick_from_list as pick_reviewed_list
+from app.services.list_pick import pick_from_list as pick_reviewed_list
 from app.services.reviewed_release import configured_release, verified_index
 
 router = APIRouter()
