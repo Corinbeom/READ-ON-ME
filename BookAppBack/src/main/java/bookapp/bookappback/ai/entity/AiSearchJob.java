@@ -1,7 +1,9 @@
 package bookapp.bookappback.ai.entity;
 
+import bookapp.bookappback.ai.dto.AiSearchSource;
 import jakarta.persistence.*;
 import lombok.Getter;
+import org.hibernate.annotations.ColumnDefault;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
@@ -25,6 +27,11 @@ public class AiSearchJob {
 
     @Column(nullable = false, columnDefinition = "TEXT")
     private String query;
+
+    @Enumerated(EnumType.STRING)
+    @ColumnDefault("'CORPUS'")
+    @Column(nullable = false, length = 16)
+    private AiSearchSource source = AiSearchSource.CORPUS;
 
     @Column(nullable = false, length = 20)
     private String status;

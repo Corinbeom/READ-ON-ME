@@ -137,3 +137,17 @@ test('job submission waits for the original acknowledgement without extending po
 
   assert.deepEqual(calls, [['post', 30_000, 'stable-key'], ['get', 10_000, undefined]]);
 });
+
+test('job submission names the source and defaults to the reviewed list', async () => {
+  const { api, aiJobApi } = loadApi();
+  const bodies = [];
+  api.defaults.adapter = async (config) => {
+    bodies.push(JSON.parse(config.data));
+    return { status: 200, statusText: 'OK', data: {}, headers: {}, config };
+  };
+
+  await aiJobApi.submit('책 추천', 'corpus-key');
+  await aiJobApi.submit('책 추천', 'list-key', 'MY_LIST');
+
+  assert.deepEqual(bodies, [{ query: '책 추천', source: 'CORPUS' }, { query: '책 추천', source: 'MY_LIST' }]);
+});

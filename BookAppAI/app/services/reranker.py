@@ -136,8 +136,10 @@ def _reviewed_genre_match(book: Dict[str, Any], genre: str) -> bool:
     return genre.casefold() in {label.casefold() for label in labels if isinstance(label, str)}
 
 
-def _select_model_input(candidates: List[Dict[str, Any]], genre: str | None) -> List[Dict[str, Any]]:
-    top = candidates[:RERANK_CANDIDATE_LIMIT]
+def _select_model_input(
+    candidates: List[Dict[str, Any]], genre: str | None, limit: int = RERANK_CANDIDATE_LIMIT,
+) -> List[Dict[str, Any]]:
+    top = candidates[:limit]
     if not genre or genre.casefold() not in REVIEWED_GENRE_KEYS or len(top) < RERANK_CANDIDATE_LIMIT:
         return top
     reviewed = [book for book in candidates if _reviewed_genre_match(book, genre)]
@@ -310,6 +312,24 @@ async def rerank_with_gemini(
                                   verified_fallback, diagnostics)
 
 
+USER_LIST_LIMIT = 50
+USER_LIST_PICKS = 2
+
+
+async def rank_user_list(
+    query: str, candidates: List[Dict[str, Any]], request_id: str | None = None, outcome: dict | None = None,
+) -> List[Dict[str, Any]]:
+    # 사용자가 서재에 직접 담은 실존 책이고, 검수 밖 책은 제목·저자만 받으므로 검수 코퍼스 정책을 거치지 않는다.
+    listed = {str(book.get("isbn")) for book in candidates if book.get("isbn")}
+    ranked = await _rank_candidates(query, candidates, request_id=request_id, outcome=outcome,
+                                    verified_fallback=[], input_limit=USER_LIST_LIMIT)
+    # 근거가 확인된 이유가 없는 책과 입력에 없는 ISBN은 내보내지 않는다.
+    picked = [book for book in ranked if str(book.get("isbn")) in listed and book.get("reason")]
+    if not picked and outcome is not None and outcome.get("status") == "MODEL":
+        outcome.update(status="NO_MATCH", reason_code="NO_GROUNDED_PICK")
+    return picked[:USER_LIST_PICKS]
+
+
 async def _rank_candidates(
     query: str, candidates: List[Dict[str, Any]], requested_form: str = "ANY",
     request_id: str | None = None,
@@ -317,6 +337,7 @@ async def _rank_candidates(
     outcome: dict | None = None,
     verified_fallback: List[Dict[str, Any]] | None = None,
     diagnostics: dict | None = None,
+    input_limit: int = RERANK_CANDIDATE_LIMIT,
 ) -> List[Dict[str, Any]]:
     trace_id = (request_id or "-")[:64]
     fallback = []
@@ -378,7 +399,7 @@ async def _rank_candidates(
             outcome.update(status="NO_MATCH", reason_code="NO_ELIGIBLE_CANDIDATES")
         logger.info("Reranker skipped request_id=%s reason=NO_ELIGIBLE_CANDIDATES", trace_id)
         return []
-    top = _select_model_input(model_candidates, genre)
+    top = _select_model_input(model_candidates, genre, input_limit)
     if diagnostics is not None:
         diagnostics["model_input_isbns"] = [book["isbn"] for book in top]
     evidence_by_isbn = {str(book["isbn"]): _book_evidence(book) for book in top if book.get("isbn")}

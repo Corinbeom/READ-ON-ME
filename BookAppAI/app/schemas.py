@@ -40,3 +40,15 @@ class HomePicksRequest(BaseModel):
     reading: list[str]
     owned: list[str]
     peers: list[str]
+
+
+class ListBook(BaseModel):
+    """One book from the user's own list. Kakao contents are never sent; reviewed editions use reviewed fields."""
+    isbn13: Annotated[str, StringConstraints(pattern=r"^97[89]\d{10}$")]
+    title: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=300)]
+    authors: list[Annotated[str, StringConstraints(max_length=100)]] = Field(default_factory=list, max_length=20)
+
+
+class PickFromListRequest(BaseModel):
+    query: Annotated[str, StringConstraints(strip_whitespace=True, max_length=500)]
+    books: list[ListBook] = Field(max_length=50)
