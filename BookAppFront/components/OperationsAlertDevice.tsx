@@ -1,0 +1,63 @@
+import { BellRing } from 'lucide-react-native';
+import { useState } from 'react';
+import { Text, View } from 'react-native';
+import { insightStyles as styles } from '@/components/styles/OperationsInsights.styles';
+import AppButton from '@/components/ui/AppButton';
+import { Colors } from '@/constants/Colors';
+import { useColorScheme } from '@/hooks/useColorScheme';
+import { operationsApi } from '@/src/services/api';
+import { enableWebPush } from '@/src/services/webPush';
+
+type Outcome = { tone: 'ok' | 'problem'; message: string };
+
+/** Registers this browser for the operator's 09:00 alert push and sends a test so the operator sees it arrive. */
+export default function OperationsAlertDevice() {
+  const colors = Colors[useColorScheme() ?? 'light'];
+  const [busy, setBusy] = useState(false);
+  const [outcome, setOutcome] = useState<Outcome>();
+
+  const enable = async () => {
+    setBusy(true);
+    setOutcome(undefined);
+    try {
+      const result = await enableWebPush();
+      if (result === 'ios-home-screen') {
+        setOutcome({ tone: 'problem', message: 'iPhone에서는 Safari 공유 → 홈 화면에 추가한 앱에서만 알림을 받을 수 있어요.' });
+        return;
+      }
+      if (result !== 'push') {
+        setOutcome({ tone: 'problem', message: '이 브라우저에서는 알림을 켜지 못했어요. 알림 권한을 허용했는지, 서버에 푸시 키가 있는지 확인해주세요.' });
+        return;
+      }
+      const { data } = await operationsApi.testAlertPush();
+      setOutcome(data.data.ok > 0
+        ? { tone: 'ok', message: `테스트 알림을 보냈어요 (${data.data.ok}대). 이 기기에 알림이 왔는지 확인해주세요.` }
+        : { tone: 'problem', message: '구독은 됐지만 보내지 못했어요. 서버의 VAPID 키 설정을 확인해주세요.' });
+    } catch {
+      setOutcome({ tone: 'problem', message: '테스트 알림을 보내지 못했어요. 잠시 후 다시 시도해주세요.' });
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <View testID="operations-alert-device" style={[styles.card, { borderColor: colors.line, backgroundColor: colors.card }]}>
+      <View style={styles.alertRow}>
+        <BellRing size={18} color={colors.text} aria-hidden />
+        <View style={styles.alertText}>
+          <Text accessibilityRole="header" style={[styles.title, { color: colors.text }]}>운영 알림</Text>
+          <Text style={[styles.note, { color: colors.inkSoft }]}>
+            &apos;오늘 확인할 것&apos;에 항목이 생긴 날만 아침 9시에 한 번 알려드려요. 문제가 없는 날은 보내지 않아요.
+          </Text>
+        </View>
+      </View>
+      <AppButton title="이 기기에서 운영 알림 받기" compact variant="secondary" loading={busy} disabled={busy}
+        onPress={() => void enable()} style={styles.inlineAction} />
+      {outcome ? (
+        <Text accessibilityRole="alert" style={[styles.label, { color: outcome.tone === 'ok' ? colors.success : colors.danger }]}>
+          {outcome.message}
+        </Text>
+      ) : null}
+    </View>
+  );
+}

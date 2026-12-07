@@ -99,6 +99,7 @@ class OperationsSecurityTest {
                 .andExpect(jsonPath("$.data.items[0].nickname").value("KakaoUser"))
                 .andExpect(jsonPath("$.data.items[0].provider").value("KAKAO"))
                 .andExpect(jsonPath("$.data.items[0].joinedAt").isString())
+                .andExpect(jsonPath("$.data.items[0].lastSeenAt").doesNotExist())
                 .andExpect(jsonPath("$.data.items[0].kakao_id").doesNotExist())
                 .andExpect(jsonPath("$.data.items[1].email").doesNotExist())
                 .andExpect(jsonPath("$.data.items[1].password").doesNotExist())
@@ -119,13 +120,14 @@ class OperationsSecurityTest {
 
         ZonedDateTime now = ZonedDateTime.now();
         jdbc.sql("""
-                INSERT INTO users (id, email, password, kakao_id, nickname, created_at) VALUES
-                    (901, 'overview@example.test', 'fixture', NULL, 'Overview01', :today),
-                    (902, NULL, NULL, 98765, 'Overview02', :earlier),
-                    (903, 'older@example.test', 'fixture', NULL, 'Overview03', :older)
+                INSERT INTO users (id, email, password, kakao_id, nickname, created_at, last_seen_at) VALUES
+                    (901, 'overview@example.test', 'fixture', NULL, 'Overview01', :today, :today),
+                    (902, NULL, NULL, 98765, 'Overview02', :earlier, :earlier),
+                    (903, 'older@example.test', 'fixture', NULL, 'Overview03', :older, :month)
                 """).param("today", OperationsUserOverviewController.seoulDayStart(now, 0))
                 .param("earlier", OperationsUserOverviewController.seoulDayStart(now, 6))
-                .param("older", OperationsUserOverviewController.seoulDayStart(now, 7)).update();
+                .param("older", OperationsUserOverviewController.seoulDayStart(now, 7))
+                .param("month", OperationsUserOverviewController.seoulDayStart(now, 29)).update();
         jdbc.sql("""
                 INSERT INTO books (id, isbn13, title, embedded) VALUES
                     (901, '9780000000001', 'A', false), (902, '9780000000002', 'B', false)
@@ -150,7 +152,10 @@ class OperationsSecurityTest {
                 .andExpect(jsonPath("$.data.toReadBooks").value(1))
                 .andExpect(jsonPath("$.data.readingBooks").value(1))
                 .andExpect(jsonPath("$.data.completedBooks").value(1))
-                .andExpect(jsonPath("$.data.galpiUsersLastDay").value(2));
+                .andExpect(jsonPath("$.data.galpiUsersLastDay").value(2))
+                .andExpect(jsonPath("$.data.activeToday").value(1))
+                .andExpect(jsonPath("$.data.activeLastSevenDays").value(2))
+                .andExpect(jsonPath("$.data.activeLastThirtyDays").value(3));
     }
 
     @Test

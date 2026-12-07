@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
+import OperationsUserDetail from '@/components/OperationsUserDetail';
 import OperationsUserList from '@/components/OperationsUserList';
 import AppButton from '@/components/ui/AppButton';
 import ScreenState from '@/components/ui/ScreenState';
@@ -20,6 +21,7 @@ export default function OperationsUserOverview({ revision, recommendation }: Pro
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const [showList, setShowList] = useState(false);
+  const [selected, setSelected] = useState<number>();
 
   useEffect(() => {
     const controller = new AbortController();
@@ -34,9 +36,10 @@ export default function OperationsUserOverview({ revision, recommendation }: Pro
 
   return (
     <>
-      <AppButton title={showList ? '유저 현황으로' : '유저 목록 보기'} variant="secondary" compact style={styles.listAction}
-        onPress={() => setShowList(value => !value)} />
-      {showList ? <OperationsUserList revision={revision} /> : failed
+      <AppButton title={selected ? '유저 목록으로' : showList ? '유저 현황으로' : '유저 목록 보기'} variant="secondary" compact
+        style={styles.listAction} onPress={() => selected ? setSelected(undefined) : setShowList(value => !value)} />
+      {selected ? <OperationsUserDetail id={selected} revision={revision} />
+        : showList ? <OperationsUserList revision={revision} onSelect={setSelected} /> : failed
         ? <ScreenState title="유저 현황을 불러오지 못했어요" action="다시 시도" onAction={() => setAttempt(value => value + 1)} />
         : overview ? <OverviewMetrics overview={overview} recommendation={recommendation} />
         : <ScreenState title="유저 현황을 불러오고 있어요" loading />}
@@ -47,6 +50,11 @@ export default function OperationsUserOverview({ revision, recommendation }: Pro
 function OverviewMetrics({ overview, recommendation }: { overview: UserOverview; recommendation: Props['recommendation'] }) {
   return (
     <>
+      <MetricGroup title="활동 회원" note="마지막 접속(로그인·세션 갱신, 하루 한 번 기록) 기준 · 한국 날짜" metrics={[
+        ['오늘', accounts(overview.activeToday, overview.totalUsers)],
+        ['최근 7일', accounts(overview.activeLastSevenDays, overview.totalUsers)],
+        ['최근 30일', accounts(overview.activeLastThirtyDays, overview.totalUsers)],
+      ]} />
       <MetricGroup title="가입 현황" note="오늘과 최근 7일은 한국 날짜 기준" metrics={[
         ['전체 가입자', count(overview.totalUsers, '명')],
         ['오늘 신규 가입', count(overview.joinedToday, '명')],

@@ -1,0 +1,46 @@
+const assert = require('node:assert/strict');
+const { readFileSync } = require('node:fs');
+const path = require('node:path');
+const test = require('node:test');
+const vm = require('node:vm');
+const ts = require('typescript');
+
+const source = readFileSync(path.join(__dirname, '../src/utils/operationsInsights.ts'), 'utf8');
+const { outputText } = ts.transpileModule(source, {
+  compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
+});
+const context = { exports: {} };
+vm.runInNewContext(outputText, context);
+const { percent, barWidth, latestCompleteCohort, refLabel, reasonLabel, weekLabel, lastSeenLabel, outcomeLabel, shelfStatusLabel } = context.exports;
+
+const now = new Date('2026-12-09T10:00:00+09:00');
+
+test('formatting helpers', () => {
+  assert.equal(percent(1, 3), '33%');
+  assert.equal(percent(1, 0), '—');
+  assert.equal(barWidth(0, 10), '0%');
+  assert.equal(barWidth(1, 1000), '2%');
+  assert.equal(barWidth(5, 10), '50%');
+  assert.equal(latestCompleteCohort([{ complete: true, weekStart: 'a' }, { complete: false, weekStart: 'b' }]).weekStart, 'a');
+  assert.equal(latestCompleteCohort([]), null);
+  assert.equal(refLabel('direct'), '경로 없음');
+  assert.equal(reasonLabel('MY_LIST_PARTIAL'), '내 목록 한 권 + 새 책 한 권 (MY_LIST_PARTIAL)');
+  assert.equal(reasonLabel('SOMETHING_NEW'), 'SOMETHING_NEW');
+  assert.equal(refLabel('threads'), 'threads');
+  assert.equal(weekLabel('2026-11-30'), '11/30 주');
+});
+
+test('last seen is counted in Seoul calendar days', () => {
+  assert.equal(lastSeenLabel(null, now), '접속 기록 없음');
+  assert.equal(lastSeenLabel('2026-12-09T00:30:00+09:00', now), '오늘 접속');
+  assert.equal(lastSeenLabel('2026-12-08T23:50:00+09:00', now), '어제 접속');
+  assert.equal(lastSeenLabel('2026-12-08T14:59:00Z', now), '어제 접속');
+  assert.equal(lastSeenLabel('2026-12-08T15:00:00Z', now), '오늘 접속');
+  assert.equal(lastSeenLabel('2026-11-29T12:00:00+09:00', now), '10일 전 접속');
+});
+
+test('detail labels', () => {
+  assert.equal(outcomeLabel('no_match'), '결과 없음');
+  assert.equal(outcomeLabel('weird'), 'weird');
+  assert.equal(shelfStatusLabel('READING'), '읽는 중');
+});

@@ -5,6 +5,11 @@ import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useSelector } from 'react-redux';
 import AppButton from '@/components/ui/AppButton';
+import OperationsAlertDevice from '@/components/OperationsAlertDevice';
+import OperationsAttention from '@/components/OperationsAttention';
+import OperationsGalpiQuality from '@/components/OperationsGalpiQuality';
+import OperationsGrowth from '@/components/OperationsGrowth';
+import OperationsLimits from '@/components/OperationsLimits';
 import OperationsRecommendationFeedback from '@/components/OperationsRecommendationFeedback';
 import OperationsUserOverview from '@/components/OperationsUserOverview';
 import ScreenState from '@/components/ui/ScreenState';
@@ -15,6 +20,17 @@ import type { RootState } from '@/src/store';
 import { Spacing, Typography, UI } from '@/src/styles/designTokens';
 import { SCREEN_LAYOUT } from '@/src/styles/screenLayout';
 import { feedbackCategories, feedbackStatuses, type FeedbackCategory, type FeedbackStatus } from '@/src/utils/feedback';
+import type { Attention, AttentionItem, Growth } from '@/src/utils/operationsInsights';
+
+type Section = 'feedback' | 'recommendation-feedback' | 'users' | 'growth' | 'galpi-quality' | 'health';
+const sections: { value: Section; label: string }[] = [
+  { value: 'growth', label: '성장' },
+  { value: 'galpi-quality', label: '갈피 품질' },
+  { value: 'feedback', label: '일반 피드백' },
+  { value: 'recommendation-feedback', label: '추천 피드백' },
+  { value: 'users', label: '유저 현황' },
+  { value: 'health', label: '운영 현황' },
+];
 
 const uptimeUrl = 'https://github.com/Corinbeom/READ-ON-ME/actions/workflows/public-uptime.yml';
 const uptimeApi = 'https://api.github.com/repos/Corinbeom/READ-ON-ME/actions/workflows/public-uptime.yml/runs?branch=main&status=completed&per_page=15';
@@ -43,7 +59,13 @@ function OperationsDashboard() {
   const [summaryError, setSummaryError] = useState('');
   const [denied, setDenied] = useState(false);
   const [revision, setRevision] = useState(0);
-  const [section, setSection] = useState<'feedback' | 'recommendation-feedback' | 'users' | 'health'>('feedback');
+  const [section, setSection] = useState<Section>('growth');
+  const [growth, setGrowth] = useState<Growth | null>(null);
+  const [growthFailed, setGrowthFailed] = useState(false);
+  const [attention, setAttention] = useState<Attention | null>(null);
+  const [attentionFailed, setAttentionFailed] = useState(false);
+  const [alerts, setAlerts] = useState<AttentionItem[] | null>(null);
+  const [alertsFailed, setAlertsFailed] = useState(false);
   const [uptime, setUptime] = useState<UptimeRun | null>();
   const [category, setCategory] = useState<FeedbackCategory | ''>('');
   const [status, setStatus] = useState<FeedbackStatus | ''>('');
@@ -95,6 +117,30 @@ function OperationsDashboard() {
     });
     return () => controller.abort();
   }, [beforeId, canLoadFeedback, category, revision, status]);
+
+  useEffect(() => {
+    if (!canLoadFeedback) return;
+    const controller = new AbortController();
+    setGrowthFailed(false);
+    setAttentionFailed(false);
+    setAlertsFailed(false);
+    void operationsApi.alerts(controller.signal).then(({ data }) => {
+      if (!controller.signal.aborted) setAlerts(data.data);
+    }).catch(() => {
+      if (!controller.signal.aborted) setAlertsFailed(true);
+    });
+    void operationsApi.growth(controller.signal).then(({ data }) => {
+      if (!controller.signal.aborted) setGrowth(data.data);
+    }).catch(() => {
+      if (!controller.signal.aborted) setGrowthFailed(true);
+    });
+    void operationsApi.attention(controller.signal).then(({ data }) => {
+      if (!controller.signal.aborted) setAttention(data.data);
+    }).catch(() => {
+      if (!controller.signal.aborted) setAttentionFailed(true);
+    });
+    return () => controller.abort();
+  }, [canLoadFeedback, revision]);
 
   useEffect(() => {
     if (!canLoadFeedback) return;
@@ -166,18 +212,14 @@ function OperationsDashboard() {
       contentContainerStyle={[styles.content, { paddingBottom: Math.max(insets.bottom, Spacing.xl) }]}>
       <View style={styles.row}>
         <View style={styles.filters}>
-          <AppButton title="일반 피드백" compact variant={section === 'feedback' ? 'primary' : 'ghost'}
-            accessibilityState={{ selected: section === 'feedback' }} disabled={!!saving} onPress={() => setSection('feedback')} />
-          <AppButton title="추천 피드백" compact variant={section === 'recommendation-feedback' ? 'primary' : 'ghost'}
-            accessibilityState={{ selected: section === 'recommendation-feedback' }} disabled={!!saving}
-            onPress={() => setSection('recommendation-feedback')} />
-          <AppButton title="유저 현황" compact variant={section === 'users' ? 'primary' : 'ghost'}
-            accessibilityState={{ selected: section === 'users' }} disabled={!!saving} onPress={() => setSection('users')} />
-          <AppButton title="운영 현황" compact variant={section === 'health' ? 'primary' : 'ghost'}
-            accessibilityState={{ selected: section === 'health' }} disabled={!!saving} onPress={() => setSection('health')} />
+          {sections.map(item => (
+            <AppButton key={item.value} title={item.label} compact variant={section === item.value ? 'primary' : 'ghost'}
+              accessibilityState={{ selected: section === item.value }} disabled={!!saving} onPress={() => setSection(item.value)} />
+          ))}
         </View>
         <AppButton title="새로고침" compact variant="ghost" disabled={!!saving} onPress={refresh} />
       </View>
+      <OperationsAttention items={alerts} failed={alertsFailed} onRetry={refresh} />
       {summaryError ? <Text accessibilityRole="alert" style={[Typography.label, { color: colors.danger }]}>{summaryError}</Text> : null}
       {section === 'feedback' ? <>
         <View style={styles.row}>
@@ -251,7 +293,9 @@ function OperationsDashboard() {
           </View>
         ) : null}
       </> : section === 'recommendation-feedback' ? <OperationsRecommendationFeedback revision={revision} />
-        : section === 'users' ? <OperationsUserOverview revision={revision} recommendation={summary.recommendation} /> : <>
+        : section === 'users' ? <OperationsUserOverview revision={revision} recommendation={summary.recommendation} />
+        : section === 'growth' ? <OperationsGrowth growth={growth} failed={growthFailed} onRetry={refresh} />
+        : section === 'galpi-quality' ? <OperationsGalpiQuality revision={revision} /> : <>
         <View style={[styles.card, { borderColor: colors.line, backgroundColor: colors.card }]}>
           <Text style={[Typography.section, text]}>갈피 추천 · 최근 24시간</Text>
           <View style={styles.metrics}>
@@ -269,6 +313,8 @@ function OperationsDashboard() {
           {uptime ? <Text style={[Typography.caption, muted]}>{uptime.event === 'schedule' ? '예약 점검' : '수동 점검'} · {dateLabel(uptime.run_started_at)}</Text> : null}
           <Link href={uptimeUrl} asChild><AppButton title="GitHub 점검 기록" compact variant="secondary" /></Link>
         </View>
+        <OperationsLimits attention={attention} failed={attentionFailed} />
+        <OperationsAlertDevice />
       </>}
     </ScrollView>
   );

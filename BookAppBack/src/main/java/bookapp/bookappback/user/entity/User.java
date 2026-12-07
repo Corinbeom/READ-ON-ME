@@ -54,6 +54,10 @@ public class User {
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
+    // Written only by UserActivity with a conditional update; never set through the entity.
+    @Column(name = "last_seen_at", insertable = false, updatable = false)
+    private LocalDateTime lastSeenAt;
+
     public User(String email, String password, String nickname, String profileImage, Integer birthYear) {
         this.email = email;
         this.password = password;
