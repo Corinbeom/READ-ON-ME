@@ -57,6 +57,13 @@ dependencies {
 
 	// Rate Limiting — Redis 기반 (StringRedisTemplate + INCR/EXPIRE)
 
+	// 웹 푸시(VAPID) — web-push가 끌어오는 옛 bcprov-jdk15on 대신 jdk18on을 쓴다
+	implementation("nl.martijndwars:web-push:5.1.1") {
+		exclude group: "org.bouncycastle", module: "bcprov-jdk15on"
+	}
+	implementation("org.bouncycastle:bcprov-jdk18on:1.79")
+	implementation("org.bitbucket.b_c:jose4j:0.9.6")
+
 	// 테스트
 	testImplementation("org.springframework.boot:spring-boot-starter-test")
 	testImplementation("org.springframework.security:spring-security-test")

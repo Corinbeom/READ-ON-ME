@@ -1,8 +1,8 @@
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import React, { useState, useEffect } from 'react';
+import React, { useCallback, useState, useEffect } from 'react';
 import { View, Text, TouchableOpacity, FlatList, ScrollView, Modal } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
-import { router } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
 import TabScreen, { TabHeader } from '@/components/TabScreen';
 import LibraryShelf, { LibraryBookCard, LibraryDiscovery, openLibraryImport } from '@/components/LibraryShelf';
 import LibraryBookActions from '@/components/LibraryBookActions';
@@ -25,6 +25,7 @@ import type { BookDto } from '@/src/types/BookDto';
 import type { Review } from '@/src/types/review';
 import { ReadingStatus } from '@/src/types/readingStatus';
 import { rememberShelfStatus } from '@/src/store/libraryStatusSlice';
+import { libraryWatchApi } from '@/src/services/api';
 
 const emptyLibrary: UserLibrary = { toReadBooks: [], readingBooks: [], completedBooks: [] };
 type LibraryList = { title: string; status?: ReadingStatus };
@@ -42,6 +43,19 @@ export default function MyLibraryScreen() {
   const hasBooks = libraryBookCount(userLibrary) > 0;
   const [list, setList] = useState<LibraryList | null>(null);
   const [managedBook, setManagedBook] = useState<ManagedBook | null>(null);
+  const [watchedIds, setWatchedIds] = useState<ReadonlySet<number>>(new Set());
+
+  useFocusEffect(useCallback(() => {
+    if (!isAuthenticated || !user?.library_code) {
+      setWatchedIds(new Set());
+      return;
+    }
+    const controller = new AbortController();
+    libraryWatchApi.list(controller.signal)
+      .then(({ data }) => { if (!controller.signal.aborted) setWatchedIds(new Set(data.data.map(watch => watch.bookId))); })
+      .catch(() => undefined);
+    return () => controller.abort();
+  }, [isAuthenticated, user?.library_code]));
   const editing = managedBook && isAuthenticated && managedBook.userId === user?.id ? managedBook : null;
   const colorScheme = useColorScheme() ?? 'light';
   const styles = getMyLibraryScreenStyles(colorScheme);
@@ -136,7 +150,7 @@ export default function MyLibraryScreen() {
                   ))}
                 </View>
                 {statItems.map(item => (
-                  <LibraryShelf key={item.status} title={item.title} books={item.books}
+                  <LibraryShelf key={item.status} title={item.title} books={item.books} watchedIds={watchedIds}
                     onShowAll={() => openBookListModal(item.title, item.status)} onManage={book => manage(book, item.status)}
                     onImport={item.status === ReadingStatus.TO_READ ? openLibraryImport : undefined} />
                 ))}

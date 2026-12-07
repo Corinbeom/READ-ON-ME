@@ -27,4 +27,16 @@ public class LibraryExceptions {
             super(HttpStatus.SERVICE_UNAVAILABLE, "LIBRARY_LIST_UNAVAILABLE", "도서관 목록을 불러오지 못했습니다. 잠시 후 다시 시도해주세요.");
         }
     }
+
+    public static class WatchLimitException extends AppException {
+        public WatchLimitException(int limit) {
+            super(HttpStatus.CONFLICT, "WATCH_LIMIT", "대출 알림은 최대 " + limit + "권까지 받을 수 있어요.");
+        }
+    }
+
+    public static class BookNotInLibraryException extends AppException {
+        public BookNotInLibraryException() {
+            super(HttpStatus.NOT_FOUND, "BOOK_NOT_IN_LIBRARY", "서재에 담은 책만 대출 알림을 받을 수 있어요.");
+        }
+    }
 }

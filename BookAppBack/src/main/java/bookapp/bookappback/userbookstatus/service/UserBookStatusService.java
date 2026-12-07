@@ -30,6 +30,7 @@ public class UserBookStatusService {
     private final UserRepository userRepository;
     private final BookRepository bookRepository;
     private final BookService bookService;
+    private final bookapp.bookappback.library.repository.LibraryWatchRepository libraryWatchRepository;
 
     @Transactional
     public Long updateStatusByIsbn(Long userId, String isbn, ReadingStatus status) {
@@ -55,6 +56,7 @@ public class UserBookStatusService {
 
     @Transactional
     public void removeBook(Long userId, Long bookId) {
+        libraryWatchRepository.deleteByUserIdAndBookId(userId, bookId);
         userBookStatusRepository.removeLibraryEntry(userId, bookId);
     }
 

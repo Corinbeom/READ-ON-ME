@@ -23,6 +23,9 @@ export function getLibraryAvailabilityStyles(theme: 'light' | 'dark') {
     dotHollow: { backgroundColor: 'transparent' },
     meta: { ...Typography.compactLabel, color: c.text },
     hint: { ...Typography.caption, color: c.inkSoft },
+    watchRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm, minHeight: 44, paddingTop: Spacing.xs },
+    watchText: { flex: 1, gap: 2 },
+    watchLabel: { ...Typography.label, color: c.text },
     attribution: { ...Typography.caption, color: c.inkFaint },
   });
 }

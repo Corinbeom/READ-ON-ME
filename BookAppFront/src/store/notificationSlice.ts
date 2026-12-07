@@ -1,6 +1,7 @@
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { notificationApi } from '../services/api';
 import { Notification } from '../types/notification';
+import type { NotificationToast } from '../utils/notificationToast';
 
 interface NotificationState {
   items: Notification[];
@@ -9,6 +10,8 @@ interface NotificationState {
   unreadCount: number;
   aiSearchStreamReady: boolean;
   aiSearchCompletions: { id: string; receivedAt: number }[];
+  toast: NotificationToast | null;
+  toastedIds: number[];
 }
 
 const initialState: NotificationState = {
@@ -17,6 +20,8 @@ const initialState: NotificationState = {
   unreadCount: 0,
   aiSearchStreamReady: false,
   aiSearchCompletions: [],
+  toast: null,
+  toastedIds: [],
 };
 
 export const fetchNotifications = createAsyncThunk(
@@ -77,6 +82,15 @@ const notificationSlice = createSlice({
     clearAiSearchCompletions: (state) => {
       state.aiSearchCompletions = [];
     },
+    // 같은 알림이 SSE와 서비스워커 두 길로 와도 토스트는 한 번만 띄운다.
+    showToast: (state, action: PayloadAction<NotificationToast>) => {
+      if (state.toastedIds.includes(action.payload.id)) return;
+      state.toast = action.payload;
+      state.toastedIds = [action.payload.id, ...state.toastedIds].slice(0, 20);
+    },
+    dismissToast: (state, action: PayloadAction<number>) => {
+      if (state.toast?.id === action.payload) state.toast = null;
+    },
   },
   extraReducers: (builder) => {
     builder
@@ -112,5 +126,6 @@ const notificationSlice = createSlice({
 
 export const {
   addNotification, setNotifications, setAiSearchStreamReady, recordAiSearchCompletion, clearAiSearchCompletions,
+  showToast, dismissToast,
 } = notificationSlice.actions;
 export default notificationSlice.reducer;

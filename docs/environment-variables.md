@@ -20,6 +20,8 @@ AI 코퍼스 수집의 `CORPUS_SIMILARITY_THRESHOLD` 기본값은 `0.45`입니�
 
 Spring의 내 도서관 소장·대출 조회(`GET /api/library-availability/{isbn13}`)와 도서관 목록(`GET /api/libraries`)도 `LIBRARY_BIGDATA_API_KEY`로 정보나루를 호출합니다. 선택 설정인 `LIBRARY_API_DAILY_LIMIT`(기본 `25000`)은 Redis 카운터 `lib:calls:{yyyyMMdd}`로 세는 하루 호출 상한입니다. 서버 IP를 정보나루에 등록해야 실제 한도가 30,000건이고, 등록하지 않으면 500건이므로 이 값을 그보다 낮춰야 합니다. 상한에 닿으면 그날 남은 조회는 "확인할 수 없어요"로 답합니다. 같은 날 같은 도서관·ISBN 결과는 다음 날 08:00(KST)까지 캐시합니다.
 
+'대출 가능하면 알려줘'는 매일 08:00(KST)에 서재 책 중 감시 중인 책(사용자당 최대 20권)을 정보나루로 다시 확인하고, 대출 중 → 대출 가능으로 바뀐 책만 알림함에 기록한 뒤 웹 푸시를 보냅니다. 이 조회도 위 하루 상한을 함께 씁니다. `LIBRARY_WATCH_ENABLED`(기본 `true`)를 `false`로 두면 스케줄러가 돌지 않습니다. 확인 시각은 `LIBRARY_WATCH_CRON`(기본 `0 0 8 * * *`, KST)으로 바꿀 수 있지만 운영에서는 기본값을 씁니다. 알림은 같은 책에 하루 한 번만 보냅니다. 웹 푸시는 `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT`(예: `mailto:운영자 주소`)가 모두 있어야 켜지고, 비어 있으면 경고만 남기고 알림함 기록만 합니다. 키는 `npx web-push generate-vapid-keys`로 한 번 만들어 서버 `.env`에만 두고 커밋하지 않습니다. 키를 바꾸면 기존 브라우저 구독이 모두 무효가 됩니다.
+
 `GEMINI_CLASSIFIER_MIN_INTERVAL_SECONDS` 기본값은 `6`입니다. 같은 AI 프로세스의 도서 분류 요청 사이에 최소 간격을 두어 호출량을 낮춥니다. 여러 AI 프로세스가 동시에 실행되는 경우 이 간격은 프로세스마다 적용됩니다.
 
 ### 권장(운영/보안)

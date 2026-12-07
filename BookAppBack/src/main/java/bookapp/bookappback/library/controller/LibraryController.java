@@ -28,6 +28,7 @@ public class LibraryController {
 
     private final LibraryLookupService lookup;
     private final UserLibraryService myLibrary;
+    private final bookapp.bookappback.library.service.LibraryWatchService watches;
 
     @GetMapping("/api/libraries")
     @Operation(summary = "시·도 도서관 목록", description = "정보나루 libSrch 결과를 7일 캐시한다.")
@@ -61,5 +62,29 @@ public class LibraryController {
                 .orElseThrow(LibraryExceptions.LibraryNotSetException::new);
         return lookup.availability(library.libCode(), library.libName(), isbn13)
                 .map(result -> ResponseEntity.ok(new ApiResponse<>(true, "소장·대출 여부", result)));
+    }
+
+    @GetMapping("/api/library-watches")
+    @Operation(summary = "대출 알림을 켠 책 목록")
+    public ResponseEntity<ApiResponse<List<bookapp.bookappback.library.dto.LibraryWatchResponse>>> watches(
+            @AuthenticationPrincipal UserDetailsImpl principal) {
+        return ResponseEntity.ok(new ApiResponse<>(true, "대출 알림 목록", watches.list(principal.getUser().getId())));
+    }
+
+    @PostMapping("/api/library-watches/{bookId}")
+    @Operation(summary = "대출 가능 알림 켜기", description = "서재에 있는 책만, 사용자당 20권까지.")
+    public ResponseEntity<ApiResponse<bookapp.bookappback.library.dto.LibraryWatchResponse>> watch(
+            @AuthenticationPrincipal UserDetailsImpl principal, @PathVariable Long bookId) {
+        var watch = watches.add(principal.getUser().getId(), bookId);
+        return ResponseEntity.status(org.springframework.http.HttpStatus.CREATED)
+                .body(new ApiResponse<>(true, "대출 가능해지면 알려드릴게요.", watch));
+    }
+
+    @DeleteMapping("/api/library-watches/{bookId}")
+    @Operation(summary = "대출 가능 알림 끄기")
+    public ResponseEntity<ApiResponse<Void>> unwatch(@AuthenticationPrincipal UserDetailsImpl principal,
+                                                     @PathVariable Long bookId) {
+        watches.remove(principal.getUser().getId(), bookId);
+        return ResponseEntity.ok(new ApiResponse<>(true, "대출 알림을 껐습니다."));
     }
 }
