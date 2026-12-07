@@ -6,7 +6,7 @@ from fastapi import HTTPException, Response
 
 from app.routers import recommendation
 from app.schemas import ListBook, PickFromListRequest
-from app.services import reranker, reviewed_corpus
+from app.services import list_pick, reranker
 
 REVIEWED = "9788936434120"
 OTHER = "9788936433673"
@@ -40,22 +40,21 @@ async def test_user_list_drops_isbns_outside_the_input_and_unreasoned_picks(monk
         picked(candidates[2]),
         picked(candidates[0]),
     ]
-    monkeypatch.setattr(reranker, "_rank_candidates", AsyncMock(return_value=ranked))
+    monkeypatch.setattr(list_pick.reranker, "_rank_candidates", AsyncMock(return_value=ranked))
 
-    result = await reranker.rank_user_list("조용한 밤", candidates)
+    result = await list_pick.rank_user_list("조용한 밤", candidates)
 
     assert [book["isbn"] for book in result] == ["B3", "B1"]
-    kwargs = reranker._rank_candidates.await_args.kwargs
-    assert kwargs["verified_fallback"] == [] and kwargs["input_limit"] == reranker.USER_LIST_LIMIT
+    assert reranker._rank_candidates.await_args.kwargs["verified_fallback"] == []
 
 
 @pytest.mark.asyncio
 async def test_user_list_never_enters_the_verified_corpus_gate(monkeypatch):
     from app import corpus_policy
 
-    monkeypatch.setattr(reranker, "_rank_candidates", AsyncMock(return_value=[]))
+    monkeypatch.setattr(list_pick.reranker, "_rank_candidates", AsyncMock(return_value=[]))
     outcome = {"status": "MODEL"}
-    assert await reranker.rank_user_list("질문", [{"isbn": "B1"}], outcome=outcome) == []
+    assert await list_pick.rank_user_list("질문", [{"isbn": "B1"}], outcome=outcome) == []
     assert outcome == {"status": "NO_MATCH", "reason_code": "NO_GROUNDED_PICK"}
     with pytest.raises(corpus_policy.CorpusPermissionError):
         corpus_policy.require_verified_corpus()
@@ -69,12 +68,12 @@ async def test_reviewed_editions_replace_kakao_fields_and_others_send_no_content
         seen["candidates"] = candidates
         return [picked(candidates[0])]
 
-    monkeypatch.setattr(reviewed_corpus, "read_input_batch", AsyncMock(return_value={REVIEWED: (REVIEWED_FIELDS, "v1")}))
+    monkeypatch.setattr(list_pick, "read_input_batch", AsyncMock(return_value={REVIEWED: (REVIEWED_FIELDS, "v1")}))
     derived = AsyncMock(return_value={"reason": "기록된 이유", "evidence": "기록된 근거"})
-    monkeypatch.setattr(reviewed_corpus, "derived", derived)
-    monkeypatch.setattr(reranker, "rank_user_list", rank)
+    monkeypatch.setattr(list_pick, "derived", derived)
+    monkeypatch.setattr(list_pick, "rank_user_list", rank)
 
-    result = await reviewed_corpus.pick_from_list(Session(), "광주", books(REVIEWED, OTHER), {REVIEWED: object()})
+    result = await list_pick.pick_from_list(Session(), "광주", books(REVIEWED, OTHER), {REVIEWED: object()})
 
     assert seen["candidates"] == [
         {"isbn": "B1", **REVIEWED_FIELDS},
@@ -98,15 +97,15 @@ async def test_fewer_than_two_distinct_books_is_rejected_before_the_database():
 @pytest.mark.asyncio
 async def test_endpoint_returns_search_shaped_items_from_the_list_only(monkeypatch):
     async def rank(query, candidates, requested_form="ANY", request_id=None, genre=None, outcome=None,
-                   verified_fallback=None, diagnostics=None, input_limit=10):
+                   verified_fallback=None, diagnostics=None):
         outcome.update(status="MODEL", reason_code="NONE")
         return [picked({"isbn": "B404", "title": "없는 책"}), picked(candidates[0]), picked(candidates[2])]
 
     monkeypatch.setattr(recommendation, "verified_index", AsyncMock(return_value={REVIEWED: object()}))
-    monkeypatch.setattr(reviewed_corpus, "read_input_batch", AsyncMock(return_value={REVIEWED: (REVIEWED_FIELDS, "v1")}))
-    monkeypatch.setattr(reviewed_corpus, "derived",
+    monkeypatch.setattr(list_pick, "read_input_batch", AsyncMock(return_value={REVIEWED: (REVIEWED_FIELDS, "v1")}))
+    monkeypatch.setattr(list_pick, "derived",
                         AsyncMock(return_value={"reason": "근거가 확인된 이유", "evidence": "소개 문구"}))
-    monkeypatch.setattr(reranker, "_rank_candidates", rank)
+    monkeypatch.setattr(list_pick.reranker, "_rank_candidates", rank)
     response = Response()
 
     result = await recommendation.pick_from_list(
@@ -117,3 +116,19 @@ async def test_endpoint_returns_search_shaped_items_from_the_list_only(monkeypat
     assert set(result[0]) == {"isbn", "title", "authors", "contents", "ranking_status", "reason", "reason_evidence"}
     assert response.headers["X-Search-Outcome"] == "MODEL"
     assert response.headers["X-Search-Basis"] == "MY_LIST"
+
+
+@pytest.mark.asyncio
+async def test_reviewed_books_go_first_so_they_fit_the_model_input(monkeypatch):
+    seen = {}
+
+    async def rank(query, candidates, request_id=None, outcome=None):
+        seen["titles"] = [book["title"] for book in candidates]
+        return []
+
+    monkeypatch.setattr(list_pick, "read_input_batch", AsyncMock(return_value={REVIEWED: (REVIEWED_FIELDS, "v1")}))
+    monkeypatch.setattr(list_pick, "rank_user_list", rank)
+
+    await list_pick.pick_from_list(Session(), "광주", books(OTHER, THIRD, REVIEWED), {REVIEWED: object()})
+
+    assert seen["titles"][0] == REVIEWED_FIELDS["title"]
