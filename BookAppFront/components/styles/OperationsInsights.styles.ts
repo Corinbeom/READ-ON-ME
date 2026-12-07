@@ -21,4 +21,5 @@ export const insightStyles = StyleSheet.create({
   alertText: { flex: 1, gap: 2 },
   badge: { ...Typography.caption, borderWidth: 1, borderRadius: 999, paddingHorizontal: Spacing.xs, overflow: 'hidden' },
   listItem: { borderTopWidth: 1, paddingTop: Spacing.xs, gap: 2 },
+  inlineAction: { alignSelf: 'flex-start' },
 });

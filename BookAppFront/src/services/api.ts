@@ -10,7 +10,7 @@ import type { ImportCommitResponse, ImportPreviewResponse } from '../types/libra
 import type { BookDto } from '../types/BookDto';
 import type { AiSearchTiming } from '../utils/aiSearchTiming';
 import type { AiSearchSource } from '../utils/myListSearch';
-import type { Attention, GalpiQuality, Growth } from '../utils/operationsInsights';
+import type { Attention, AttentionItem, GalpiQuality, Growth } from '../utils/operationsInsights';
 import type { KakaoExchange, KakaoStart } from '../utils/kakaoLogin';
 import { createSessionRefresher } from '../utils/sessionRefresh';
 import type { FeedbackCategory, FeedbackStatus, RecommendationRating } from '../utils/feedback';
@@ -294,11 +294,29 @@ export type OperationsUserOverview = {
   readingBooks: number;
   completedBooks: number;
   galpiUsersLastDay: number;
+  activeToday: number;
+  activeLastSevenDays: number;
+  activeLastThirtyDays: number;
 };
 
 export type OperationsUserPage = {
-  items: { id: number; nickname: string; joinedAt: string; provider: 'KAKAO' | 'EMAIL' }[];
+  items: { id: number; nickname: string; joinedAt: string; provider: 'KAKAO' | 'EMAIL'; lastSeenAt: string | null }[];
   nextBeforeId: number | null;
+};
+
+export type OperationsUserDetail = {
+  profile: {
+    id: number; nickname: string; provider: 'KAKAO' | 'EMAIL'; joinedAt: string; lastSeenAt: string | null;
+    ref: string | null; libraryName: string | null; pushDevices: number;
+    shelf: { toRead: number; reading: number; completed: number };
+    galpiRequests: number;
+    library: { watching: number; alerts: number; alertsOpened: number };
+  };
+  recentBooks: { title: string; status: 'TO_READ' | 'READING' | 'COMPLETED'; updatedAt: string | null }[];
+  galpiRequests: {
+    createdAt: string; source: string | null; query: string;
+    outcome: 'pending' | 'error' | 'no_match' | 'fallback' | 'success'; reason: string | null; rating: number | null;
+  }[];
 };
 
 export type OperationsFeedback = {
@@ -331,11 +349,15 @@ export const operationsApi = {
   growth: (signal: AbortSignal) => api.get<AiJobResponse<Growth>>(operationsPath + '/growth', { signal }),
   galpiQuality: (signal: AbortSignal) => api.get<AiJobResponse<GalpiQuality>>(operationsPath + '/galpi-quality', { signal }),
   attention: (signal: AbortSignal) => api.get<AiJobResponse<Attention>>(operationsPath + '/attention', { signal }),
+  alerts: (signal: AbortSignal) => api.get<AiJobResponse<AttentionItem[]>>(operationsPath + '/alerts', { signal }),
+  testAlertPush: () => api.post<AiJobResponse<{ ok: number; gone: number }>>(operationsPath + '/alerts/test-push'),
   summary: (signal: AbortSignal) => api.get<OperationsSummary>(operationsPath + '/summary', { signal }),
   access: (signal: AbortSignal) => api.get<AiJobResponse<{ user_id: number }>>(operationsPath + '/access', { signal }),
   users: (signal: AbortSignal) => api.get<AiJobResponse<OperationsUserOverview>>(operationsPath + '/users', { signal }),
   userList: (beforeId: number | undefined, signal: AbortSignal) =>
     api.get<AiJobResponse<OperationsUserPage>>(operationsPath + '/users/list', { params: { before_id: beforeId }, signal }),
+  userDetail: (id: number, signal: AbortSignal) =>
+    api.get<AiJobResponse<OperationsUserDetail>>(operationsPath + `/users/${id}`, { signal }),
   feedback: (params: { category: FeedbackCategory | ''; status: FeedbackStatus | ''; before_id?: number }, signal: AbortSignal) =>
     api.get<OperationsFeedbackPage>(operationsPath + '/feedback', { params, signal }),
   recommendationFeedback: (params: { rating?: RecommendationRating; before_id?: number }, signal: AbortSignal) =>

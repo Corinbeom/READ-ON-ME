@@ -5,6 +5,7 @@ import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useSelector } from 'react-redux';
 import AppButton from '@/components/ui/AppButton';
+import OperationsAlertDevice from '@/components/OperationsAlertDevice';
 import OperationsAttention from '@/components/OperationsAttention';
 import OperationsGalpiQuality from '@/components/OperationsGalpiQuality';
 import OperationsGrowth from '@/components/OperationsGrowth';
@@ -19,7 +20,7 @@ import type { RootState } from '@/src/store';
 import { Spacing, Typography, UI } from '@/src/styles/designTokens';
 import { SCREEN_LAYOUT } from '@/src/styles/screenLayout';
 import { feedbackCategories, feedbackStatuses, type FeedbackCategory, type FeedbackStatus } from '@/src/utils/feedback';
-import { attentionItems, type Attention, type Growth } from '@/src/utils/operationsInsights';
+import type { Attention, AttentionItem, Growth } from '@/src/utils/operationsInsights';
 
 type Section = 'feedback' | 'recommendation-feedback' | 'users' | 'growth' | 'galpi-quality' | 'health';
 const sections: { value: Section; label: string }[] = [
@@ -63,6 +64,8 @@ function OperationsDashboard() {
   const [growthFailed, setGrowthFailed] = useState(false);
   const [attention, setAttention] = useState<Attention | null>(null);
   const [attentionFailed, setAttentionFailed] = useState(false);
+  const [alerts, setAlerts] = useState<AttentionItem[] | null>(null);
+  const [alertsFailed, setAlertsFailed] = useState(false);
   const [uptime, setUptime] = useState<UptimeRun | null>();
   const [category, setCategory] = useState<FeedbackCategory | ''>('');
   const [status, setStatus] = useState<FeedbackStatus | ''>('');
@@ -120,6 +123,12 @@ function OperationsDashboard() {
     const controller = new AbortController();
     setGrowthFailed(false);
     setAttentionFailed(false);
+    setAlertsFailed(false);
+    void operationsApi.alerts(controller.signal).then(({ data }) => {
+      if (!controller.signal.aborted) setAlerts(data.data);
+    }).catch(() => {
+      if (!controller.signal.aborted) setAlertsFailed(true);
+    });
     void operationsApi.growth(controller.signal).then(({ data }) => {
       if (!controller.signal.aborted) setGrowth(data.data);
     }).catch(() => {
@@ -210,10 +219,7 @@ function OperationsDashboard() {
         </View>
         <AppButton title="새로고침" compact variant="ghost" disabled={!!saving} onPress={refresh} />
       </View>
-      <OperationsAttention
-        items={growth || attention || growthFailed || attentionFailed
-          ? attentionItems({ recommendation: summary.recommendation, attention, growth }, new Date()) : null}
-        partial={growthFailed || attentionFailed} />
+      <OperationsAttention items={alerts} failed={alertsFailed} onRetry={refresh} />
       {summaryError ? <Text accessibilityRole="alert" style={[Typography.label, { color: colors.danger }]}>{summaryError}</Text> : null}
       {section === 'feedback' ? <>
         <View style={styles.row}>
@@ -308,6 +314,7 @@ function OperationsDashboard() {
           <Link href={uptimeUrl} asChild><AppButton title="GitHub 점검 기록" compact variant="secondary" /></Link>
         </View>
         <OperationsLimits attention={attention} failed={attentionFailed} />
+        <OperationsAlertDevice />
       </>}
     </ScrollView>
   );

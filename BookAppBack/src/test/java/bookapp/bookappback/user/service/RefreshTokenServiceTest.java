@@ -24,6 +24,7 @@ class RefreshTokenServiceTest {
 
     @Autowired RefreshTokenRepository tokens;
     @Autowired UserRepository users;
+    @Autowired org.springframework.jdbc.core.simple.JdbcClient jdbc;
 
     private final MutableClock clock = new MutableClock();
     private RefreshTokenService service;
@@ -33,7 +34,7 @@ class RefreshTokenServiceTest {
     void setUp() {
         JwtConfig config = new JwtConfig("unused", 3600000L);
         config.setRefreshExpirationDays(30L);
-        service = new RefreshTokenService(tokens, config, clock);
+        service = new RefreshTokenService(tokens, config, new UserActivity(jdbc), clock);
         userId = users.saveAndFlush(new User("refresh@example.com", "x", "갱신 독자", null, null)).getId();
     }
 
@@ -92,6 +93,27 @@ class RefreshTokenServiceTest {
         assertThrows(UserExceptions.InvalidRefreshTokenException.class, () -> service.rotate(laptopNext.token()));
     }
 
+    @Test
+    void signInAndRefreshMarkTheMemberSeenOncePerSeoulDay() {
+        // 2026-12-02 09:00 in Seoul.
+        service.issue(userId);
+        var firstSeen = lastSeen();
+        assertEquals(java.time.LocalDateTime.now(clock), firstSeen);
+
+        clock.advance(Duration.ofHours(3));
+        var later = service.issue(userId);
+        assertEquals(firstSeen, lastSeen(), "a second visit on the same Seoul day writes nothing");
+
+        clock.advance(Duration.ofHours(13)); // 01:00 the next Seoul day
+        service.rotate(later.token());
+        assertEquals(java.time.LocalDateTime.now(clock), lastSeen());
+    }
+
+    private java.time.LocalDateTime lastSeen() {
+        return jdbc.sql("SELECT last_seen_at FROM users WHERE id = :id").param("id", userId)
+                .query(java.time.LocalDateTime.class).single();
+    }
+
     static class MutableClock extends Clock {
         private Instant now = Instant.parse("2026-12-02T00:00:00Z");
 
@@ -99,7 +121,8 @@ class RefreshTokenServiceTest {
             now = now.plus(duration);
         }
 
-        @Override public ZoneId getZone() { return ZoneId.of("UTC"); }
+        // Stored timestamps are local to the JVM zone, so the test clock uses it too.
+        @Override public ZoneId getZone() { return ZoneId.systemDefault(); }
         @Override public Clock withZone(ZoneId zone) { return this; }
         @Override public Instant instant() { return now; }
     }

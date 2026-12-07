@@ -32,16 +32,18 @@ public class RefreshTokenService {
 
     private final RefreshTokenRepository tokens;
     private final JwtConfig jwtConfig;
+    private final UserActivity activity;
     private final Clock clock;
 
     @Autowired
-    public RefreshTokenService(RefreshTokenRepository tokens, JwtConfig jwtConfig) {
-        this(tokens, jwtConfig, Clock.systemDefaultZone());
+    public RefreshTokenService(RefreshTokenRepository tokens, JwtConfig jwtConfig, UserActivity activity) {
+        this(tokens, jwtConfig, activity, Clock.systemDefaultZone());
     }
 
-    RefreshTokenService(RefreshTokenRepository tokens, JwtConfig jwtConfig, Clock clock) {
+    RefreshTokenService(RefreshTokenRepository tokens, JwtConfig jwtConfig, UserActivity activity, Clock clock) {
         this.tokens = tokens;
         this.jwtConfig = jwtConfig;
+        this.activity = activity;
         this.clock = clock;
     }
 
@@ -89,6 +91,8 @@ public class RefreshTokenService {
         LocalDateTime now = LocalDateTime.now(clock);
         Duration lifetime = Duration.ofDays(jwtConfig.getRefreshExpirationDays());
         tokens.save(new RefreshToken(userId, family, digest(raw), now, now.plus(lifetime)));
+        // Every sign-in and session refresh passes here, so it is the one place that marks a member as seen.
+        activity.touch(userId, now);
         return new Issued(raw, userId, lifetime.toSeconds());
     }
 

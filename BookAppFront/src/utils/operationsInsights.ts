@@ -22,12 +22,10 @@ export type Attention = {
   pushUsers: number;
 };
 
-export type RecentRecommendation = { completedJobs: number; errors: number; p95TotalMs: number | null };
-
 export type AttentionLevel = 'critical' | 'warning';
 export type AttentionItem = { key: string; level: AttentionLevel; title: string; detail: string };
 
-// Thresholds from founder/marketing.md §6 and the operating limits of the free stack.
+// Display copy of the server thresholds (OperationsAlerts.java), which alone decide what lands in "오늘 확인할 것".
 export const THRESHOLDS = {
   activationRate: 0.4,
   returnRate: 0.2,
@@ -42,6 +40,7 @@ export const THRESHOLDS = {
 } as const;
 
 const DAY_MS = 24 * 60 * 60 * 1000;
+const seoulDate = (value: Date) => new Date(value.getTime() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
 
 export function rate(part: number, whole: number): number | null {
   return whole > 0 ? part / whole : null;
@@ -94,58 +93,23 @@ export function weekLabel(weekStart: string): string {
   return `${month}/${day} 주`;
 }
 
-export function attentionItems(
-  input: { recommendation?: RecentRecommendation | null; attention?: Attention | null; growth?: Growth | null },
-  now: Date,
-): AttentionItem[] {
-  const items: AttentionItem[] = [];
-  const rec = input.recommendation;
-  if (rec && rec.completedJobs >= THRESHOLDS.minJobsForRate) {
-    const errors = rate(rec.errors, rec.completedJobs) ?? 0;
-    if (errors >= THRESHOLDS.errorRateWarning) {
-      items.push({
-        key: 'galpi-errors',
-        level: errors >= THRESHOLDS.errorRateCritical ? 'critical' : 'warning',
-        title: `갈피 오류율 ${percent(rec.errors, rec.completedJobs)}`,
-        detail: `최근 24시간 완료 ${rec.completedJobs}건 중 오류 ${rec.errors}건`,
-      });
-    }
-  }
-  if (rec?.p95TotalMs != null && rec.p95TotalMs >= THRESHOLDS.p95WarningMs) {
-    items.push({ key: 'galpi-latency', level: 'warning', title: `갈피 응답 P95 ${(rec.p95TotalMs / 1000).toFixed(1)}초`,
-      detail: `기준 ${THRESHOLDS.p95WarningMs / 1000}초를 넘었어요` });
-  }
-  const att = input.attention;
-  if (att?.naruCallsToday != null && att.naruDailyLimit > 0) {
-    const used = att.naruCallsToday / att.naruDailyLimit;
-    if (used >= THRESHOLDS.naruWarning) {
-      items.push({
-        key: 'naru-quota',
-        level: used >= THRESHOLDS.naruCritical ? 'critical' : 'warning',
-        title: `도서관 API 오늘 ${percent(att.naruCallsToday, att.naruDailyLimit)} 사용`,
-        detail: `${att.naruCallsToday.toLocaleString('ko-KR')} / ${att.naruDailyLimit.toLocaleString('ko-KR')}회 · 다 쓰면 소장·대출 표시가 멈춰요`,
-      });
-    }
-  } else if (att && att.naruCallsToday == null) {
-    items.push({ key: 'naru-unknown', level: 'warning', title: '도서관 API 사용량을 읽지 못했어요', detail: 'Redis 연결을 확인해주세요' });
-  }
-  if (att && att.newFeedback > 0 && att.oldestNewFeedbackAt) {
-    const days = Math.floor((now.getTime() - new Date(att.oldestNewFeedbackAt).getTime()) / DAY_MS);
-    if (days >= THRESHOLDS.feedbackWaitDays) {
-      items.push({ key: 'feedback-wait', level: 'warning', title: `확인 안 한 의견 ${att.newFeedback}건`,
-        detail: `가장 오래된 의견이 ${days}일째 기다리고 있어요` });
-    }
-  }
-  const cohort = input.growth ? latestCompleteCohort(input.growth.cohorts) : null;
-  if (cohort && cohort.signups >= THRESHOLDS.minCohortSignups) {
-    if ((rate(cohort.activated, cohort.signups) ?? 0) < THRESHOLDS.activationRate) {
-      items.push({ key: 'activation', level: 'warning', title: `활성화율 ${percent(cohort.activated, cohort.signups)}`,
-        detail: `${weekLabel(cohort.weekStart)} 가입 ${cohort.signups}명 · 기준 ${THRESHOLDS.activationRate * 100}% 미만이면 첫 화면·붙여넣기 흐름부터` });
-    }
-    if ((rate(cohort.returned, cohort.signups) ?? 0) < THRESHOLDS.returnRate) {
-      items.push({ key: 'return', level: 'warning', title: `7일 재방문율 ${percent(cohort.returned, cohort.signups)}`,
-        detail: `${weekLabel(cohort.weekStart)} 가입 ${cohort.signups}명 · 다시 열 이유(대출 알림 등)를 앞당길 때` });
-    }
-  }
-  return items.sort((a, b) => (a.level === b.level ? 0 : a.level === 'critical' ? -1 : 1));
+/** Seoul calendar days since the member was last seen; the server records at most one visit a day. */
+export function lastSeenLabel(lastSeenAt: string | null, now: Date): string {
+  if (!lastSeenAt) return '접속 기록 없음';
+  const days = Math.round((Date.parse(seoulDate(now)) - Date.parse(seoulDate(new Date(lastSeenAt)))) / DAY_MS);
+  if (days <= 0) return '오늘 접속';
+  if (days === 1) return '어제 접속';
+  return `${days}일 전 접속`;
+}
+
+const OUTCOME_LABELS: Record<string, string> = {
+  success: '추천 성공', fallback: '대체 추천', no_match: '결과 없음', error: '오류', pending: '진행 중',
+};
+
+export function outcomeLabel(outcome: string): string {
+  return OUTCOME_LABELS[outcome] ?? outcome;
+}
+
+export function shelfStatusLabel(status: string): string {
+  return status === 'TO_READ' ? '읽을 책' : status === 'READING' ? '읽는 중' : status === 'COMPLETED' ? '완독' : status;
 }
