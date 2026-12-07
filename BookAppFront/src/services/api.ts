@@ -265,6 +265,10 @@ export const feedbackApi = {
     api.post(feedbackPath, { category, message }, { signal }),
 };
 
+export const attributionApi = {
+  record: (ref: string) => api.post('/api/attribution', { ref }),
+};
+
 export type OperationsSummary = {
   feedbackCounts: Partial<Record<FeedbackStatus, number>>;
   recommendation: {

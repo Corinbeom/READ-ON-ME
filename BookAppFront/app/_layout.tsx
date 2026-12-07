@@ -16,6 +16,7 @@ import NotificationListener from '@/components/NotificationListener';
 import NotificationToast from '@/components/NotificationToast';
 import AppButton from '@/components/ui/AppButton';
 import WebAlertHost from '@/components/WebAlertHost';
+import SignupRefTracker from '@/components/SignupRefTracker';
 import { SCREEN_LAYOUT } from '@/src/styles/screenLayout';
 import { Typography } from '@/src/styles/designTokens';
 import { getProfile, setToken, logout } from '@/src/store/authSlice';
@@ -157,6 +158,7 @@ export default function RootLayout() {
         <SessionRestorer />
         <NotificationListener />
         <WebAlertHost />
+        <SignupRefTracker />
         <Stack
           screenOptions={{
             headerStyle: {

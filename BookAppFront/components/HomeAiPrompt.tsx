@@ -10,11 +10,11 @@ import { getHomeScreenStyles } from '@/src/styles/HomeScreen.styles';
 import { aiSearchHref } from '@/src/utils/aiSearchEntry';
 
 const PROMPTS = [
-  '스릴러 소설 추천해줘',
+  '퇴근길 30분, 가볍게 읽을 책',
   '잠 못 드는 밤에 읽을 책',
   '나 요즘 좀 지쳐있어. 위로가 되는 책',
-  '일본 소설 입문으로 뭐가 좋아?',
-  '짧은 에세이 하나 추천해줘',
+  '주말에 단숨에 읽을 스릴러',
+  '짧은 에세이 하나',
   '성장하는 주인공 나오는 소설',
 ];
 
@@ -57,14 +57,18 @@ export default function HomeAiPrompt() {
       <View style={styles.aiContent}>
         <View style={styles.aiCopy}>
           <Text style={styles.aiLabel}>AI 사서 갈피</Text>
-          <Text accessibilityRole="header" style={styles.aiTitle}>다음에 읽을 한 권,{`\n`}함께 골라볼까요?</Text>
+          <Text accessibilityRole="header" style={styles.aiTitle}>읽고 싶은 책은 쌓였는데,{`\n`}오늘 뭐 읽지?</Text>
+          <Text style={styles.aiSubtitle}>목록을 붙여넣고 오늘 상황을 말하면, 갈피가 그중 두 권을 골라 비교해 드려요.</Text>
         </View>
         <BookmarkMascot state="idle" size={60} compact />
       </View>
       <Text testID="home-typing-prompt" aria-hidden style={styles.aiPromptText} numberOfLines={1}>
         예: {typedText}<Text style={{ opacity: cursorOn ? 1 : 0 }}>|</Text>
       </Text>
-      <AppButton title="갈피와 내 취향으로 책 찾기" onPress={() => router.push(aiSearchHref())} />
+      <View style={styles.aiActions}>
+        <AppButton title="오늘 읽을 책 골라 받기" onPress={() => router.push(aiSearchHref())} />
+        <AppButton title="읽고 싶은 책 목록 붙여넣기" variant="secondary" onPress={() => router.push('/library-import')} />
+      </View>
     </View>
   );
 }
