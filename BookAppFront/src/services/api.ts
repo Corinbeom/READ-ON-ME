@@ -10,6 +10,7 @@ import type { ImportCommitResponse, ImportPreviewResponse } from '../types/libra
 import type { BookDto } from '../types/BookDto';
 import type { AiSearchTiming } from '../utils/aiSearchTiming';
 import type { AiSearchSource } from '../utils/myListSearch';
+import type { Attention, GalpiQuality, Growth } from '../utils/operationsInsights';
 import type { KakaoExchange, KakaoStart } from '../utils/kakaoLogin';
 import { createSessionRefresher } from '../utils/sessionRefresh';
 import type { FeedbackCategory, FeedbackStatus, RecommendationRating } from '../utils/feedback';
@@ -327,6 +328,9 @@ export type OperationsRecommendationFeedbackPage = {
 };
 
 export const operationsApi = {
+  growth: (signal: AbortSignal) => api.get<AiJobResponse<Growth>>(operationsPath + '/growth', { signal }),
+  galpiQuality: (signal: AbortSignal) => api.get<AiJobResponse<GalpiQuality>>(operationsPath + '/galpi-quality', { signal }),
+  attention: (signal: AbortSignal) => api.get<AiJobResponse<Attention>>(operationsPath + '/attention', { signal }),
   summary: (signal: AbortSignal) => api.get<OperationsSummary>(operationsPath + '/summary', { signal }),
   access: (signal: AbortSignal) => api.get<AiJobResponse<{ user_id: number }>>(operationsPath + '/access', { signal }),
   users: (signal: AbortSignal) => api.get<AiJobResponse<OperationsUserOverview>>(operationsPath + '/users', { signal }),
