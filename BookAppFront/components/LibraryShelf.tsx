@@ -1,6 +1,6 @@
 import { FlatList, Text, TouchableOpacity, View } from 'react-native';
 import { Link, router } from 'expo-router';
-import { Ellipsis } from 'lucide-react-native';
+import { BellRing, Ellipsis } from 'lucide-react-native';
 import BookmarkMascot from '@/components/BookmarkMascot';
 import AppButton from '@/components/ui/AppButton';
 import { Colors } from '@/constants/Colors';
@@ -11,8 +11,9 @@ import { getIsbn13 } from '@/src/utils/bookUtils';
 import BookCover from '@/components/BookCover';
 import { getLibraryShelfStyles } from './styles/LibraryShelf.styles';
 
-export function LibraryBookCard({ book, onPress, onManage, compact = false, showIsbn = false, lookupCover = true }: {
+export function LibraryBookCard({ book, onPress, onManage, compact = false, showIsbn = false, lookupCover = true, watched = false }: {
   book: Pick<BookDto, 'title' | 'isbn13' | 'authors' | 'thumbnail'>;
+  watched?: boolean;
   onPress?: () => void;
   onManage?: () => void;
   compact?: boolean;
@@ -27,8 +28,15 @@ export function LibraryBookCard({ book, onPress, onManage, compact = false, show
   const content = (
     <TouchableOpacity style={compact ? styles.compactBook : styles.book} onPress={onPress} onLongPress={onManage}
       disabled={!isbn && !onManage} activeOpacity={0.75}
-      accessibilityLabel={`${book.title}${authors ? ` · ${authors}` : ''}${showIsbn && isbn ? ` · ISBN ${isbn}` : ''} · ${isbn ? '책 상세 보기' : '상세 보기 불가'}`}>
-      <BookCover uri={book.thumbnail} lookupIsbn={lookupCover ? isbn : undefined} style={cover} />
+      accessibilityLabel={`${book.title}${authors ? ` · ${authors}` : ''}${showIsbn && isbn ? ` · ISBN ${isbn}` : ''}${watched ? ' · 대출 알림 켜짐' : ''} · ${isbn ? '책 상세 보기' : '상세 보기 불가'}`}>
+      <View>
+        <BookCover uri={book.thumbnail} lookupIsbn={lookupCover ? isbn : undefined} style={cover} />
+        {watched ? (
+          <View style={styles.watchBadge} accessibilityLabel="대출 알림 켜짐">
+            <BellRing size={14} color={Colors[theme].background} aria-hidden />
+          </View>
+        ) : null}
+      </View>
       <Text style={styles.bookTitle} numberOfLines={2}>{book.title}</Text>
       <Text style={styles.author} numberOfLines={1}>{isbn ? authors || '저자 정보 없음' : '상세 보기 불가'}</Text>
       {showIsbn && isbn ? <Text style={styles.isbn}>ISBN {isbn}</Text> : null}
@@ -47,8 +55,9 @@ export function LibraryBookCard({ book, onPress, onManage, compact = false, show
 
 export const openLibraryImport = () => router.push('/library-import');
 
-export default function LibraryShelf({ title, books, onShowAll, onManage, onImport }: {
+export default function LibraryShelf({ title, books, onShowAll, onManage, onImport, watchedIds }: {
   title: string; books: BookDto[]; onShowAll: () => void; onManage?: (book: BookDto) => void; onImport?: () => void;
+  watchedIds?: ReadonlySet<number>;
 }) {
   const styles = getLibraryShelfStyles(useColorScheme() ?? 'light');
   if (!books.length) return null;
@@ -63,8 +72,9 @@ export default function LibraryShelf({ title, books, onShowAll, onManage, onImpo
         <AppButton title="전체 보기" compact variant="ghost" accessibilityLabel={`${title} 전체 ${books.length}권 보기`} onPress={onShowAll} />
       </View>
       <FlatList horizontal data={books.slice(0, 6)} contentContainerStyle={styles.books} showsHorizontalScrollIndicator={false}
-        keyExtractor={(book) => String(book.id)}
-        renderItem={({ item }) => <LibraryBookCard book={item} onManage={onManage ? () => onManage(item) : undefined} />} />
+        keyExtractor={(book) => String(book.id)} extraData={watchedIds}
+        renderItem={({ item }) => <LibraryBookCard book={item} watched={!!item.id && !!watchedIds?.has(item.id)}
+          onManage={onManage ? () => onManage(item) : undefined} />} />
     </View>
   );
 }

@@ -27,6 +27,8 @@ public final class FakeRedis {
         }).when(values).set(anyString(), anyString(), any(Duration.class));
         when(values.increment(anyString())).thenAnswer(call ->
                 Long.parseLong(store.merge(call.getArgument(0), "1", (old, one) -> String.valueOf(Long.parseLong(old) + 1))));
+        when(values.setIfAbsent(anyString(), anyString(), any(Duration.class))).thenAnswer(call ->
+                store.putIfAbsent(call.getArgument(0), call.getArgument(1)) == null);
         when(redis.expireAt(anyString(), any(java.time.Instant.class))).thenReturn(true);
     }
 }

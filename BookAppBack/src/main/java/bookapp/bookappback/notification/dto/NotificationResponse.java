@@ -16,6 +16,7 @@ public class NotificationResponse {
     private final Long reviewId;
     private final Long senderId;
     private final String senderNickname;
+    private final String bookIsbn;
 
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss")
     private final LocalDateTime createdAt;
@@ -28,6 +29,7 @@ public class NotificationResponse {
         this.reviewId = notification.getReview() != null ? notification.getReview().getId() : null;
         this.senderId = notification.getSender() != null ? notification.getSender().getId() : null;
         this.senderNickname = notification.getSender() != null ? notification.getSender().getNickname() : null;
+        this.bookIsbn = notification.getBook() != null ? notification.getBook().getIsbn13() : null;
         this.createdAt = notification.getCreatedAt();
     }
 }

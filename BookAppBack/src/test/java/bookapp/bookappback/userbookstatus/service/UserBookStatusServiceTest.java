@@ -29,6 +29,7 @@ class UserBookStatusServiceTest {
     @Mock private UserBookStatusRepository userBookStatusRepository;
     @Mock private UserRepository userRepository;
     @Mock private BookRepository bookRepository;
+    @Mock private bookapp.bookappback.library.repository.LibraryWatchRepository libraryWatchRepository;
 
     @InjectMocks
     private UserBookStatusService userBookStatusService;
@@ -44,6 +45,7 @@ class UserBookStatusServiceTest {
         userBookStatusService.removeBook(1L, 100L);
 
         verify(userBookStatusRepository).removeLibraryEntry(1L, 100L);
+        verify(libraryWatchRepository).deleteByUserIdAndBookId(1L, 100L);
         verifyNoInteractions(userRepository, bookRepository);
     }
 

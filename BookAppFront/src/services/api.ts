@@ -437,6 +437,21 @@ export const libraryLookupApi = {
     api.get<{ data: LibraryAvailability }>(`/api/library-availability/${isbn13}`, { signal }),
 };
 
+export type LibraryWatch = { bookId: number; isbn13: string; lastAvailable: boolean | null; lastCheckedOn: string | null };
+
+// 🔔 대출 가능 알림(감시)과 웹 푸시 구독
+export const libraryWatchApi = {
+  list: (signal?: AbortSignal) => api.get<{ data: LibraryWatch[] }>('/api/library-watches', { signal }),
+  add: (bookId: number) => api.post<{ data: LibraryWatch }>(`/api/library-watches/${bookId}`),
+  remove: (bookId: number) => api.delete(`/api/library-watches/${bookId}`),
+};
+
+export const pushApi = {
+  publicKey: () => api.get<{ data: { key: string } }>('/api/push/vapid-public-key'),
+  subscribe: (subscription: { endpoint: string; keys: { p256dh: string; auth: string } }) =>
+    api.post('/api/push/subscriptions', subscription),
+};
+
 // 👤 유저 관련 API
 export const userApi = {
   getReadingKeywords: (options?: LocalRequestOptions) => api.get('/api/users/reading-keywords', options),
@@ -447,4 +462,5 @@ export const notificationApi = {
   getNotifications: (options?: LocalRequestOptions) => api.get('/api/notifications', options),
   markAsRead: (notificationId: number) => api.post(`/api/notifications/${notificationId}/read`),
   markAllAsRead: () => api.post('/api/notifications/read-all'),
+  openedFromPush: (notificationId: number) => api.post(`/api/notifications/${notificationId}/opened-from-push`),
 };

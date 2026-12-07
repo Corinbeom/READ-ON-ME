@@ -23,7 +23,7 @@ import {
   Platform,
 } from 'react-native';
 import customAlert from '../../src/utils/alert';
-import { bookApi, reviewApi } from '../../src/services/api';
+import { bookApi, notificationApi, reviewApi } from '../../src/services/api';
 import { useDispatch, useSelector } from 'react-redux';
 import { AppDispatch, RootState } from '@/src/store';
 import {
@@ -42,7 +42,8 @@ import { createLatestBookRequest } from '@/src/utils/latestBookRequest';
 const REVIEW_MAX_LENGTH = 500;
 
 export default function BookDetailScreen() {
-  const { isbn } = useLocalSearchParams<{ isbn?: string }>();
+  const { isbn, nid } = useLocalSearchParams<{ isbn?: string; nid?: string }>();
+  const pushOpenRecorded = useRef<string | null>(null);
   const dispatch = useDispatch<AppDispatch>();
   const insets = useSafeAreaInsets();
   const headerHeight = useHeaderHeight();
@@ -63,6 +64,14 @@ export default function BookDetailScreen() {
   const [isDescriptionExpanded, setIsDescriptionExpanded] = useState(false);
   const [editingReviewId, setEditingReviewId] = useState<number | null>(null);
   const detailRequests = useRef(createLatestBookRequest());
+
+  // 푸시 알림을 눌러 들어오면 ?nid=로 알림 id가 붙는다. 한 번만 기록한다.
+  useEffect(() => {
+    const id = Number(nid);
+    if (!isAuthenticated || !nid || !Number.isInteger(id) || id <= 0 || pushOpenRecorded.current === nid) return;
+    pushOpenRecorded.current = nid;
+    notificationApi.openedFromPush(id).catch(() => undefined);
+  }, [isAuthenticated, nid]);
   const flatListRef = useRef<FlatList>(null);
 
   const normalizedIsbn = useMemo(() => {
@@ -277,7 +286,7 @@ export default function BookDetailScreen() {
               : !isAuthenticated && bookIsbn ? <GuestBookLibraryStatus isbn={bookIsbn} /> : null}
 
             {isAuthenticated && user && bookIsbn ? (
-              <LibraryAvailabilityLine isbn={bookIsbn} libraryCode={user.library_code} />
+              <LibraryAvailabilityLine isbn={bookIsbn} libraryCode={user.library_code} bookId={book?.id} />
             ) : null}
 
             {/* ── Description ── */}

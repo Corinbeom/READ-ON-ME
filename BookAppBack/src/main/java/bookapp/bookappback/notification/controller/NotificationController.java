@@ -44,6 +44,15 @@ public class NotificationController {
         return ResponseEntity.ok(new ApiResponse<>(true, "알림 읽음 처리 완료"));
     }
 
+    @PostMapping("/{notificationId}/opened-from-push")
+    @PreAuthorize("isAuthenticated()")
+    public ResponseEntity<ApiResponse<Void>> openedFromPush(
+            @PathVariable Long notificationId,
+            @AuthenticationPrincipal UserDetailsImpl userDetails) {
+        notificationService.markOpenedFromPush(notificationId, userDetails.getUser().getId());
+        return ResponseEntity.ok(new ApiResponse<>(true, "푸시 열림 기록 완료"));
+    }
+
     @PostMapping("/read-all")
     @PreAuthorize("isAuthenticated()")
     public ResponseEntity<ApiResponse<Void>> markAllAsRead(

@@ -143,6 +143,29 @@ public class NotificationService implements SmartLifecycle {
         dispatch(notification);
     }
 
+    /** '대출 가능' 알림을 알림함에 남긴다. 웹 푸시는 커밋 뒤 호출하는 쪽에서 보낸다. */
+    @Transactional
+    public Notification notifyLibraryAvailable(User receiver, bookapp.bookappback.book.entity.Book book, String title, String libName) {
+        String message = "『" + title + "』 지금 " + libName + "에서 빌릴 수 있어요";
+        if (message.length() > 255) {
+            message = message.substring(0, 254) + "…";
+        }
+        Notification notification = notificationRepository.save(Notification.builder()
+                .receiver(receiver).book(book).type(NotificationType.LIBRARY_AVAILABLE).message(message).build());
+        dispatch(notification);
+        return notification;
+    }
+
+    @Transactional
+    public void markOpenedFromPush(Long notificationId, Long userId) {
+        Notification notification = notificationRepository.findById(notificationId)
+                .orElseThrow(() -> new NotificationExceptions.NotificationNotFoundException(notificationId));
+        if (!notification.getReceiver().getId().equals(userId)) {
+            throw new NotificationExceptions.NotificationAccessDeniedException();
+        }
+        notification.openedFromPush(java.time.LocalDateTime.now());
+    }
+
     private void dispatch(Notification notification) {
         send(notification.getReceiver().getId(), () -> SseEmitter.event()
                 .id(String.valueOf(notification.getId()))

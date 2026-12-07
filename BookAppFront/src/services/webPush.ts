@@ -1,0 +1,42 @@
+import { Platform } from 'react-native';
+import { pushApi } from './api';
+import { base64UrlToBytes, isIosUserAgent, pushEnvironment, type WatchNotice } from '../utils/webPushSupport';
+
+function environment() {
+  if (Platform.OS !== 'web' || typeof window === 'undefined') return 'unsupported' as const;
+  const nav = window.navigator as Navigator & { standalone?: boolean };
+  return pushEnvironment({
+    hasNotification: 'Notification' in window,
+    hasServiceWorker: 'serviceWorker' in nav,
+    hasPushManager: 'PushManager' in window,
+    isIos: isIosUserAgent(nav.userAgent, nav.maxTouchPoints),
+    standalone: nav.standalone === true || window.matchMedia?.('(display-mode: standalone)').matches === true,
+  });
+}
+
+/**
+ * 알림 권한을 묻고 이 브라우저를 푸시 구독에 등록한다. 어떤 이유로든 실패하면 알림함만 쓰도록 알려줄 값을 돌려준다.
+ * 감시 등록은 이 결과와 상관없이 호출하는 쪽에서 한다.
+ */
+export async function enableWebPush(): Promise<WatchNotice> {
+  const env = environment();
+  if (env === 'ios-needs-home-screen') return 'ios-home-screen';
+  if (env !== 'supported') return 'inbox-only';
+  try {
+    const permission = Notification.permission === 'granted' ? 'granted' : await Notification.requestPermission();
+    if (permission !== 'granted') return 'inbox-only';
+    const { data } = await pushApi.publicKey();
+    const key = data.data.key;
+    if (!key) return 'inbox-only';
+    const registration = await navigator.serviceWorker.register('/sw.js', { scope: '/' });
+    await navigator.serviceWorker.ready;
+    const subscription = await registration.pushManager.getSubscription()
+      ?? await registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: base64UrlToBytes(key) as BufferSource });
+    const json = subscription.toJSON();
+    if (!json.endpoint || !json.keys?.p256dh || !json.keys?.auth) return 'inbox-only';
+    await pushApi.subscribe({ endpoint: json.endpoint, keys: { p256dh: json.keys.p256dh, auth: json.keys.auth } });
+    return 'push';
+  } catch {
+    return 'inbox-only';
+  }
+}

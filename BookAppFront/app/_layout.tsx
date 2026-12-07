@@ -13,6 +13,7 @@ import { store, AppDispatch, RootState } from '../src/store';
 import { Colors } from '@/constants/Colors';
 import { ThemedView } from '@/components/ThemedView';
 import NotificationListener from '@/components/NotificationListener';
+import NotificationToast from '@/components/NotificationToast';
 import AppButton from '@/components/ui/AppButton';
 import WebAlertHost from '@/components/WebAlertHost';
 import { SCREEN_LAYOUT } from '@/src/styles/screenLayout';
@@ -213,6 +214,7 @@ export default function RootLayout() {
           />
           <Stack.Screen name="+not-found" />
         </Stack>
+        <NotificationToast />
         <StatusBar style={colorScheme === 'dark' ? 'light' : 'dark'} />
       </ThemedView>
       </View>

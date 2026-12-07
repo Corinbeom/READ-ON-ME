@@ -31,5 +31,7 @@ export function getLibraryShelfStyles(theme: 'light' | 'dark') {
     compactTitle: { ...Typography.label, color: c.inkSoft },
     compactActions: { flexDirection: 'row', gap: Spacing.xs },
     compactAction: { flex: 1, paddingHorizontal: Spacing.xs },
+    watchBadge: { position: 'absolute', bottom: 6, left: 6, width: 26, height: 26, borderRadius: 13, borderWidth: 2, borderColor: c.background,
+      backgroundColor: c.success, alignItems: 'center', justifyContent: 'center' },
   });
 }

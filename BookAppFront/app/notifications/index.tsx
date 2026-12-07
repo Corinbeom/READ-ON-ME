@@ -32,10 +32,11 @@ const NotificationsScreen = () => {
     dispatch(markAllNotificationsAsRead());
   };
 
-  const handleItemPress = (notificationId: number, isRead: boolean) => {
+  const handleItemPress = (notificationId: number, isRead: boolean, bookIsbn?: string | null) => {
     if (!isRead) {
       dispatch(markNotificationAsRead(notificationId));
     }
+    if (bookIsbn) router.push(`/book/${bookIsbn}`);
   };
 
   return (
@@ -60,7 +61,7 @@ const NotificationsScreen = () => {
           <TouchableOpacity
             style={[styles.notificationItem, !item.read && styles.notificationUnread]}
             accessibilityRole="button"
-            onPress={() => handleItemPress(item.id, item.read)}
+            onPress={() => handleItemPress(item.id, item.read, item.bookIsbn)}
           >
             {!item.read && <ThemedText style={styles.unreadBadge}>NEW</ThemedText>}
             <ThemedText style={styles.messageText}>{item.message}</ThemedText>
