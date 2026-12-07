@@ -2,6 +2,7 @@ import { createAsyncThunk, createSlice, type PayloadAction } from '@reduxjs/tool
 import { bookApi } from '../services/api';
 import { ReadingStatus } from '../types/readingStatus';
 import type { UserLibrary } from '../utils/libraryOverview';
+import type { ImportCommitResult, ImportPreview } from '../types/libraryImport';
 
 export const readingStatusLabels: Record<ReadingStatus, string> = {
   [ReadingStatus.TO_READ]: '읽고 싶어요',
@@ -98,6 +99,35 @@ export const removeLibraryBook = createAsyncThunk<void, LibraryStatusTarget, { s
   } }
 );
 
+export type LibraryImportError = { status?: number; code?: string; message?: string };
+const importError = (failure: unknown): LibraryImportError => {
+  const response = (failure as { response?: { status?: number; data?: unknown } } | null)?.response;
+  const body = response?.data as { code?: string; message?: string } | undefined;
+  return { status: response?.status, code: body?.code, message: body?.message };
+};
+
+export const previewLibraryImport = createAsyncThunk<ImportPreview, string, { rejectValue: LibraryImportError }>(
+  'libraryStatus/importPreview',
+  async (text, { rejectWithValue }) => {
+    try {
+      return (await bookApi.importLibraryPreview(text, { handleErrorLocally: true })).data.data;
+    } catch (failure) {
+      return rejectWithValue(importError(failure));
+    }
+  }
+);
+
+export const commitLibraryImport = createAsyncThunk<ImportCommitResult, string[], { rejectValue: LibraryImportError }>(
+  'libraryStatus/importCommit',
+  async (isbns, { rejectWithValue }) => {
+    try {
+      return (await bookApi.importLibraryCommit(isbns, { handleErrorLocally: true })).data.data;
+    } catch (failure) {
+      return rejectWithValue(importError(failure));
+    }
+  }
+);
+
 const libraryStatusSlice = createSlice({
   name: 'libraryStatus', initialState,
   reducers: {
@@ -154,6 +184,9 @@ const libraryStatusSlice = createSlice({
       if (entry?.requestId !== action.meta.requestId) return;
       Object.assign(entry, { status: null, saving: false, requestId: undefined });
       state.revision++;
+    })
+    .addCase(commitLibraryImport.fulfilled, (state, action) => {
+      if (action.payload.added > 0) state.revision++;
     })
     .addCase(removeLibraryBook.rejected, (state, action) => {
       const entry = state.entries[libraryStatusKey(action.meta.arg)];

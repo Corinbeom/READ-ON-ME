@@ -45,8 +45,10 @@ export function LibraryBookCard({ book, onPress, onManage, compact = false, show
   ) : card;
 }
 
-export default function LibraryShelf({ title, books, onShowAll, onManage }: {
-  title: string; books: BookDto[]; onShowAll: () => void; onManage?: (book: BookDto) => void;
+export const openLibraryImport = () => router.push('/library-import');
+
+export default function LibraryShelf({ title, books, onShowAll, onManage, onImport }: {
+  title: string; books: BookDto[]; onShowAll: () => void; onManage?: (book: BookDto) => void; onImport?: () => void;
 }) {
   const styles = getLibraryShelfStyles(useColorScheme() ?? 'light');
   if (!books.length) return null;
@@ -57,6 +59,7 @@ export default function LibraryShelf({ title, books, onShowAll, onManage }: {
           <Text accessibilityRole="header" style={styles.title}>{title}</Text>
           <Text style={styles.count}>{books.length}권</Text>
         </View>
+        {onImport ? <AppButton title="목록 붙여넣기" compact variant="ghost" onPress={onImport} /> : null}
         <AppButton title="전체 보기" compact variant="ghost" accessibilityLabel={`${title} 전체 ${books.length}권 보기`} onPress={onShowAll} />
       </View>
       <FlatList horizontal data={books.slice(0, 6)} contentContainerStyle={styles.books} showsHorizontalScrollIndicator={false}
@@ -75,17 +78,19 @@ export function LibraryDiscovery({ guest = false, compact = false }: { guest?: b
         <AppButton title="책 찾아보기" variant="secondary" style={styles.compactAction} onPress={() => router.push('/search')} />
         <AppButton title="AI 사서 갈피" variant="secondary" style={styles.compactAction} onPress={() => router.push(aiSearchHref())} />
       </View>
+      <AppButton title="읽고 싶은 책 목록 붙여넣기" variant="ghost" onPress={openLibraryImport} />
     </View>
   );
   return (
     <View style={styles.discovery} testID={guest ? 'library-guest' : 'library-empty'}>
       <BookmarkMascot state="idle" size={88} compact />
       <Text accessibilityRole="header" style={styles.discoveryTitle}>{guest ? '나만의 서재를 만들어보세요' : '첫 번째 책을 담아볼까요?'}</Text>
-      <Text style={styles.description}>{guest ? '로그인하면 읽고 싶은 책과 독서 기록을\n한곳에 모을 수 있어요.' : '마음에 드는 책의 상세 화면에서\n‘읽고 싶어요’를 눌러 서재에 담아보세요.'}</Text>
+      <Text style={styles.description}>{guest ? '로그인하면 읽고 싶은 책과 독서 기록을\n한곳에 모을 수 있어요.' : '마음에 드는 책의 상세 화면에서 ‘읽고 싶어요’를 누르거나,\n적어 둔 목록을 붙여넣어 한 번에 담아보세요.'}</Text>
       <View style={styles.actions}>
         <AppButton title={guest ? '로그인하고 서재 만들기' : '책 찾아보기'} onPress={() => router.push(guest ? { pathname: '/auth/login', params: { returnTo: 'my-library' } } : '/search')} />
         <AppButton title={guest ? '책 먼저 둘러보기' : '갈피와 고르기'} variant="secondary"
           onPress={() => router.push(guest ? '/search' : aiSearchHref())} />
+        {guest ? null : <AppButton title="읽고 싶은 책 목록 붙여넣기" variant="ghost" onPress={openLibraryImport} />}
       </View>
     </View>
   );

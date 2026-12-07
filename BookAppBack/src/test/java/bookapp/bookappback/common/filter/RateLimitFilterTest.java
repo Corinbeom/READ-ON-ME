@@ -133,4 +133,19 @@ class RateLimitFilterTest {
         assertEquals(429, response.getStatus());
         verifyNoInteractions(chain);
     }
+
+    @Test
+    void libraryImportPreviewAndCommitShareTenPerMinute() throws Exception {
+        authenticate(7L);
+        filter.doFilter(new MockHttpServletRequest("POST", "/api/library/import/preview"), new MockHttpServletResponse(), mock(FilterChain.class));
+        filter.doFilter(new MockHttpServletRequest("POST", "/api/library/import/commit"), new MockHttpServletResponse(), mock(FilterChain.class));
+        verify(values, times(2)).increment("rate:library-import:user:7");
+
+        var chain = mock(FilterChain.class);
+        var response = new MockHttpServletResponse();
+        when(values.increment("rate:library-import:user:7")).thenReturn(11L);
+        filter.doFilter(new MockHttpServletRequest("POST", "/api/library/import/preview"), response, chain);
+        assertEquals(429, response.getStatus());
+        verifyNoInteractions(chain);
+    }
 }

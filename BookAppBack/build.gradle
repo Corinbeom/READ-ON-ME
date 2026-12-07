@@ -67,3 +67,12 @@ dependencies {
 tasks.named('test') {
 	useJUnitPlatform()
 }
+
+// 테스트 고정 목록의 카카오 응답 녹화 (기본 빌드에서는 실행되지 않음)
+tasks.register('recordImportFixtures', JavaExec) {
+	group = 'verification'
+	description = 'Records Kakao responses for src/test/resources/import/sample-50.txt (needs KAKAO_API_KEY)'
+	classpath = sourceSets.test.runtimeClasspath
+	mainClass = 'bookapp.bookappback.userbookstatus.fixture.ImportFixtureRecorder'
+	args file('src/test/resources/import').absolutePath
+}

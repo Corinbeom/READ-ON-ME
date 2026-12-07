@@ -4,7 +4,7 @@ import { View, Text, TouchableOpacity, FlatList, ScrollView, Modal } from 'react
 import { useDispatch, useSelector } from 'react-redux';
 import { router } from 'expo-router';
 import TabScreen, { TabHeader } from '@/components/TabScreen';
-import LibraryShelf, { LibraryBookCard, LibraryDiscovery } from '@/components/LibraryShelf';
+import LibraryShelf, { LibraryBookCard, LibraryDiscovery, openLibraryImport } from '@/components/LibraryShelf';
 import LibraryBookActions from '@/components/LibraryBookActions';
 import AppButton from '@/components/ui/AppButton';
 import LibraryReadingKeywords from '@/components/LibraryReadingKeywords';
@@ -137,7 +137,8 @@ export default function MyLibraryScreen() {
                 </View>
                 {statItems.map(item => (
                   <LibraryShelf key={item.status} title={item.title} books={item.books}
-                    onShowAll={() => openBookListModal(item.title, item.status)} onManage={book => manage(book, item.status)} />
+                    onShowAll={() => openBookListModal(item.title, item.status)} onManage={book => manage(book, item.status)}
+                    onImport={item.status === ReadingStatus.TO_READ ? openLibraryImport : undefined} />
                 ))}
                 <LibraryDiscovery compact />
               </>
