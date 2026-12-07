@@ -21,6 +21,12 @@ public class UserResponse {
     @JsonProperty("created_at")
     private String createdAt;
 
+    @JsonProperty("library_code")
+    private String libraryCode;
+
+    @JsonProperty("library_name")
+    private String libraryName;
+
     // Default constructor
     public UserResponse() {}
 

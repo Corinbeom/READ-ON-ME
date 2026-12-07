@@ -150,7 +150,7 @@ public class UserService implements UserDetailsService {
     }
 
     private UserResponse toResponse(User user) {
-        return new UserResponse(
+        var response = new UserResponse(
                 user.getId(),
                 user.getEmail(),
                 user.getNickname(),
@@ -158,6 +158,9 @@ public class UserService implements UserDetailsService {
                 user.getBirthYear(),
                 user.getCreatedAt().toString()
         );
+        response.setLibraryCode(user.getLibraryCode());
+        response.setLibraryName(user.getLibraryName());
+        return response;
     }
 
     public UserResponse getUserProfile(Long userId) {

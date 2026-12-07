@@ -45,6 +45,12 @@ public class User {
     @Column(name = "birth_year")
     private Integer birthYear;
 
+    @Column(name = "library_code", length = 20)
+    private String libraryCode;
+
+    @Column(name = "library_name", length = 100)
+    private String libraryName;
+
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
 

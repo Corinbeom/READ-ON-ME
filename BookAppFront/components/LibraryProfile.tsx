@@ -1,12 +1,14 @@
 import { isAxiosError } from 'axios';
 import { useEffect, useRef, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
+import { router } from 'expo-router';
 import { useDispatch } from 'react-redux';
 import AppButton from '@/components/ui/AppButton';
 import { FormField } from '@/components/ui/AppTextInput';
 import { Colors } from '@/constants/Colors';
 import { useColorScheme } from '@/hooks/useColorScheme';
 import { authApi } from '@/src/services/api';
+import { shortLibraryName } from '@/src/utils/libraryAvailability';
 import { setProfileNickname, type User } from '@/src/store/authSlice';
 import { Spacing, Typography } from '@/src/styles/designTokens';
 import { SCREEN_LAYOUT } from '@/src/styles/screenLayout';
@@ -74,6 +76,15 @@ export default function LibraryProfile({ user }: { user: User }) {
         </View>
         {editing ? null : <AppButton title="닉네임 변경" compact variant="ghost" onPress={edit} />}
       </View>
+      {editing ? null : (
+        <View style={styles.summary}>
+          <Text style={[Typography.caption, { color: colors.inkSoft, flex: 1 }]} numberOfLines={1}>
+            내 도서관 · {user.library_name ? shortLibraryName(user.library_name) : '아직 고르지 않았어요'}
+          </Text>
+          <AppButton title={user.library_name ? '도서관 바꾸기' : '도서관 고르기'} compact variant="ghost"
+            onPress={() => router.push('/settings/library')} />
+        </View>
+      )}
       {editing ? (
         <View style={styles.editor}>
           <FormField label="닉네임" value={draft} hint="2~10자로 입력해주세요." error={error}

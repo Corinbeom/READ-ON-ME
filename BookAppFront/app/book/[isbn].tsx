@@ -2,6 +2,7 @@ import BookSourceLink from '@/components/BookSourceLink';
 import { readBookAttribution } from '@/src/utils/bookAttribution';
 import AppButton from '@/components/ui/AppButton';
 import BookLibraryStatus, { GuestBookLibraryStatus, NewBookLibraryStatus } from '@/components/BookLibraryStatus';
+import LibraryAvailabilityLine from '@/components/LibraryAvailabilityLine';
 import AppTextInput from '@/components/ui/AppTextInput';
 import ScreenState from '@/components/ui/ScreenState';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -274,6 +275,10 @@ export default function BookDetailScreen() {
               : <NewBookLibraryStatus key={bookIsbn} isbn={bookIsbn} userId={user.id} onSaved={id => setBook(current =>
                   current?.isbn13 === bookIsbn ? { ...current, id } : current)} />)
               : !isAuthenticated && bookIsbn ? <GuestBookLibraryStatus isbn={bookIsbn} /> : null}
+
+            {isAuthenticated && user && bookIsbn ? (
+              <LibraryAvailabilityLine isbn={bookIsbn} libraryCode={user.library_code} />
+            ) : null}
 
             {/* ── Description ── */}
             <View style={styles.descriptionSection}>
