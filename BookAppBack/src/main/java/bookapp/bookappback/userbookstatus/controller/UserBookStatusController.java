@@ -1,6 +1,11 @@
 package bookapp.bookappback.userbookstatus.controller;
 
+import bookapp.bookappback.common.dto.ApiResponse;
 import bookapp.bookappback.security.UserDetailsImpl;
+import bookapp.bookappback.userbookstatus.dto.LibraryImportDtos;
+import bookapp.bookappback.userbookstatus.service.LibraryImportService;
+import jakarta.validation.Valid;
+import reactor.core.publisher.Mono;
 import bookapp.bookappback.userbookstatus.entity.ReadingStatus;
 import bookapp.bookappback.userbookstatus.entity.UserBookStatus;
 import bookapp.bookappback.userbookstatus.service.UserBookStatusService;
@@ -21,6 +26,7 @@ import java.util.Map;
 public class UserBookStatusController {
 
     private final UserBookStatusService userBookStatusService;
+    private final LibraryImportService libraryImportService;
 
     @Value("${internal.api.token:}")
     private String internalApiToken;
@@ -29,6 +35,22 @@ public class UserBookStatusController {
     public ResponseEntity<Long> updateByIsbn(@AuthenticationPrincipal UserDetailsImpl principal,
             @PathVariable String isbn, @RequestParam ReadingStatus status) {
         return ResponseEntity.ok(userBookStatusService.updateStatusByIsbn(principal.getUser().getId(), isbn, status));
+    }
+
+    @PostMapping("/import/preview")
+    public Mono<ResponseEntity<ApiResponse<LibraryImportDtos.PreviewResponse>>> previewImport(
+            @AuthenticationPrincipal UserDetailsImpl principal,
+            @RequestBody @Valid LibraryImportDtos.PreviewRequest request) {
+        return libraryImportService.preview(principal.getUser().getId(), request.text())
+                .map(preview -> ResponseEntity.ok(new ApiResponse<>(true, "목록을 확인했습니다.", preview)));
+    }
+
+    @PostMapping("/import/commit")
+    public ResponseEntity<ApiResponse<LibraryImportDtos.CommitResponse>> commitImport(
+            @AuthenticationPrincipal UserDetailsImpl principal,
+            @RequestBody @Valid LibraryImportDtos.CommitRequest request) {
+        var result = libraryImportService.commit(principal.getUser().getId(), request.isbns());
+        return ResponseEntity.ok(new ApiResponse<>(true, result.added() + "권을 읽고 싶은 책에 담았습니다.", result));
     }
 
     @PostMapping("/{bookId}")

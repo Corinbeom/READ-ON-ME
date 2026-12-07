@@ -4,6 +4,7 @@ import bookapp.bookappback.common.filter.RateLimitFilter;
 import bookapp.bookappback.common.util.JwtUtil;
 import bookapp.bookappback.operations.OperationsAccess;
 import bookapp.bookappback.security.JwtAuthenticationFilter;
+import jakarta.servlet.DispatcherType;
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
@@ -60,6 +61,8 @@ public class SecurityConfig {
                     }
                 }))
                 .authorizeHttpRequests(auth -> auth
+                        // Mono 응답의 두 번째(ASYNC) 처리에는 JWT 필터가 다시 돌지 않는다. 인가는 첫 요청에서 이미 끝났다.
+                        .dispatcherTypeMatchers(DispatcherType.ASYNC).permitAll()
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll() // Allow preflight OPTIONS requests
                         .requestMatchers("/api/operations", "/api/operations/**")
                         .access((authentication, context) -> {

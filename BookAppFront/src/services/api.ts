@@ -5,6 +5,7 @@ import { Platform } from 'react-native';
 import Constants from 'expo-constants';
 import { ReadingStatus } from '../types/readingStatus'
 import type { HomeRecommendations } from '../types/homeRecommendations';
+import type { ImportCommitResponse, ImportPreviewResponse } from '../types/libraryImport';
 import type { BookDto } from '../types/BookDto';
 import type { AiSearchTiming } from '../utils/aiSearchTiming';
 import type { KakaoExchange, KakaoStart } from '../utils/kakaoLogin';
@@ -345,6 +346,9 @@ export interface DailyBookChoice {
   prompt: string;
 }
 
+// 서버의 preview 상한(20초)과 50권 commit을 기다릴 수 있게 기본 제한보다 길게 둔다.
+const libraryImportTimeoutMs = 60000;
+
 export const bookApi = {
   getDailyChoices: (signal: AbortSignal) => api.get<DailyBookChoice[]>(dailyChoicesPath, { signal }),
 
@@ -377,6 +381,13 @@ export const bookApi = {
   removeLibraryBook: (bookId: number, options?: LocalRequestOptions) => api.delete(`/api/library/${bookId}`, options),
 
   getUserLibrary: (options?: LocalRequestOptions) => api.get('/api/library', options),
+
+  // 붙여넣은 목록을 카카오 검색으로 맞춰 보고(preview), 고른 ISBN만 '읽고 싶은 책'에 담는다(commit).
+  importLibraryPreview: (text: string, options?: LocalRequestOptions) =>
+    api.post<ImportPreviewResponse>('/api/library/import/preview', { text }, { timeout: libraryImportTimeoutMs, ...options }),
+
+  importLibraryCommit: (isbns: string[], options?: LocalRequestOptions) =>
+    api.post<ImportCommitResponse>('/api/library/import/commit', { isbns }, { timeout: libraryImportTimeoutMs, ...options }),
 
   getBooksByIds: (ids: number[], options?: LocalRequestOptions) => api.post('/api/books/details', ids, options),
 

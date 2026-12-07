@@ -23,6 +23,7 @@ import java.time.Duration;
  *
  * - /api/books/search, /api/books/reading-keyword-picks, /api/books/daily-choices : 각각 분당 60회
  * - POST /api/ai/search, /api/ai/jobs : 사용자별 분당 20회 (조회 폴링 제외)
+ * - POST /api/library/import/preview, /commit : 사용자별 분당 10회 (둘이 한도를 공유)
  *
  * Redis 키: "rate:{endpoint}:{subject}" — TTL 1분
  * INCR은 원자적 연산이므로 다중 인스턴스 환경에서도 안전.
@@ -40,6 +41,7 @@ public class RateLimitFilter extends OncePerRequestFilter {
     private static final long KAKAO_LOGIN_LIMIT = 30;
     private static final long FEEDBACK_LIMIT = 20;
     private static final long TOKEN_REFRESH_LIMIT = 30;
+    private static final long LIBRARY_IMPORT_LIMIT = 10;
 
     @Override
     protected void doFilterInternal(
@@ -65,6 +67,13 @@ public class RateLimitFilter extends OncePerRequestFilter {
             if (!consumeOrRespond(request, response, "token-refresh", TOKEN_REFRESH_LIMIT)) return;
         } else if ("POST".equals(request.getMethod()) && path.equals("/api/feedback")) {
             if (!consumeOrRespond(request, response, "feedback", FEEDBACK_LIMIT)) return;
+        } else if ("POST".equals(request.getMethod()) &&
+                (path.equals("/api/library/import/preview") || path.equals("/api/library/import/commit"))) {
+            var auth = SecurityContextHolder.getContext().getAuthentication();
+            if (auth != null && auth.getPrincipal() instanceof UserDetailsImpl &&
+                    !consumeOrRespond(request, response, "library-import", LIBRARY_IMPORT_LIMIT)) {
+                return;
+            }
         } else if ("POST".equals(request.getMethod()) &&
                 (path.equals("/api/ai/search") || path.equals("/api/ai/jobs"))) {
             // Authorization rejects anonymous AI requests; do not spend Redis/API quota on them.
