@@ -312,11 +312,19 @@ export type OperationsUserDetail = {
     galpiRequests: number;
     library: { watching: number; alerts: number; alertsOpened: number };
   };
+  galpiRequests: OperationsGalpiRequest[];
+};
+
+export type OperationsGalpiRequest = {
+  createdAt: string; source: string | null; query: string | null;
+  outcome: 'pending' | 'error' | 'no_match' | 'fallback' | 'success'; reason: string | null; rating: number | null;
+};
+
+export type OperationsRevealReason = 'SUPPORT' | 'BUG' | 'QUALITY';
+
+export type OperationsUserRevealed = {
   recentBooks: { title: string; status: 'TO_READ' | 'READING' | 'COMPLETED'; updatedAt: string | null }[];
-  galpiRequests: {
-    createdAt: string; source: string | null; query: string;
-    outcome: 'pending' | 'error' | 'no_match' | 'fallback' | 'success'; reason: string | null; rating: number | null;
-  }[];
+  galpiRequests: OperationsGalpiRequest[];
 };
 
 export type OperationsFeedback = {
@@ -358,6 +366,8 @@ export const operationsApi = {
     api.get<AiJobResponse<OperationsUserPage>>(operationsPath + '/users/list', { params: { before_id: beforeId }, signal }),
   userDetail: (id: number, signal: AbortSignal) =>
     api.get<AiJobResponse<OperationsUserDetail>>(operationsPath + `/users/${id}`, { signal }),
+  revealUser: (id: number, reason: OperationsRevealReason, signal: AbortSignal) =>
+    api.post<AiJobResponse<OperationsUserRevealed>>(operationsPath + `/users/${id}/reveal`, { reason }, { signal }),
   feedback: (params: { category: FeedbackCategory | ''; status: FeedbackStatus | ''; before_id?: number }, signal: AbortSignal) =>
     api.get<OperationsFeedbackPage>(operationsPath + '/feedback', { params, signal }),
   recommendationFeedback: (params: { rating?: RecommendationRating; before_id?: number }, signal: AbortSignal) =>

@@ -6,6 +6,14 @@ import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.databind.PropertyNamingStrategies;
 import com.fasterxml.jackson.databind.annotation.JsonNaming;
 import lombok.RequiredArgsConstructor;
+import bookapp.bookappback.security.UserDetailsImpl;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
+import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.http.HttpStatus;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -32,6 +40,7 @@ public class OperationsUserOverviewController {
     private static final int RECENT_BOOKS = 5;
     private static final int RECENT_REQUESTS = 10;
     private final JdbcClient jdbc;
+    private final OperationsAccessLog accessLog;
 
     @GetMapping
     public ApiResponse<UserOverview> overview() {
@@ -90,9 +99,10 @@ public class OperationsUserOverviewController {
         return new ApiResponse<>(true, "유저 목록 조회 완료", page);
     }
 
-    // One member at a glance for support questions: no email, Kakao id or birth year, only what explains their use.
+    // One member at a glance for support questions: no email, Kakao id or birth year, and no question text or book titles
+    // until the operator states a reason (see reveal). Every look is logged.
     @GetMapping("/{id}")
-    public ApiResponse<UserDetail> detail(@PathVariable long id) {
+    public ApiResponse<UserDetail> detail(@PathVariable long id, @AuthenticationPrincipal UserDetailsImpl principal) {
         ZoneId storageZone = ZoneId.systemDefault();
         var profile = jdbc.sql("""
                 SELECT u.id, u.nickname, u.created_at, u.last_seen_at, u.kakao_id IS NOT NULL AS kakao_account,
@@ -119,6 +129,21 @@ public class OperationsUserOverviewController {
                         new Library(row.getLong("watching"), row.getLong("library_alerts"), row.getLong("library_alerts_opened"))))
                 .optional()
                 .orElseThrow(() -> new AppException(HttpStatus.NOT_FOUND, "USER_NOT_FOUND", "해당 회원을 찾을 수 없어요."));
+        accessLog.viewedDetail(principal.getUser().getId(), id);
+        var requests = requests(id, storageZone).stream()
+                .map(request -> new GalpiRequest(request.createdAt(), request.source(), null, request.outcome(),
+                        request.reason(), request.rating())).toList();
+        return new ApiResponse<>(true, "회원 상세 조회 완료", new UserDetail(profile, requests));
+    }
+
+    // Question text and shelf titles can reveal health, beliefs or family matters, so they open only with a logged reason.
+    @PostMapping("/{id}/reveal")
+    public ApiResponse<Revealed> reveal(@PathVariable long id, @Valid @RequestBody RevealRequest request,
+                                        @AuthenticationPrincipal UserDetailsImpl principal) {
+        boolean exists = jdbc.sql("SELECT EXISTS (SELECT 1 FROM users WHERE id = :id)").param("id", id).query(Boolean.class).single();
+        if (!exists) throw new AppException(HttpStatus.NOT_FOUND, "USER_NOT_FOUND", "해당 회원을 찾을 수 없어요.");
+        accessLog.revealed(principal.getUser().getId(), id, request.reason());
+        ZoneId storageZone = ZoneId.systemDefault();
         var books = jdbc.sql("""
                 SELECT b.title, s.status, s.updated_at
                 FROM user_book_status s JOIN books b ON b.id = s.book_id
@@ -128,7 +153,11 @@ public class OperationsUserOverviewController {
                 """).param("id", id).param("limit", RECENT_BOOKS)
                 .query((row, index) -> new RecentBook(row.getString("title"), row.getString("status"),
                         zoned(row.getObject("updated_at", LocalDateTime.class), storageZone))).list();
-        var requests = jdbc.sql("""
+        return new ApiResponse<>(true, "회원 기록 열람 완료", new Revealed(books, requests(id, storageZone)));
+    }
+
+    private List<GalpiRequest> requests(long id, ZoneId storageZone) {
+        return jdbc.sql("""
                 SELECT j.created_at, j.source, j.query, j.result_reason,
                        CASE
                            WHEN j.status IN ('QUEUED', 'RUNNING') THEN 'pending'
@@ -147,10 +176,9 @@ public class OperationsUserOverviewController {
                 .query((row, index) -> new GalpiRequest(zoned(row.getObject("created_at", LocalDateTime.class), storageZone),
                         row.getString("source"), row.getString("query"), row.getString("outcome"),
                         row.getString("result_reason"), (Integer) row.getObject("rating", Integer.class))).list();
-        return new ApiResponse<>(true, "회원 상세 조회 완료", new UserDetail(profile, books, requests));
     }
 
-    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    @ExceptionHandler({MethodArgumentTypeMismatchException.class, HttpMessageNotReadableException.class})
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     public void malformedRequest() {}
 
@@ -194,5 +222,10 @@ public class OperationsUserOverviewController {
                                String outcome, String reason, Integer rating) {}
 
     @JsonNaming(PropertyNamingStrategies.LowerCamelCaseStrategy.class)
-    public record UserDetail(Profile profile, List<RecentBook> recentBooks, List<GalpiRequest> galpiRequests) {}
+    public record UserDetail(Profile profile, List<GalpiRequest> galpiRequests) {}
+
+    public record RevealRequest(@NotBlank @Pattern(regexp = "SUPPORT|BUG|QUALITY") String reason) {}
+
+    @JsonNaming(PropertyNamingStrategies.LowerCamelCaseStrategy.class)
+    public record Revealed(List<RecentBook> recentBooks, List<GalpiRequest> galpiRequests) {}
 }
