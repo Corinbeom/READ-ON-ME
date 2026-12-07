@@ -20,6 +20,8 @@ export const getHomeScreenStyles = (colorScheme: 'light' | 'dark') => {
     aiCopy: { flex: 1, minWidth: 0 },
     aiLabel: { ...Typography.caption, color: c.inkSoft, marginBottom: Spacing.xs },
     aiTitle: { ...Typography.section, color: c.text, letterSpacing: -0.5 },
+    aiSubtitle: { ...Typography.caption, color: c.inkSoft, marginTop: Spacing.xs },
+    aiActions: { gap: Spacing.sm },
     aiPromptText: { ...Typography.compactLabel, color: c.inkSoft, height: 24, marginTop: Spacing.sm, marginBottom: Spacing.md },
     recentSection: { paddingVertical: Spacing.lg, borderBottomWidth: 1, borderBottomColor: c.line },
     recentHeading: { flex: 1, gap: Spacing.xxs },

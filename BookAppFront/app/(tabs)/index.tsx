@@ -26,8 +26,8 @@ import { useColorScheme } from '@/hooks/useColorScheme';
 import { Colors } from '@/constants/Colors';
 
 const homeUrl = 'https://read-on-me-beta.pages.dev/';
-const shareTitle = 'Read On Me · 갈피와 함께 읽을 책 고르기';
-const shareDescription = 'AI 사서 갈피에게 원하는 분위기를 말해보세요. 추천받은 책을 비교하고 마음에 드는 한 권을 서재에 담을 수 있어요.';
+const shareTitle = 'Read On Me · 읽고 싶은 책은 쌓였는데, 오늘 뭐 읽지?';
+const shareDescription = '메모장에 쌓아 둔 읽고 싶은 책 목록을 붙여넣으세요. AI 사서 갈피가 오늘 상황에 맞는 두 권을 골라 근거와 함께 비교해 드려요.';
 
 export default function HomeScreen() {
   const [modalVisible, setModalVisible] = useState(false);
