@@ -18,6 +18,8 @@ AI 코퍼스 수집의 `CORPUS_SIMILARITY_THRESHOLD` 기본값은 `0.45`입니�
 
 선택 설정인 `LIBRARY_BIGDATA_API_KEY`가 있으면 정보나루의 ISBN 일치 도서 상세에서 짧은 소개를 보강하고, 새 이야기형 책의 KDC 분류번호를 저장합니다. 기존 코퍼스는 `cd BookAppAI && python -m tools.backfill_korean_fiction_kdc`로 미리 보고 `--apply`로 보강합니다. 재조회가 필요한 누락 건은 `--retry-missing`을 사용합니다. KDC `813` 계열은 한국소설 근거로, 다른 `8xx` 문학 번호는 비한국소설 근거로 쓰며, KDC가 없으면 기존 태그·소개 근거를 유지합니다. 조회 실패는 도서 편입을 막지 않습니다.
 
+Spring의 내 도서관 소장·대출 조회(`GET /api/library-availability/{isbn13}`)와 도서관 목록(`GET /api/libraries`)도 `LIBRARY_BIGDATA_API_KEY`로 정보나루를 호출합니다. 선택 설정인 `LIBRARY_API_DAILY_LIMIT`(기본 `25000`)은 Redis 카운터 `lib:calls:{yyyyMMdd}`로 세는 하루 호출 상한입니다. 서버 IP를 정보나루에 등록해야 실제 한도가 30,000건이고, 등록하지 않으면 500건이므로 이 값을 그보다 낮춰야 합니다. 상한에 닿으면 그날 남은 조회는 "확인할 수 없어요"로 답합니다. 같은 날 같은 도서관·ISBN 결과는 다음 날 08:00(KST)까지 캐시합니다.
+
 `GEMINI_CLASSIFIER_MIN_INTERVAL_SECONDS` 기본값은 `6`입니다. 같은 AI 프로세스의 도서 분류 요청 사이에 최소 간격을 두어 호출량을 낮춥니다. 여러 AI 프로세스가 동시에 실행되는 경우 이 간격은 프로세스마다 적용됩니다.
 
 ### 권장(운영/보안)

@@ -1,0 +1,61 @@
+const assert = require('node:assert/strict');
+const { readFileSync } = require('node:fs');
+const path = require('node:path');
+const test = require('node:test');
+const vm = require('node:vm');
+const ts = require('typescript');
+
+const source = readFileSync(path.join(__dirname, '../src/utils/libraryAvailability.ts'), 'utf8');
+const { outputText } = ts.transpileModule(source, {
+  compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
+});
+const context = { exports: {} };
+vm.runInNewContext(outputText, context);
+const { districtOf, libraryDistricts, filterLibraries, asOfLabel, availabilityStatus, shortLibraryName, libraryRegions } = context.exports;
+
+const libraries = [
+  { libCode: '1', libName: '정독도서관', address: '서울특별시 종로구 북촌로5길 48' },
+  { libCode: '2', libName: '마포중앙도서관', address: '서울특별시 마포구 성산로 128' },
+  { libCode: '3', libName: '남산도서관', address: '서울특별시 용산구 소월로 109' },
+  { libCode: '4', libName: '주소 없는 도서관', address: '' },
+];
+
+test('districts come from the address and fall back to 기타', () => {
+  assert.equal(districtOf('경기도 수원시 장안구 송정로 19'), '수원시');
+  assert.equal(districtOf('세종특별자치시 한누리대로 2130'), '기타');
+  assert.deepEqual([...libraryDistricts(libraries)], ['전체', '마포구', '용산구', '종로구', '기타']);
+});
+
+test('filtering narrows by district and by every typed word', () => {
+  assert.deepEqual(filterLibraries(libraries, '종로구', '').map(l => l.libCode), ['1']);
+  assert.deepEqual(filterLibraries(libraries, '전체', '마포 성산').map(l => l.libCode), ['2']);
+  assert.equal(filterLibraries(libraries, null, '').length, 4);
+});
+
+test('the badge never claims a loan the library cannot make', () => {
+  const base = { libName: '서울특별시교육청정독도서관', asOf: '2026-12-06', status: 'OK' };
+  assert.equal(availabilityStatus({ ...base, hasBook: true, loanAvailable: true }).tone, 'available');
+  const onLoan = availabilityStatus({ ...base, hasBook: true, loanAvailable: false });
+  assert.equal(onLoan.tone, 'onLoan');
+  assert.match(onLoan.detail, /반납되면/);
+  assert.equal(availabilityStatus({ ...base, hasBook: false, loanAvailable: false }).tone, 'notHeld');
+  for (const status of ['UNKNOWN', 'QUOTA_EXHAUSTED']) {
+    const badge = availabilityStatus({ ...base, status, hasBook: null, loanAvailable: null });
+    assert.equal(badge.tone, 'unknown');
+    assert.match(badge.label, /확인할 수 없어요/);
+  }
+  assert.equal(asOfLabel('2026-12-06'), '12월 6일 기준');
+});
+
+test('library names drop the operating office but never become empty', () => {
+  assert.equal(shortLibraryName('서울특별시교육청정독도서관'), '정독도서관');
+  assert.equal(shortLibraryName('경기도교육청 수원선경도서관'), '수원선경도서관');
+  assert.equal(shortLibraryName('마포중앙도서관'), '마포중앙도서관');
+  assert.equal(shortLibraryName('교육청'), '교육청');
+});
+
+test('all seventeen Naru region codes are offered once', () => {
+  const codes = libraryRegions.map(region => region.code);
+  assert.equal(new Set(codes).size, 17);
+  assert.ok(codes.includes('11') && codes.includes('39'));
+});

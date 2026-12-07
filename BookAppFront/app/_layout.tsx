@@ -195,6 +195,10 @@ export default function RootLayout() {
             title: '목록 붙여넣기',
             headerLeft: navigation.canGoBack() ? undefined : () => <HomeHeaderButton />,
           })} />
+          <Stack.Screen name="settings/library" options={({ navigation }) => ({
+            title: '내 도서관',
+            headerLeft: navigation.canGoBack() ? undefined : () => <HomeHeaderButton />,
+          })} />
           <Stack.Screen name="operations" options={({ navigation }) => ({
             title: '서비스 운영',
             headerLeft: navigation.canGoBack() ? undefined : () => <HomeHeaderButton />,

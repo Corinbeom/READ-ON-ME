@@ -23,6 +23,10 @@ export const Colors = {
     line: '#e5e5df',
     star: '#0e0e0c',
     danger: '#b53225',
+    success: '#2f6b3f',
+    successSoft: '#e7f0e4',
+    caution: '#8a5a0f',
+    cautionSoft: '#f5ecd8',
 
     // Legacy aliases (기존 코드 호환)
     lightGray: '#e5e5df',
@@ -46,6 +50,10 @@ export const Colors = {
     line: '#3a342a',
     star: '#d6b169',
     danger: '#c97a5a',
+    success: '#9cc897',
+    successSoft: '#26301f',
+    caution: '#d6b169',
+    cautionSoft: '#352c1b',
 
     // Legacy aliases (기존 코드 호환)
     lightGray: '#3a342a',

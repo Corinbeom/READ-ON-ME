@@ -42,6 +42,8 @@ public class RateLimitFilter extends OncePerRequestFilter {
     private static final long FEEDBACK_LIMIT = 20;
     private static final long TOKEN_REFRESH_LIMIT = 30;
     private static final long LIBRARY_IMPORT_LIMIT = 10;
+    private static final long LIBRARY_AVAILABILITY_LIMIT = 60;
+    private static final long LIBRARY_LIST_LIMIT = 30;
 
     @Override
     protected void doFilterInternal(
@@ -72,6 +74,16 @@ public class RateLimitFilter extends OncePerRequestFilter {
             var auth = SecurityContextHolder.getContext().getAuthentication();
             if (auth != null && auth.getPrincipal() instanceof UserDetailsImpl &&
                     !consumeOrRespond(request, response, "library-import", LIBRARY_IMPORT_LIMIT)) {
+                return;
+            }
+        } else if ("GET".equals(request.getMethod()) &&
+                (path.startsWith("/api/library-availability/") || path.equals("/api/libraries"))) {
+            // 정보나루 일일 호출 한도를 사용자 한 명이 다 쓰지 못하게 한다.
+            boolean availabilityLookup = path.startsWith("/api/library-availability/");
+            var auth = SecurityContextHolder.getContext().getAuthentication();
+            if (auth != null && auth.getPrincipal() instanceof UserDetailsImpl &&
+                    !consumeOrRespond(request, response, availabilityLookup ? "library-availability" : "library-list",
+                            availabilityLookup ? LIBRARY_AVAILABILITY_LIMIT : LIBRARY_LIST_LIMIT)) {
                 return;
             }
         } else if ("POST".equals(request.getMethod()) &&

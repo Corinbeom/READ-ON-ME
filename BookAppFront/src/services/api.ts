@@ -1,5 +1,6 @@
 // BookAppFront/src/services/api.ts
 import axios, { AxiosError, InternalAxiosRequestConfig, isCancel } from 'axios';
+import type { LibraryAvailability, LibraryInfo } from '../utils/libraryAvailability';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Platform } from 'react-native';
 import Constants from 'expo-constants';
@@ -423,6 +424,17 @@ export const recommendationApi = {
   getHome: (options?: LocalRequestOptions) => api.get<HomeRecommendations>('/api/recommendations/home', options),
   getRecommendations: (options?: LocalRequestOptions) =>
     api.get<{ type: string; bookIds: number[] }>('/api/recommendations', options),
+};
+
+// 🏛️ 내 도서관(도서관 정보나루)
+export const libraryLookupApi = {
+  libraries: (region: string, signal?: AbortSignal) =>
+    api.get<{ data: LibraryInfo[] }>('/api/libraries', { params: { region }, signal }),
+  setMine: (library: Pick<LibraryInfo, 'libCode' | 'libName'>) =>
+    api.put<{ data: { libCode: string; libName: string } }>('/api/users/me/library', library),
+  clearMine: () => api.delete('/api/users/me/library'),
+  availability: (isbn13: string, signal?: AbortSignal) =>
+    api.get<{ data: LibraryAvailability }>(`/api/library-availability/${isbn13}`, { signal }),
 };
 
 // 👤 유저 관련 API

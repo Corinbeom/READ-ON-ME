@@ -9,6 +9,8 @@ export interface User {
   email: string | null;
   nickname: string;
   birth_year?: number;
+  library_code?: string | null;
+  library_name?: string | null;
   createdAt: string;
   updatedAt: string;
 }
@@ -119,6 +121,12 @@ const authSlice = createSlice({
         state.user.nickname = action.payload.nickname;
       }
     },
+    setMyLibrary: (state, action: PayloadAction<{ libCode: string; libName: string } | null>) => {
+      if (state.isAuthenticated && state.user) {
+        state.user.library_code = action.payload?.libCode ?? null;
+        state.user.library_name = action.payload?.libName ?? null;
+      }
+    },
   },
   extraReducers: (builder) => {
     builder
@@ -179,7 +187,7 @@ const authSlice = createSlice({
   },
 });
 
-export const { logout, clearError, setToken, setProfileNickname } = authSlice.actions;
+export const { logout, clearError, setToken, setProfileNickname, setMyLibrary } = authSlice.actions;
 
 /** Ends this device's session on the server as well; local sign-out happens even if that call fails. */
 export const signOut = createAsyncThunk('auth/signOut', async (_, { dispatch }) => {
