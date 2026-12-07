@@ -1,7 +1,9 @@
 package bookapp.bookappback.userbookstatus.repository;
 
+import bookapp.bookappback.book.entity.Book;
 import bookapp.bookappback.userbookstatus.entity.ReadingStatus;
 import bookapp.bookappback.userbookstatus.entity.UserBookStatus;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
@@ -22,6 +24,9 @@ public interface UserBookStatusRepository extends JpaRepository<UserBookStatus, 
 
     @Query("select s.book.isbn13 as isbn, s.status as status from UserBookStatus s where s.user.id = :userId")
     List<ShelfEdition> findShelfEditions(@Param("userId") Long userId);
+
+    @Query("select s.book from UserBookStatus s where s.user.id = :userId and s.status = :status order by s.updatedAt desc, s.id desc")
+    List<Book> findRecentBooks(@Param("userId") Long userId, @Param("status") ReadingStatus status, Pageable page);
 
     @Query(value = """
             WITH neighbors AS (

@@ -54,7 +54,8 @@ public class AiSearchController {
             @AuthenticationPrincipal UserDetailsImpl principal,
             @RequestHeader(value = "Idempotency-Key", required = false) String idempotencyKey,
             @RequestBody @Valid AiSearchRequestDto requestDto) {
-        var job = jobService.submit(principal.getUser().getId(), requestDto.getQuery().trim(), idempotencyKey);
+        var job = jobService.submit(principal.getUser().getId(), requestDto.getQuery().trim(), idempotencyKey,
+                requestDto.sourceOrDefault());
         return ResponseEntity.status(HttpStatus.ACCEPTED).body(new ApiResponse<>(true, "검색 작업을 접수했습니다", job));
     }
 

@@ -1,6 +1,5 @@
 package bookapp.bookappback.ai.service;
 
-import bookapp.bookappback.ai.dto.AiSearchRequestDto;
 import bookapp.bookappback.ai.dto.AiSearchOutcome;
 import io.netty.channel.ChannelOption;
 import lombok.extern.slf4j.Slf4j;
@@ -13,6 +12,7 @@ import reactor.netty.http.client.HttpClient;
 
 import java.time.Duration;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 import reactor.core.publisher.Mono;
@@ -83,8 +83,16 @@ public class AiSearchService {
     }
 
     public Mono<AiSearchOutcome> searchWithOutcome(String query, String requestId) {
+        return post("/api/ai/search", Map.of("query", query), requestId);
+    }
+
+    public Mono<AiSearchOutcome> pickFromList(String query, List<MyListCandidates.ListBook> books, String requestId) {
+        return post("/api/ai/pick-from-list", Map.of("query", query, "books", books), requestId);
+    }
+
+    private Mono<AiSearchOutcome> post(String path, Object body, String requestId) {
         return webClient.post()
-                    .uri("/api/ai/search")
+                    .uri(path)
                     .headers(headers -> {
                         if (internalToken != null && !internalToken.isBlank()) {
                             headers.set("X-Internal-Token", internalToken);
@@ -92,7 +100,7 @@ public class AiSearchService {
                         headers.set("X-Request-ID", requestId);
                         headers.set("X-Reviewed-Release", release);
                     })
-                    .bodyValue(new AiSearchRequestDto(query))
+                    .bodyValue(body)
                     .exchangeToMono(response -> {
                         long headersAt = System.nanoTime();
                         log.info("reviewed_http_headers request_id={} status={}", requestId, response.statusCode().value());

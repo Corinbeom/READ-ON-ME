@@ -8,6 +8,7 @@ import type { HomeRecommendations } from '../types/homeRecommendations';
 import type { ImportCommitResponse, ImportPreviewResponse } from '../types/libraryImport';
 import type { BookDto } from '../types/BookDto';
 import type { AiSearchTiming } from '../utils/aiSearchTiming';
+import type { AiSearchSource } from '../utils/myListSearch';
 import type { KakaoExchange, KakaoStart } from '../utils/kakaoLogin';
 import { createSessionRefresher } from '../utils/sessionRefresh';
 import type { FeedbackCategory, FeedbackStatus, RecommendationRating } from '../utils/feedback';
@@ -124,6 +125,7 @@ export interface AiSearchBook {
   reason?: string | null;
   reason_evidence?: string | null;
   ranking_status?: 'GEMINI' | 'GROQ' | 'FALLBACK';
+  origin?: AiSearchSource;
 }
 
 export interface AiSearchJob {
@@ -134,7 +136,7 @@ export interface AiSearchJob {
   error_code: string | null;
   result_outcome: 'MODEL' | 'FALLBACK' | 'NO_MATCH' | 'DEGRADED_EMPTY' | null;
   result_reason: string | null;
-  result_basis: 'SHARED_THEMES' | 'NONE' | null;
+  result_basis: 'SHARED_THEMES' | 'MY_LIST' | 'NONE' | null;
   created_at: string;
   started_at: string | null;
   completed_at: string | null;
@@ -147,8 +149,8 @@ export type RecommendationFeedback = { rating: RecommendationRating | null; comm
 
 export const aiJobApi = {
   availability: (signal: AbortSignal) => api.get<AiJobResponse<boolean>>(galpiAvailabilityPath, { signal }),
-  submit: (query: string, key: string) =>
-    api.post<AiJobResponse<AiSearchJob>>('/api/ai/jobs', { query }, {
+  submit: (query: string, key: string, source: AiSearchSource = 'CORPUS') =>
+    api.post<AiJobResponse<AiSearchJob>>('/api/ai/jobs', { query, source }, {
       headers: { 'Idempotency-Key': key },
       // A cold server may have accepted the search while the client is still waiting for its ID.
       timeout: 30_000,

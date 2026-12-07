@@ -86,7 +86,7 @@ def standby():
 
 @app.exception_handler(CorpusPermissionError)
 async def corpus_unavailable(request, exc):
-    code = "AI_SEARCH_MAINTENANCE" if request.url.path == "/api/ai/search" else str(exc)
+    code = "AI_SEARCH_MAINTENANCE" if request.url.path in ("/api/ai/search", "/api/ai/pick-from-list") else str(exc)
     logging.getLogger("app.metrics").info("corpus_request_blocked path=%s reason=%s", request.url.path, code)
     return JSONResponse(status_code=503, content={"code": code})
 

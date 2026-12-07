@@ -42,7 +42,10 @@ export default function AiBookChoiceCard({
   return (
     <View style={[styles.card, selected && styles.selectedCard]}>
       <View style={styles.topRow}>
-        <Text style={styles.index}>{position ? String(position).padStart(2, '0') : label ?? '추천 후보'}</Text>
+        <View style={styles.indexRow}>
+          <Text style={styles.index}>{position ? String(position).padStart(2, '0') : label ?? '추천 후보'}</Text>
+          {book.origin === 'MY_LIST' ? <Text style={styles.badge} accessibilityLabel="내 읽고 싶은 책 목록에 있는 책">내 목록</Text> : null}
+        </View>
         {onToggle ? <AppButton compact title={selected ? '선택됨 ✓' : '비교 후보로 선택'}
           variant={selected ? 'primary' : 'secondary'} onPress={onToggle}
           accessibilityRole="checkbox" accessibilityState={{ checked: selected }}
@@ -80,7 +83,9 @@ const getStyles = (theme: 'light' | 'dark') => {
     card: { backgroundColor: c.card, borderWidth: 1, borderColor: c.line, borderRadius: UI.cardRadius, padding: Spacing.md, marginBottom: Spacing.md },
     selectedCard: { borderColor: c.text, borderWidth: 2, padding: Spacing.md - 1 },
     topRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: Spacing.xs, marginBottom: Spacing.md },
+    indexRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.xs, flexShrink: 1 },
     index: { ...Typography.caption, color: c.inkSoft, flexShrink: 1 },
+    badge: { ...Typography.caption, color: c.text, borderWidth: 1, borderColor: c.text, borderRadius: UI.controlRadius, paddingHorizontal: Spacing.xs, paddingVertical: 1 },
     mainRow: { flexDirection: 'row', alignItems: 'flex-start', gap: Spacing.md },
     cover: { width: 76, height: 112, backgroundColor: c.surface2 },
     bookInfo: { flex: 1, minWidth: 0 },

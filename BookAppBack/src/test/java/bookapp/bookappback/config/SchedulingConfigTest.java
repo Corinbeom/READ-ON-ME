@@ -58,7 +58,8 @@ class SchedulingConfigTest {
             context.registerBean(PopularNaruBookScheduler.class, () -> new PopularNaruBookScheduler(books, library));
             context.registerBean(AiSearchJobService.class, () -> new AiSearchJobService(
                     mock(GalpiAvailability.class), jobs, mock(AiSearchService.class), mock(AiSearchCapacity.class),
-                    mock(TransactionTemplate.class), new ObjectMapper(), mock(NotificationService.class)));
+                    mock(TransactionTemplate.class), new ObjectMapper(), mock(NotificationService.class),
+                    mock(bookapp.bookappback.ai.service.MyListCandidates.class)));
             context.refresh();
             context.getBean(AiSearchJobService.class).recover();
             try {

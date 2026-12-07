@@ -16,6 +16,7 @@ import {
   Platform,
   ScrollView,
   StyleSheet,
+  Switch,
   Text,
   TouchableOpacity,
   View,
@@ -29,12 +30,13 @@ import RecommendationFeedback from '@/components/RecommendationFeedback';
 import { ArrowLeft } from 'lucide-react-native';
 import { Colors } from '@/constants/Colors';
 import { useColorScheme } from '@/hooks/useColorScheme';
-import { aiJobApi, type AiSearchJob } from '@/src/services/api';
+import { aiJobApi, bookApi, type AiSearchJob } from '@/src/services/api';
 import type { RootState } from '@/src/store';
 import { AI_SEARCH_EXAMPLES } from '@/src/constants/aiSearchExamples';
 import { startSearchTiming } from '@/src/utils/aiSearchTiming';
 import { watchAiJob } from '@/src/utils/aiJobStatusWatcher';
 import { normalizeAiPrompt, resolveAiSearchEntry } from '@/src/utils/aiSearchEntry';
+import { countToRead, myListFallbackNotice, myListToggle, type AiSearchSource } from '@/src/utils/myListSearch';
 
 const STORAGE_PREFIX = 'ai-book-selection-job';
 const STATUS_POLL_INTERVAL_MS = 3000;
@@ -68,7 +70,7 @@ function BookSelection() {
   const scrollRef = useRef<ScrollView>(null);
   const feedbackOffset = useRef(0);
   const revealFeedbackAfterLayout = useRef(false);
-  const pendingSubmission = useRef<{ query: string; key: string } | null>(null);
+  const pendingSubmission = useRef<{ query: string; key: string; source: AiSearchSource } | null>(null);
   const timing = useRef<ReturnType<typeof startSearchTiming> | null>(null);
   const resetInProgress = useRef(false);
   const submittedEntryKey = useRef<string | null>(null);
@@ -84,6 +86,10 @@ function BookSelection() {
   const [selectedIsbns, setSelectedIsbns] = useState<string[]>([]);
   const [chosenIsbn, setChosenIsbn] = useState<string | null>(null);
   const [step, setStep] = useState<SelectionStep>('results');
+  const [toReadCount, setToReadCount] = useState<number | null>(null);
+  const [myListChoice, setMyListChoice] = useState<boolean | null>(null);
+  const libraryRevision = useSelector((state: RootState) => state.libraryStatus.revision);
+  const myList = myListToggle(toReadCount, myListChoice);
   const pendingJobId = isAuthenticated && isPending(job) ? job?.id : undefined;
   const aiSearchStreamReady = useSelector((state: RootState) => state.notifications.aiSearchStreamReady);
   const signalAt = useSelector((state: RootState) =>
@@ -189,6 +195,15 @@ function BookSelection() {
   }, [aiSearchStreamReady, completionSignaled, isFocused, pendingJobId, storageKey]);
 
   useEffect(() => {
+    if (!isAuthenticated || !isFocused) return;
+    let active = true;
+    bookApi.getUserLibrary({ handleErrorLocally: true })
+      .then((response) => { if (active) setToReadCount(countToRead(response.data)); })
+      .catch(() => { if (active) setToReadCount(null); });
+    return () => { active = false; };
+  }, [isAuthenticated, isFocused, user?.id, libraryRevision]);
+
+  useEffect(() => {
     scrollRef.current?.scrollTo({ y: 0, animated: false });
   }, [step, job?.id, job?.status]);
 
@@ -214,9 +229,10 @@ function BookSelection() {
     if (!isAuthenticated || !storageKey || restoring || restoreFailed || isSubmitting || isPending(job)) return;
     const trimmed = (queryOverride ?? query).trim();
     if (!trimmed) return;
-    const submission = pendingSubmission.current?.query === trimmed
+    const source: AiSearchSource = myList.on ? 'MY_LIST' : 'CORPUS';
+    const submission = pendingSubmission.current?.query === trimmed && pendingSubmission.current.source === source
       ? pendingSubmission.current
-      : { query: trimmed, key: `${Date.now()}-${Math.random().toString(36).slice(2)}` };
+      : { query: trimmed, key: `${Date.now()}-${Math.random().toString(36).slice(2)}`, source };
     // An idempotent retry can refer to a job begun on a previous click.
     const trace = pendingSubmission.current === submission ? null : startSearchTiming();
     timing.current = trace;
@@ -225,7 +241,7 @@ function BookSelection() {
     setIsSubmitting(true);
     setErrorText('');
     try {
-      const response = await aiJobApi.submit(submission.query, submission.key);
+      const response = await aiJobApi.submit(submission.query, submission.key, submission.source);
       trace?.accepted(response.data.data.id);
       setJob(response.data.data);
       setQuery(submission.query);
@@ -371,6 +387,20 @@ function BookSelection() {
               maxLength={500}
               accessibilityLabel="찾고 싶은 책의 조건"
             />
+            <View style={styles.myListRow}>
+              <View style={styles.myListText}>
+                <Text style={styles.myListLabel} nativeID="my-list-label">내 ‘읽고 싶은 책’에서 고르기</Text>
+                <Text style={styles.helperTextTight}>{myList.available
+                  ? `서재에 담아 둔 ${toReadCount}권 중에서 갈피가 두 권을 골라요.`
+                  : '읽고 싶은 책이 두 권 이상 있으면 그중에서 고를 수 있어요.'}</Text>
+              </View>
+              <Switch value={myList.on} disabled={!myList.available} onValueChange={setMyListChoice}
+                accessibilityLabel="내 읽고 싶은 책에서 고르기" aria-labelledby="my-list-label" />
+            </View>
+            {toReadCount !== null && !myList.available ? (
+              <AppButton title="읽고 싶은 책 목록 붙여넣기" variant="ghost" compact style={styles.textButton}
+                onPress={() => router.push('/library-import')} />
+            ) : null}
             {errorText ? <Text style={styles.errorText}>{errorText}</Text> : null}
             <AppButton title={isSubmitting ? '요청을 보내는 중...' : '책 찾아보기 →'}
               style={styles.primaryButton} onPress={() => { void startSearch(); }}
@@ -447,6 +477,11 @@ function BookSelection() {
               ? '책을 살펴보고 마음에 드는 한 권을 골라보세요.'
               : '두 권을 고르면 추천 이유를 비교할 수 있어요. 바로 한 권을 결정해도 좋아요.'}</Text>
             <View style={styles.queryBox}><Text style={styles.queryLabel}>찾은 조건</Text><Text style={styles.queryText} numberOfLines={2}>{job.query}</Text></View>
+            {myListFallbackNotice(job.result_reason) ? (
+              <View style={styles.fallbackNotice} accessibilityRole="summary">
+                <Text style={styles.fallbackText}>{myListFallbackNotice(job.result_reason)}</Text>
+              </View>
+            ) : null}
             {hasFallback ? (
               <View style={styles.fallbackNotice} accessibilityRole="summary">
                 <Text style={styles.fallbackTitle}>AI 추천 이유를 지금은 보여드릴 수 없어요</Text>
@@ -529,6 +564,10 @@ const getStyles = (theme: 'light' | 'dark') => {
     exampleButton: {},
     errorText: { ...Typography.body, alignSelf: 'stretch', color: c.danger, marginBottom: Spacing.sm },
     helperText: { ...Typography.caption, color: c.inkSoft, marginTop: Spacing.md, marginBottom: Spacing.sm },
+    helperTextTight: { ...Typography.caption, color: c.inkSoft, marginTop: Spacing.xxs },
+    myListRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm, paddingVertical: Spacing.sm, marginBottom: Spacing.xs },
+    myListText: { flex: 1 },
+    myListLabel: { ...Typography.label, color: c.text },
     fallbackNotice: { backgroundColor: c.surface2, borderLeftWidth: 2, borderLeftColor: c.inkSoft, borderRadius: UI.controlRadius, padding: Spacing.md, marginBottom: Spacing.md },
     fallbackTitle: { ...Typography.label, color: c.text },
     fallbackText: { ...Typography.body, color: c.inkSoft, marginTop: Spacing.xxs },

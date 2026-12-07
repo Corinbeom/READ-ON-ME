@@ -3,6 +3,7 @@ package bookapp.bookappback.ai.service;
 import bookapp.bookappback.ai.dto.AiSearchJobResponse;
 import bookapp.bookappback.ai.dto.AiSearchClientTiming;
 import bookapp.bookappback.ai.dto.AiSearchOutcome;
+import bookapp.bookappback.ai.dto.AiSearchSource;
 import bookapp.bookappback.ai.entity.AiSearchJob;
 import bookapp.bookappback.ai.repository.AiSearchJobRepository;
 import bookapp.bookappback.common.exception.AppException;
@@ -18,10 +19,15 @@ import org.springframework.http.HttpStatus;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.support.TransactionTemplate;
+import org.springframework.web.reactive.function.client.WebClientResponseException;
+import reactor.core.publisher.Mono;
 import reactor.core.scheduler.Schedulers;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.UUID;
@@ -39,12 +45,19 @@ public class AiSearchJobService {
     private final TransactionTemplate transactions;
     private final ObjectMapper objectMapper;
     private final NotificationService notificationService;
+    private final MyListCandidates myList;
     private final ReentrantLock admissionLock = new ReentrantLock();
     private volatile boolean ready;
+    private static final int MY_LIST_MINIMUM = 2;
+    private static final int MY_LIST_PICKS = 2;
     @Value("${ai.jobs.dispatch-enabled:true}")
     private boolean dispatchEnabled;
 
     public AiSearchJobResponse submit(Long userId, String query, String key) {
+        return submit(userId, query, key, AiSearchSource.CORPUS);
+    }
+
+    public AiSearchJobResponse submit(Long userId, String query, String key, AiSearchSource source) {
         availability.requireAvailable();
         if (key == null || key.isBlank()) key = UUID.randomUUID().toString();
         if (key.length() > 100) throw new IllegalArgumentException("Idempotency-Key는 100자 이하로 입력해주세요");
@@ -54,7 +67,7 @@ public class AiSearchJobService {
             return transactions.execute(status -> {
                 var existing = repository.findByUserIdAndIdempotencyKey(userId, finalKey);
                 if (existing.isPresent()) {
-                    if (!existing.get().getQuery().equals(query)) {
+                    if (!existing.get().getQuery().equals(query) || existing.get().getSource() != source) {
                         throw new AppException(HttpStatus.CONFLICT, "IDEMPOTENCY_CONFLICT", "같은 요청 키에 다른 검색어를 사용할 수 없습니다");
                     }
                     return toResponse(existing.get(), GalpiAvailability.State.AVAILABLE);
@@ -69,6 +82,7 @@ public class AiSearchJobService {
                 job.setCorpusRelease(availability.release());
                 job.setIdempotencyKey(finalKey);
                 job.setQuery(query);
+                job.setSource(source);
                 job.setStatus("QUEUED");
                 job.setCreatedAt(now);
                 job.setExpiresAt(now.plusHours(24));
@@ -147,7 +161,7 @@ public class AiSearchJobService {
                 continue;
             }
             try {
-                searchService.searchWithOutcome(job.getQuery(), jobId.toString())
+                search(job)
                         .doOnNext(result -> timing.upstreamEndedAt = System.nanoTime())
                         .doOnError(error -> timing.upstreamEndedAt = System.nanoTime())
                         .publishOn(Schedulers.boundedElastic())
@@ -159,6 +173,56 @@ public class AiSearchJobService {
                 finish(jobId, null, ex, timing);
             }
         }
+    }
+
+    private Mono<AiSearchOutcome> search(AiSearchJob job) {
+        String query = job.getQuery();
+        String requestId = job.getId().toString();
+        if (job.getSource() != AiSearchSource.MY_LIST) return corpus(query, requestId);
+        return myList.load(job.getUserId()).flatMap(books -> {
+            if (books.size() < MY_LIST_MINIMUM) return corpus(query, requestId).map(found -> instead(found, "MY_LIST_TOO_SMALL"));
+            return searchService.pickFromList(query, books, requestId)
+                    .onErrorResume(WebClientResponseException.class, error -> {
+                        if (error.getStatusCode().value() == 503) return Mono.error(error);
+                        log.warn("my_list_pick_failed request_id={} status={}", requestId, error.getStatusCode().value());
+                        return Mono.just(new AiSearchOutcome(List.of(), "NO_MATCH", "PICK_FAILED", "MY_LIST"));
+                    })
+                    .flatMap(picked -> {
+                        List<Object> mine = tagged(picked.books(), AiSearchSource.MY_LIST);
+                        if (mine.isEmpty()) return corpus(query, requestId).map(found -> instead(found, "MY_LIST_NO_MATCH"));
+                        if (mine.size() >= MY_LIST_PICKS) {
+                            return Mono.just(new AiSearchOutcome(mine, picked.status(), picked.reasonCode(), picked.basis()));
+                        }
+                        return corpus(query, requestId).map(found -> {
+                            var combined = new ArrayList<Object>(mine);
+                            found.books().stream().filter(book -> !sameIsbn(book, mine.get(0))).findFirst().ifPresent(combined::add);
+                            return new AiSearchOutcome(combined, picked.status(), "MY_LIST_PARTIAL", picked.basis());
+                        });
+                    });
+        });
+    }
+
+    private Mono<AiSearchOutcome> corpus(String query, String requestId) {
+        return searchService.searchWithOutcome(query, requestId)
+                .map(found -> new AiSearchOutcome(tagged(found.books(), AiSearchSource.CORPUS), found.status(),
+                        found.reasonCode(), found.basis()));
+    }
+
+    private static AiSearchOutcome instead(AiSearchOutcome found, String reasonCode) {
+        return new AiSearchOutcome(found.books(), found.status(), reasonCode, found.basis());
+    }
+
+    private static List<Object> tagged(List<?> books, AiSearchSource origin) {
+        return books.stream().map(book -> {
+            if (!(book instanceof Map<?, ?> fields)) return (Object) book;
+            var copy = new LinkedHashMap<Object, Object>(fields);
+            copy.put("origin", origin.name());
+            return copy;
+        }).toList();
+    }
+
+    private static boolean sameIsbn(Object left, Object right) {
+        return left instanceof Map<?, ?> a && right instanceof Map<?, ?> b && a.get("isbn") != null && a.get("isbn").equals(b.get("isbn"));
     }
 
     // Confined to one job. Reactor publishes the upstream timestamp to the completion worker.
