@@ -20,6 +20,7 @@ import AppButton from '@/components/ui/AppButton';
 import HomeAiPrompt from '@/components/HomeAiPrompt';
 import GalpiAvailability from '@/components/GalpiAvailability';
 import HomeBookCollection from '@/components/HomeBookCollection';
+import HomeGalpiExample from '@/components/HomeGalpiExample';
 import HomeRecentBooks from '@/components/HomeRecentBooks';
 import TabScreen, { TabHeader } from '@/components/TabScreen';
 import { useColorScheme } from '@/hooks/useColorScheme';
@@ -96,6 +97,7 @@ export default function HomeScreen() {
 
       <GalpiAvailability>
         <HomeAiPrompt />
+        {!isAuthenticated && <HomeGalpiExample />}
         <HomeBookCollection />
       </GalpiAvailability>
       {/* ── 개인 추천 ── */}
