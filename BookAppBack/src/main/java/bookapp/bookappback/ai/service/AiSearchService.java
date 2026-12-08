@@ -21,6 +21,9 @@ import reactor.core.publisher.Mono;
 @Service
 public class AiSearchService {
 
+    private static final Duration PROBE_TIMEOUT = Duration.ofSeconds(3);
+    private static final Duration PROBE_WAIT_CAP = Duration.ofSeconds(4);
+
     private final WebClient webClient;
     private final String internalToken;
     @Value("${galpi.reviewed-release:}")
@@ -43,7 +46,7 @@ public class AiSearchService {
     }
 
     public GalpiAvailability.State releaseState(String expected) {
-        return webClient.get().uri("/api/ai/reviewed-release")
+        Mono<GalpiAvailability.State> probe = webClient.get().uri("/api/ai/reviewed-release")
                 .header("X-Internal-Token", internalToken)
                 .exchangeToMono(response -> {
                     if (response.statusCode().is2xxSuccessful()) {
@@ -61,17 +64,31 @@ public class AiSearchService {
                     return Mono.just(GalpiAvailability.State.UNCONFIRMED);
                 })
                 .defaultIfEmpty(GalpiAvailability.State.UNCONFIRMED)
-                .timeout(Duration.ofSeconds(3)).onErrorReturn(GalpiAvailability.State.UNCONFIRMED).block();
+                .timeout(PROBE_TIMEOUT).onErrorReturn(GalpiAvailability.State.UNCONFIRMED);
+        return awaitProbe(probe, GalpiAvailability.State.UNCONFIRMED);
     }
 
     public bookapp.bookappback.book.entity.Book reviewedDetail(String isbn, String release) {
         if (release.isBlank()) return null;
-        return webClient.get().uri("/api/ai/reviewed-books/{isbn}", isbn)
+        Mono<bookapp.bookappback.book.entity.Book> probe = webClient.get().uri("/api/ai/reviewed-books/{isbn}", isbn)
                 .header("X-Internal-Token", internalToken)
                 .header("X-Reviewed-Release", release).retrieve()
                 .bodyToMono(bookapp.bookappback.book.entity.Book.class)
                 .filter(book -> isbn.equals(book.getIsbn13()) && book.getTitle() != null)
-                .timeout(Duration.ofSeconds(3)).onErrorResume(error -> Mono.empty()).block();
+                .timeout(PROBE_TIMEOUT).onErrorResume(error -> Mono.empty());
+        return awaitProbe(probe, null);
+    }
+
+    // FluxTimeout cancels upstream before it emits its error. When that cancel throws (a terminated
+    // Netty event loop, 2026-12-08), the error never arrives, so the wait itself needs a hard cap.
+    private static <T> T awaitProbe(Mono<T> probe, T fallback) {
+        try {
+            T value = probe.block(PROBE_WAIT_CAP);
+            return value != null ? value : fallback;
+        } catch (RuntimeException e) {
+            log.warn("ai_probe_wait_capped cap_ms={} error={}", PROBE_WAIT_CAP.toMillis(), e.toString());
+            return fallback;
+        }
     }
 
     public Mono<List<?>> search(String query) {
