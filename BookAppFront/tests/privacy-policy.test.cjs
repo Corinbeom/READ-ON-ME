@@ -33,3 +33,7 @@ test('privacy policy has the legally required sections', () => {
     assert.ok(titles.includes(title), `missing section: ${title}`);
   }
 });
+
+test('privacy policy points members to in-app withdrawal', () => {
+  assert.ok(text.includes('회원 탈퇴'), 'withdrawal path missing');
+});

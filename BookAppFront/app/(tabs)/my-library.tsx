@@ -219,6 +219,7 @@ export default function MyLibraryScreen() {
           ))}              </>
             ) : null}
             <View style={styles.accountLinks}>
+              <AppButton title="개인정보처리방침" variant="ghost" compact onPress={() => router.push('/privacy')} />
               <AppButton title="회원 탈퇴" variant="ghost" compact onPress={() => router.push('/settings/account')} />
             </View>
           </>
