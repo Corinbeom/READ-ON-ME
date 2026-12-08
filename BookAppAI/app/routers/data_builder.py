@@ -117,6 +117,7 @@ async def ai_search(
     timings = {"candidate_ms": 0.0, "input_db_ms": 0.0, "evidence_db_ms": 0.0, "evidence_insert_ms": 0.0}
     transaction_exit = None
     index_ready = None
+    index = None
     status = "ERROR"
     results = []
     try:
@@ -158,7 +159,7 @@ async def ai_search(
     response.headers["X-Search-Outcome"] = outcome.get("status", "NO_MATCH")
     response.headers["X-Search-Reason"] = outcome.get("reason_code", "NONE")
     response.headers["X-Search-Basis"] = outcome.get("basis", "NONE")
-    return answer_polish.for_readers(results)
+    return answer_polish.for_readers(results, index)
 
 
 async def keyword_books(x_reviewed_release: str | None = Header(default=None)):

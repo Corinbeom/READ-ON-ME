@@ -17,8 +17,9 @@ _REGULAR_BIEUP = set("입잡좁뽑씹업넓")
 _HADA_NOUNS = {"조성", "제공", "몰입", "자극", "소개", "전달", "선사", "묘사", "탐구", "조명", "표현", "강조",
                "설명", "제시", "안내", "정리", "분석", "수록", "연결", "탐색", "성찰", "추천"}
 # ㄹ-dropping stems: 산다 is 살다 (살아요), not 사다, so these get their ㄹ back before conjugating.
-_RIEUL_STEMS = {"살", "만들", "알", "놀", "열", "이끌", "떠돌", "울", "풀", "걸", "흔들", "끌", "들", "팔"}
+_RIEUL_STEMS = {"살", "만들", "알", "놀", "열", "이끌", "떠돌", "울", "풀", "걸", "흔들", "끌", "들", "팔", "말"}
 _RIEUL = 8
+_DESCRIPTIVE_SENTENCE = re.compile(r"[가-힣]다[.!]?$")
 _SENTENCE_END = re.compile(r"(?<=[.!?])\s+")
 
 
@@ -129,8 +130,31 @@ def haeyo(reason: str) -> str:
     return " ".join(_sentence(part) for part in _SENTENCE_END.split(reason.strip()))
 
 
-def for_readers(books: list[dict]) -> list[dict]:
-    """Books the reader sees: when any book has a grounded reason, the ones without one are dropped."""
-    grounded = [book for book in books if book.get("reason")]
-    shown = grounded or books
-    return [{**book, "reason": haeyo(book["reason"])} if book.get("reason") else book for book in shown]
+def _summary_quote(edition) -> str | None:
+    """The tagger's quote from the book's own summary, used only when it appears there word for word."""
+    if edition is None:
+        return None
+    quote = " ".join(str((edition.tags or {}).get("evidence_quote") or "").split())
+    contents = " ".join(str(edition.fields.get("contents") or "").split())
+    # Subtitles and library subject lines are not reasons; only a whole descriptive sentence is.
+    if len(quote) < 15 or "주제어" in quote or not _DESCRIPTIVE_SENTENCE.search(quote) or quote not in contents:
+        return None
+    return quote
+
+
+def for_readers(books: list[dict], index: dict | None = None) -> list[dict]:
+    """Books the reader sees, each with a reason grounded in its summary.
+
+    A book whose model reason failed the quote check keeps its place with the verified summary quote from
+    the reviewed tags instead; one with neither is dropped while any other book has a reason.
+    """
+    shown = []
+    for book in books:
+        if book.get("reason"):
+            shown.append({**book, "reason": haeyo(book["reason"])})
+            continue
+        quote = _summary_quote((index or {}).get(str(book.get("isbn"))))
+        shown.append({**book, "reason": haeyo(quote), "reason_evidence": quote} if quote else book)
+    if any(book.get("reason") for book in shown):
+        return [book for book in shown if book.get("reason")]
+    return shown
