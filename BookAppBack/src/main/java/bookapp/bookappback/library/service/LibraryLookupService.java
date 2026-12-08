@@ -92,7 +92,9 @@ public class LibraryLookupService {
         String asOf = today.minusDays(1).toString();
         String key = "lib:exist:" + libCode + ":" + isbn13 + ":" + today.format(DAY);
         // 캐시가 비어 있을 때 같은 조합을 동시에 여러 번 물어도 정보나루는 한 번만 부른다.
+        // Leave the in-flight map before the answer reaches callers, so a request right after it looks again.
         return inFlight.computeIfAbsent(key, ignored -> lookup(key, libCode, isbn13, today)
+                        .doOnNext(holding -> inFlight.remove(key))
                         .doFinally(signal -> inFlight.remove(key))
                         .cache())
                 .map(holding -> holding.status() == null
