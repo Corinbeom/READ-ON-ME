@@ -107,6 +107,8 @@ export default function RegisterScreen() {
             onPress={() => setSelectedAgeGroup(selectedAgeGroup === age ? null : age)} />)}
         </View>
       </View>
+      <ThemedText style={Typography.caption}>만 14세 이상만 가입할 수 있어요. 가입 전에 어떤 정보를 어떻게 다루는지 확인해주세요.</ThemedText>
+      <AppButton title="개인정보처리방침 보기" compact variant="ghost" onPress={() => router.push('/privacy')} />
       <AppButton title="회원가입" loading={isLoading} onPress={handleRegister} />
       <AppButton title="이미 계정이 있으신가요? 로그인" variant="ghost" onPress={() => router.replace({ pathname: '/auth/login', params: returnParams })} />
       <AppButton title="홈으로 돌아가기" variant="ghost" onPress={() => router.replace('/')} />
