@@ -9,6 +9,7 @@ import bookapp.bookappback.security.dto.SignUpRequest;
 import bookapp.bookappback.security.dto.TokenResponse;
 import bookapp.bookappback.user.dto.UpdateProfileRequest;
 import bookapp.bookappback.user.dto.UserResponse;
+import bookapp.bookappback.user.service.AccountDeletionService;
 import bookapp.bookappback.user.service.UserService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
@@ -31,6 +32,7 @@ public class UserController {
 
     private final UserService userService;
     private final ReadingKeywordService readingKeywordService;
+    private final AccountDeletionService accountDeletion;
 
     @PostMapping("/signup")
     @Operation(summary = "회원가입", description = "새로운 사용자를 등록합니다.")
@@ -108,6 +110,17 @@ public class UserController {
     ) {
         userService.changePassword(userDetails.getUser().getId(), request);
         return ResponseEntity.ok(new ApiResponse<>(true, "비밀번호가 성공적으로 변경되었습니다."));
+    }
+
+    public record DeleteAccountRequest(@Size(max = 100) String password) {}
+
+    @DeleteMapping("/me")
+    @Operation(summary = "회원 탈퇴", description = "계정과 서재·리뷰·알림·추천 기록을 지웁니다. 이메일 계정은 비밀번호가 필요합니다.")
+    @SecurityRequirement(name = "bearerAuth")
+    public ResponseEntity<ApiResponse<Void>> deleteAccount(@AuthenticationPrincipal UserDetailsImpl userDetails,
+                                                           @Valid @RequestBody(required = false) DeleteAccountRequest request) {
+        accountDeletion.delete(userDetails.getUser().getId(), request == null ? null : request.password());
+        return ResponseEntity.ok(new ApiResponse<>(true, "탈퇴가 완료되었습니다."));
     }
 
     @GetMapping("/reading-keywords")

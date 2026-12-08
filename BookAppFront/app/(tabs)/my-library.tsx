@@ -218,9 +218,9 @@ export default function MyLibraryScreen() {
               </React.Fragment>
           ))}              </>
             ) : null}
-
-
-
+            <View style={styles.accountLinks}>
+              <AppButton title="회원 탈퇴" variant="ghost" compact onPress={() => router.push('/settings/account')} />
+            </View>
           </>
         ) : null}
         <Modal animationType="slide" transparent visible={!!modalTitle} onRequestClose={closeModal}>

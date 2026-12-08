@@ -258,6 +258,9 @@ export const authApi = {
   suggestNickname: (exclude: string, signal: AbortSignal) =>
     api.post<{ data: { nickname: string } }>('/api/users/profile/nickname-suggestion', { exclude }, { signal }),
 
+  deleteAccount: (password: string | null, options: LocalRequestOptions = { handleErrorLocally: true }) =>
+    api.delete('/api/users/me', { ...options, data: password ? { password } : {} }),
+
   test: () => api.get('/api/users/test'),
 };
 
