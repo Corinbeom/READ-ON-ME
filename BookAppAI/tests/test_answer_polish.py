@@ -22,6 +22,7 @@ from app.services.requested_form import for_query, requests_essays
     ("이 책은 가볍습니다. 일상을 담았습니다.", "이 책은 가벼워요. 일상을 담았어요."),
     ("주인공이 서울에서 산다", "주인공이 서울에서 살아요."),
     ("결말이 따뜻하다", "결말이 따뜻해요."),
+    ("작년과 똑같이 쓰고 만다.", "작년과 똑같이 쓰고 말아요."),
     ("관계를 섬세하게 그린다", "관계를 섬세하게 그려요."),
     ("기묘한 설정이 가볍게 시작돼요.", "기묘한 설정이 가볍게 시작돼요."),
 ])
@@ -29,13 +30,27 @@ def test_reasons_end_in_the_apps_haeyo_style(reason, expected):
     assert haeyo(reason) == expected
 
 
-def test_books_without_a_grounded_reason_are_dropped_when_others_have_one():
-    books = [{"isbn": "a", "reason": "단편집입니다."}, {"isbn": "b"}, {"isbn": "c", "reason": "추리 소설입니다."}]
-    assert for_readers(books) == [{"isbn": "a", "reason": "단편집이에요."}, {"isbn": "c", "reason": "추리 소설이에요."}]
+def _tagged(quote, contents):
+    return SimpleNamespace(fields={"contents": contents}, tags={"evidence_quote": quote})
+
+
+def test_books_whose_reason_failed_grounding_show_their_verified_summary_quote():
+    books = [{"isbn": "a", "reason": "단편집입니다."}, {"isbn": "b"}, {"isbn": "c"}]
+    index = {
+        "b": _tagged("서른 살 직장인은 번아웃을 겪고 베를린으로 간다.", "서른 살 직장인은 번아웃을 겪고   베를린으로 간다. 사진도 담았다."),
+        "c": _tagged("책 소개에 없는 문장을 지어낸 인용이다.", "전혀 다른 소개."),
+    }
+    books.append({"isbn": "d"})
+    index["d"] = _tagged("도서관 주제어: 기도, 인도요리, 에세이", "도서관 주제어: 기도, 인도요리, 에세이")
+    assert for_readers(books, index) == [
+        {"isbn": "a", "reason": "단편집이에요."},
+        {"isbn": "b", "reason": "서른 살 직장인은 번아웃을 겪고 베를린으로 가요.",
+         "reason_evidence": "서른 살 직장인은 번아웃을 겪고 베를린으로 간다."},
+    ]
     assert books[0]["reason"] == "단편집입니다."
 
 
-def test_fallback_answers_without_any_reason_are_kept():
+def test_answers_with_no_reason_anywhere_are_kept_whole():
     books = [{"isbn": "a", "ranking_status": "FALLBACK"}, {"isbn": "b", "ranking_status": "FALLBACK"}]
     assert for_readers(books) == books
 
@@ -83,6 +98,7 @@ async def test_search_route_scopes_essays_and_polishes_reasons(monkeypatch):
         execute = AsyncMock()
 
     search = AsyncMock(return_value=[{"isbn": "essay", "reason": "베를린에서 쓴 에세이입니다."}, {"isbn": "nonfiction"}])
+    # "nonfiction" has no tagger quote in this index, so it cannot be shown with a grounded reason.
     monkeypatch.setattr(data_builder, "verified_index", AsyncMock(return_value=_index()))
     monkeypatch.setattr(data_builder, "search_reviewed", search)
     monkeypatch.setattr(data_builder, "measure_search_db", lambda db, timings: nullcontext())
