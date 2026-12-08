@@ -194,6 +194,10 @@ export default function RootLayout() {
             title: '의견 보내기',
             headerLeft: navigation.canGoBack() ? undefined : () => <HomeHeaderButton />,
           })} />
+          <Stack.Screen name="privacy" options={({ navigation }) => ({
+            title: '개인정보처리방침',
+            headerLeft: navigation.canGoBack() ? undefined : () => <HomeHeaderButton />,
+          })} />
           <Stack.Screen name="library-import" options={({ navigation }) => ({
             title: '목록 붙여넣기',
             headerLeft: navigation.canGoBack() ? undefined : () => <HomeHeaderButton />,

@@ -153,7 +153,10 @@ export default function HomeScreen() {
         />
       </View>
 
-      <AppButton title="의견 보내기" compact variant="ghost" onPress={() => router.push('/feedback')} />
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center' }}>
+        <AppButton title="의견 보내기" compact variant="ghost" onPress={() => router.push('/feedback')} />
+        <AppButton title="개인정보처리방침" compact variant="ghost" onPress={() => router.push('/privacy')} />
+      </View>
 
       {/* ── Modal ── */}
       <Modal

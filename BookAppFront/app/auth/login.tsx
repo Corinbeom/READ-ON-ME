@@ -56,6 +56,7 @@ export default function LoginScreen() {
       <AppButton title="로그인" onPress={handleLogin} loading={loading} />
       <AppButton title="계정이 없으신가요? 회원가입" variant="ghost" onPress={() => router.push({ pathname: '/auth/register', params: returnParams })} />
       <KakaoLoginButton returnParams={returnParams} disabled={loading} />
+      <AppButton title="개인정보처리방침" compact variant="ghost" onPress={() => router.push('/privacy')} />
       <AppButton title="홈으로 돌아가기" variant="ghost" onPress={() => router.replace('/')} />
     </AuthScreen>
   );

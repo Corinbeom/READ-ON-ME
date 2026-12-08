@@ -83,6 +83,7 @@ export default function AccountScreen() {
       {error ? <Text accessibilityRole="alert" style={[Typography.label, { color: c.danger }]}>{error}</Text> : null}
       <AppButton title="탈퇴하기" variant="secondary" loading={deleting}
         disabled={deleting || (emailAccount && !password)} onPress={confirm} />
+      <AppButton title="개인정보처리방침 보기" variant="ghost" compact onPress={() => router.push('/privacy')} />
     </ScrollView>
   );
 }
