@@ -24,6 +24,9 @@ import java.time.Duration;
 @RequiredArgsConstructor
 public class KakaoSearchCacheService {
 
+    // Hard cap on the wait. Netty's responseTimeout runs on the channel's event loop and cannot fire if that loop dies.
+    private static final Duration KAKAO_WAIT_CAP = Duration.ofSeconds(12);
+
     private final KakaoBookService kakaoBookService;
 
     @Cacheable(
@@ -35,7 +38,7 @@ public class KakaoSearchCacheService {
             return kakaoBookService.searchBooks(query, page, size, sort, target)
                     .retryWhen(Retry.fixedDelay(1, Duration.ofMillis(300)))
                     .subscribeOn(Schedulers.boundedElastic())
-                    .block();
+                    .block(KAKAO_WAIT_CAP);
         } catch (Exception e) {
             log.error("Kakao API 검색 실패 [query={}]: {}", query, e.getMessage());
             throw new BookExceptions.ExternalApiException("카카오 API 호출 실패: " + e.getMessage());
@@ -47,7 +50,7 @@ public class KakaoSearchCacheService {
         try {
             return kakaoBookService.searchBookByIsbn(isbn)
                     .subscribeOn(Schedulers.boundedElastic())
-                    .block();
+                    .block(KAKAO_WAIT_CAP);
         } catch (Exception e) {
             log.error("Kakao API ISBN 검색 실패 [isbn={}]: {}", isbn, e.getMessage());
             throw new BookExceptions.ExternalApiException("카카오 API (ISBN) 호출 실패: " + e.getMessage());

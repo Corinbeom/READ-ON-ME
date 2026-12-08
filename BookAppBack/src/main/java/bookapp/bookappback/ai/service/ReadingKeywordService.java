@@ -83,7 +83,7 @@ public class ReadingKeywordService {
                     .bodyValue(requestDto)
                     .retrieve()
                     .bodyToMono(new ParameterizedTypeReference<Map<String, Object>>() {})
-                    .block();
+                    .block(Duration.ofSeconds(20));
             return Objects.requireNonNull(result, "Empty keyword response");
         } catch (Exception e) {
             log.warn("독서 키워드 집계 FastAPI 호출 실패: {}", e.getMessage());
@@ -124,7 +124,7 @@ public class ReadingKeywordService {
                     .bodyValue(Map.of("reading", reading, "owned", owned, "peers", peers))
                     .retrieve()
                     .bodyToMono(HomeRecommendations.class)
-                    .timeout(Duration.ofSeconds(15)).block());
+                    .timeout(Duration.ofSeconds(15)).block(Duration.ofSeconds(20)));
         } catch (Exception e) {
             throw new AppException(HttpStatus.SERVICE_UNAVAILABLE, "HOME_RECOMMENDATIONS_UNAVAILABLE",
                     "추천 책을 불러오지 못했어요.");

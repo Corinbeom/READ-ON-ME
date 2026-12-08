@@ -62,7 +62,7 @@ public class AiRecommendationService {
                     .bodyValue(requestDto)
                     .retrieve()
                     .bodyToMono(new ParameterizedTypeReference<List<String>>() {})
-                    .block();
+                    .block(Duration.ofSeconds(20));
             return result != null ? result : Collections.emptyList();
         } catch (Exception e) {
             log.warn("Content-based 추천 FastAPI 호출 실패 — CF-only 폴백: {}", e.getMessage());
