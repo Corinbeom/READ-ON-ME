@@ -13,6 +13,8 @@ _NIEUN, _MIEUM, _BIEUP, _SSANG_SIOS = 4, 16, 17, 20
 _CONTRACT = {_A: _A, _AE: _AE, _EO: _EO, _E: _E, _YEO: _YEO, _O: _WA, _U: _WO, _I: _YEO, _OE: _WAE, _EU: _EO}
 # Stems ending in ㅂ that keep it (입어요, 잡아요); other ㅂ stems in reasons are adjectives like 가볍다 → 가벼워요.
 _REGULAR_BIEUP = set("입잡좁뽑씹업넓")
+# ㅂ-irregular stems whose ㅂ turns into 오 rather than 우: 돕다 → 도와요, 곱다 → 고와요.
+_BIEUP_TO_WA = set("돕곱")
 # Sino-Korean nouns a terse reason leaves without 하다, e.g. "어두운 분위기 제공".
 _HADA_NOUNS = {"조성", "제공", "몰입", "자극", "소개", "전달", "선사", "묘사", "탐구", "조명", "표현", "강조",
                "설명", "제시", "안내", "정리", "분석", "수록", "연결", "탐색", "성찰", "추천"}
@@ -50,6 +52,8 @@ def _polite(stem: str) -> str | None:
         return stem[:-1] + "해요"
     if tail == _SSANG_SIOS:
         return stem + "어요"
+    if tail == _BIEUP and stem[-1] in _BIEUP_TO_WA:
+        return stem[:-1] + _join(lead, vowel, 0) + "와요"
     if tail == _BIEUP and stem[-1] not in _REGULAR_BIEUP:
         return stem[:-1] + _join(lead, vowel, 0) + "워요"
     if tail:

@@ -25,6 +25,9 @@ from app.services.requested_form import for_query, requests_essays
     ("작년과 똑같이 쓰고 만다.", "작년과 똑같이 쓰고 말아요."),
     ("관계를 섬세하게 그린다", "관계를 섬세하게 그려요."),
     ("기묘한 설정이 가볍게 시작돼요.", "기묘한 설정이 가볍게 시작돼요."),
+    ("시간 제한 추리와 긴박함이 비오는 밤에 몰입을 돕습니다.", "시간 제한 추리와 긴박함이 비오는 밤에 몰입을 도와요."),
+    ("문장이 곱다", "문장이 고와요."),
+    ("이야기가 가볍습니다.", "이야기가 가벼워요."),
 ])
 def test_reasons_end_in_the_apps_haeyo_style(reason, expected):
     assert haeyo(reason) == expected
