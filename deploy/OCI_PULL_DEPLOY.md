@@ -19,7 +19,7 @@ sudo systemctl daemon-reload
 sudo systemctl restart readonme-pull-deploy.timer
 ```
 
-자동 배포는 GHCR의 운영 배포 목록에 기록된 커밋을 기준으로 Spring·AI의 Docker 빌드 디렉터리와 이미지 빌드 설정을 비교합니다. 서버 입력이 같으면 기존 이미지를 사용합니다. 웹만 바뀐 경우 OCI 컨테이너는 계속 실행되고 Cloudflare Pages만 갱신됩니다. AI 입력만 바뀌면 기존 Spring의 다이제스트와 새 AI 다이제스트를 묶어 게시합니다. OCI에서 그 Spring 이미지가 이미 실행 중이고 갈피 코퍼스 릴리스도 같으면 준비 상태를 확인하고 AI 컨테이너만 교체합니다. 일반 검색·서재·리뷰는 기존 Spring이 처리하고 갈피는 새 AI가 준비된 뒤 이용할 수 있습니다. Spring 또는 공통 빌드 설정이 바뀌면 두 이미지를 빌드합니다. OCI의 실제 Spring과 목표 이미지가 다르면 기존 순서대로 교체하므로 API가 잠시 중단될 수 있습니다.
+자동 배포는 GHCR의 운영 배포 목록에 기록된 커밋을 기준으로 Spring·AI의 Docker 빌드 디렉터리와 이미지 빌드 설정을 비교합니다. 서버 입력이 같으면 기존 이미지를 사용합니다. 빌드 디렉터리의 `.dockerignore`가 제외하는 Markdown 파일(`**/*.md`)과 AI의 `evaluation/`은 이미지에 들어가지 않으므로 비교에서도 뺍니다. 그래서 문서나 평가 기록만 바뀌면 서버 배포가 일어나지 않습니다. `.dockerignore`에서 이 줄을 지우거나 `!`로 다시 포함하면 해당 파일도 다시 서버 입력이 됩니다. 웹만 바뀐 경우 OCI 컨테이너는 계속 실행되고 Cloudflare Pages만 갱신됩니다. AI 입력만 바뀌면 기존 Spring의 다이제스트와 새 AI 다이제스트를 묶어 게시합니다. OCI에서 그 Spring 이미지가 이미 실행 중이고 갈피 코퍼스 릴리스도 같으면 준비 상태를 확인하고 AI 컨테이너만 교체합니다. 일반 검색·서재·리뷰는 기존 Spring이 처리하고 갈피는 새 AI가 준비된 뒤 이용할 수 있습니다. Spring 또는 공통 빌드 설정이 바뀌면 두 이미지를 빌드합니다. OCI의 실제 Spring과 목표 이미지가 다르면 기존 순서대로 교체하므로 API가 잠시 중단될 수 있습니다.
 
 웹은 OCI의 `/server-release.json`에서 필요한 서버 커밋이 확인된 뒤 게시됩니다. 앞서 게시한 서버 업데이트가 대기 중이면 웹 변경도 그 업데이트를 기다립니다. Pages의 `/release.json`에서 `commit`은 웹 커밋이고 `serverCommit`은 게시할 때 확인한 서버 커밋입니다. GitHub Actions의 수동 실행으로 현재 main의 서버 이미지를 다시 빌드할 수 있습니다. 베이스 이미지나 외부 의존성만 갱신할 때도 이 경로를 사용합니다.
 
@@ -31,7 +31,55 @@ sudo systemctl restart readonme-pull-deploy.timer
 - 갈피 릴리스도 바뀌면 AI의 `/api/ai/reviewed-release`를 내부에서 먼저 호출해 색인·정책 지문 검증이 끝날 때까지 기다립니다. 활성화 전의 일시적인 503은 재시도하고, 검증이 성공한 뒤에야 Spring의 공개 가용성 검사를 통과시킵니다. 새 코퍼스의 첫 검증은 캐시가 비어 있어 일반 호출 제한보다 오래 걸릴 수 있습니다.
 - 준비 상태 검사에 실패하면 백업한 이미지 조합으로 복구합니다. AI 단독 변경은 복구할 때도 실행 중인 Spring을 유지합니다. 이전 스키마와 호환 여부가 중요한 변경은 배포 전에 확인합니다. DB 백업을 이용한 복원은 별도로 판단해 실행합니다.
 - 변경 도중 서비스가 중단되면 다음 실행에서 이전 이미지를 복원합니다. 실패한 동일 게시 시도는 반복 적용하지 않습니다. 원인을 해결한 뒤 실패한 서버 게시 실행이 현재 main이면 전체 작업을 재실행합니다. CI는 기존 다이제스트 두 개를 새 시도 번호로 다시 게시합니다. 후속 웹 변경이 이전 서버를 기다리는 상황이면 현재 main에서 Validation을 수동 실행해 서버를 재게시합니다. 이 경우 같은 main의 push 실행 전체를 다시 실행해 웹이 새 서버 커밋을 확인하게 합니다.
+- 복구가 연속 두 번 실패하면 더 이상 컨테이너를 시작하지 않고 실행마다 `NEEDS OPERATOR` 로그만 남깁니다. 아래 [수동 복구](#수동-복구)를 따릅니다.
 - 상태는 `journalctl -u readonme-pull-deploy.service`와 `/server-release.json`에서 확인합니다. 자동 적용 후 운영 중인 버전으로 Compose 명령을 실행할 때는 `-f compose.beta.yml -f .oci-deploy/active.yml`을 함께 지정합니다. 런타임 볼륨은 기존 프로젝트를 계속 사용합니다.
+
+## 수동 복구
+
+복구는 컨테이너를 새로 시작할 수 있습니다. 메모리 1GB VM에서 실패한 복구를 2분마다 반복하면 CPU와 스왑이 회복되지 않습니다(2026-12-08 장애). 그래서 배포 서비스는 다음 경우 컨테이너를 건드리지 않고 `NEEDS OPERATOR`를 기록한 뒤 실패로 끝납니다.
+
+- 복구가 연속 두 번 실패한 경우. 실패 횟수는 `.oci-deploy/recovery-failures`에 남습니다.
+- 복구가 한 번 실패한 뒤 다시 확인할 때 새 이미지 조합이 실행 중이고 Spring·AI 상태 확인을 통과하는 경우. 이때 되돌리면 컨테이너만 다시 재시작되므로 그대로 둡니다.
+
+처음 중단된 배포의 복구는 기존처럼 이전 이미지로 되돌립니다. `NEEDS OPERATOR` 상태에서는 `.oci-deploy/in-progress`를 지울 때까지 새 배포도 적용하지 않습니다. 로그에는 진행 단계, 실패 횟수, 임시 AI 라우팅 파일과 실행 중인 이미지가 함께 나옵니다.
+
+먼저 원인을 확인합니다. `journalctl -u readonme-pull-deploy.service -n 80`에서 반복된 `Restoring the previous container images`와 `NEEDS OPERATOR`를 찾고, `vmstat 5 3`의 `st`(CPU steal)와 스왑을 봅니다. 아래 순서는 새 이미지 조합(`candidate.yml`)이 실제로 실행 중일 때 그 조합을 확정합니다. 이전 조합이 실행 중이면 3번에서 `rollback.yml`을 복사하고 4번은 건너뜁니다.
+
+```sh
+cd /opt/readonme
+sudo systemctl stop readonme-pull-deploy.timer
+systemctl is-active readonme-pull-deploy.service   # inactive가 될 때까지 기다립니다
+sudo flock .oci-deploy/lock bash                    # 이 셸을 닫을 때까지 배포 잠금을 유지합니다
+```
+
+잠금을 쥔 셸에서 진행합니다. 잠금을 풀기 전에 모든 단계를 마쳐야 다음 실행이 복구를 다시 시작하지 않습니다.
+
+```sh
+cat .oci-deploy/in-progress
+docker inspect --format '{{.Name}} {{.Config.Image}}' readonme-beta-backend-1 readonme-beta-ai-1
+docker compose -f .oci-deploy/candidate.yml config --images   # 위 이미지와 같은지 확인합니다
+manifest=ghcr.io/corinbeom/read-on-me/deployment:production
+docker image inspect --format '{{index .Config.Labels "org.opencontainers.image.revision"}} {{index .Config.Labels "me.readonme.spring"}} {{index .Config.Labels "me.readonme.ai"}}' "$manifest"
+
+# 1. 갈피 요청을 기본 AI로 되돌립니다. 프록시는 요청마다 이 파일을 확인합니다.
+rm -f .oci-deploy/ai-router/standby
+# 2. 처리 중인 요청을 마칠 시간을 준 뒤 임시 AI를 제거합니다.
+docker stop -t 75 readonme-beta-ai-standby && docker rm readonme-beta-ai-standby
+# 3. 실행 중인 조합을 운영 설정으로 확정합니다.
+cp .oci-deploy/candidate.yml .oci-deploy/active.yml
+# 4. 위 배포 목록의 이미지가 실행 중일 때 그 커밋을 공개합니다.
+revision=<40자리 커밋>
+printf '{"commit":"%s"}\n' "$revision" > deploy-status/server-release.json
+chmod 644 deploy-status/server-release.json
+# 5. 진행 표시를 지웁니다. drained 또는 verified-drained였다면 대신 다음 실행이 대기열을 다시 열도록 남깁니다.
+rm .oci-deploy/in-progress .oci-deploy/recovery-failures   # drained 계열: echo restored-drained > .oci-deploy/in-progress
+# 6. Spring이 응답하지 않으면 재시작합니다.
+docker exec readonme-beta-backend-1 curl -fsS --max-time 5 http://127.0.0.1:8080/api/ai/availability ||
+    docker restart readonme-beta-backend-1
+exit
+```
+
+Spring을 재시작하기 전에 원인 분석이 필요하면 `docker kill --signal QUIT readonme-beta-backend-1`로 스레드 덤프를 `docker logs`에 남깁니다. 마지막으로 `/api/ai/availability`의 `data`가 `true`인지, `/server-release.json`이 4번의 커밋인지 확인하고 `sudo systemctl start readonme-pull-deploy.timer`로 타이머를 다시 켭니다. 웹 배포가 "OCI did not confirm required server revision"으로 실패했다면 해당 Validation 실행을 `gh run rerun <run-id> --failed`로 다시 실행합니다.
 
 ## 갈피 요청을 유지하는 AI 단독 배포
 

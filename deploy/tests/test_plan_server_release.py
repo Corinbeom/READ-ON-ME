@@ -29,6 +29,10 @@ class PlanServerReleaseTest(unittest.TestCase):
         for name in ("BookAppBack", "BookAppAI"):
             (self.repo / name).mkdir()
             (self.repo / name / "Dockerfile").write_text("FROM scratch\n")
+            shutil.copyfile(ROOT / name / ".dockerignore", self.repo / name / ".dockerignore")
+            (self.repo / name / "README.md").write_text("context notes\n")
+        (self.repo / "BookAppAI/evaluation").mkdir()
+        (self.repo / "BookAppAI/evaluation/cases.json").write_text("[]\n")
         self.base = self.commit()
         self.bin = self.repo / ".git" / "bin"
         self.bin.mkdir()
@@ -98,3 +102,34 @@ class PlanServerReleaseTest(unittest.TestCase):
             self.plan(self.base, spring_ref=f"{REGISTRY}/ai@{SPRING}")
         with self.assertRaises(subprocess.CalledProcessError):
             self.plan(self.base, attempt="2", applied="unknown")
+
+    def test_docs_and_evaluation_records_reuse_the_published_release(self):
+        # 2026-12-08: an evaluation README alone rebuilt AI and started a production handoff.
+        for path in ["README.md", "CLAUDE.md", "docs/guide.md", "BookAppAI/evaluation/README.md",
+                     "BookAppAI/evaluation/cases.json", "BookAppAI/evaluation/run/measure.py",
+                     "BookAppAI/README.md", "BookAppAI/app/NOTES.md", "BookAppBack/src/HELP.md"]:
+            (self.repo / path).parent.mkdir(parents=True, exist_ok=True)
+            (self.repo / path).write_text("changed\n")
+        docs = self.commit()
+        self.assertEqual(self.plan(docs), {"mode": "reuse", "server_revision": self.base})
+
+    def test_files_the_image_still_copies_invalidate_it(self):
+        for path, mode in [("BookAppAI/app/evaluation/rules.json", "ai"), ("BookAppAI/evaluation.py", "ai"),
+                           ("BookAppAI/app/README.MD", "ai"), ("BookAppBack/src/Main.java", "build")]:
+            with self.subTest(path=path):
+                (self.repo / path).parent.mkdir(parents=True, exist_ok=True)
+                (self.repo / path).write_text("changed\n")
+                self.assertEqual(self.plan(self.commit())["mode"], mode)
+                self.git("reset", "-q", "--hard", self.base)
+
+    def test_skipping_docs_follows_the_build_context_ignore_file(self):
+        ignore = self.repo / "BookAppAI/.dockerignore"
+        ignore.write_text(ignore.read_text().replace("evaluation/\n", ""))
+        unignored = self.commit()
+        self.assertEqual(self.plan(unignored)["mode"], "ai")
+        (self.repo / "BookAppAI/evaluation/cases.json").write_text("[1]\n")
+        self.assertEqual(self.plan(self.commit(), published=unignored)["mode"], "ai")
+        ignore.write_text(ignore.read_text() + "!keep.md\n")
+        negated = self.commit()
+        (self.repo / "BookAppAI/README.md").write_text("changed\n")
+        self.assertEqual(self.plan(self.commit(), published=negated)["mode"], "ai")

@@ -205,6 +205,63 @@ recover() {
     fi
 }
 
+# Each recovery can start containers. On a 1 GB VM a failing one can starve the host, so the
+# timer stops retrying after this many consecutive failures and waits for an operator.
+max_recovery_failures=2
+
+needs_operator() {
+    local standby=absent
+    if [[ -e $state/ai-router/standby ]]; then standby=$(cat "$state/ai-router/standby"); fi
+    {
+        printf 'NEEDS OPERATOR: %s\n' "$1"
+        printf '  in-progress=%s recovery-failures=%s standby-route=%s\n' \
+            "$(cat "$state/in-progress" 2>/dev/null)" "$(recovery_failures)" "$standby"
+        printf '  running backend=%s ai=%s\n' "$(container_image backend)" "$(container_image ai)"
+        echo '  Automatic deploys are paused. Follow "수동 복구" in deploy/OCI_PULL_DEPLOY.md.'
+    } >&2
+}
+
+recovery_failures() {
+    local count
+    count=$(cat "$state/recovery-failures" 2>/dev/null) || count=0
+    [[ $count =~ ^[0-9]+$ ]] || count=$max_recovery_failures
+    printf '%s\n' "$count"
+}
+
+candidate_serving() {
+    local spring ai
+    [[ -f $state/candidate.yml ]] || return 1
+    spring=$(docker compose -f "$state/candidate.yml" config --images backend) || return 1
+    ai=$(docker compose -f "$state/candidate.yml" config --images ai) || return 1
+    [[ -n $spring && $(container_image backend) == "$spring" && $(container_image ai) == "$ai" ]] || return 1
+    curl --fail --silent --max-time 3 http://127.0.0.1:18080/actuator/health >/dev/null || return 1
+    "${base[@]}" -f "$state/candidate.yml" exec -T ai python -c "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=3).close()" >/dev/null 2>&1
+}
+
+attempt_recovery() {
+    local failures
+    failures=$(recovery_failures)
+    if (( failures >= max_recovery_failures )); then
+        needs_operator "recovery failed $failures times in a row; not starting more containers."
+        return 1
+    fi
+    if (( failures > 0 )) && candidate_serving; then
+        # Rolling back a healthy new pair would only restart containers again.
+        needs_operator 'the new image pair is running and healthy, but its release was never verified.'
+        return 1
+    fi
+    if recover; then
+        rm -f "$state/recovery-failures"
+        return 0
+    fi
+    failures=$((failures + 1))
+    printf '%s\n' "$failures" > "$state/recovery-failures"
+    if (( failures >= max_recovery_failures )); then
+        needs_operator "recovery failed $failures times in a row; not starting more containers."
+    fi
+    return 1
+}
+
 finish_release() {
     if [[ $(cat "$state/in-progress") == verified-drained ]]; then resume_job_claims; fi
     cp "$state/candidate.yml" "$state/active.yml"
@@ -220,9 +277,10 @@ if [[ "${1:-}" != --check ]]; then
         case $(cat "$state/in-progress") in
             verified|verified-drained) finish_release ;;
             draining|restored-drained) resume_job_claims && rm "$state/in-progress" || exit 1 ;;
-            *) recover ;;
+            *) attempt_recovery ;;
         esac
     fi
+    rm -f "$state/recovery-failures"
 fi
 
 docker pull --quiet "$manifest" >/dev/null
@@ -302,6 +360,6 @@ if apply_images "$state/candidate.yml" "$spring" "$ai"; then
     finish_release
     printf 'Applied server revision %s\n' "$revision"
 else
-    recover
+    attempt_recovery
     exit 1
 fi

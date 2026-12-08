@@ -50,7 +50,9 @@ elif args[0] == "inspect":
 elif args[0] == "ps":
     print("standby" if "standby" in images else "")
 elif args[0] == "exec":
-    if args[2] == "printenv":
+    if os.getenv("AI_DOWN") and args[1] in ("ai", "standby") and args[2] == "python":
+        sys.exit(2)
+    elif args[2] == "printenv":
         record = Path(f"release-{args[1]}")
         if args[-1] == "AI_BASE_URL":
             print(os.environ.get("SPRING_AI_URL", "http://ai-router:8000"))
@@ -369,3 +371,69 @@ class PullServerReleaseTest(unittest.TestCase):
         result = self.deploy(LABELS=f"{REVISION} example.test/spring@sha256:{'b' * 64} {AI} 123.1")
         self.assertNotEqual(result.returncode, 0)
         self.assertEqual(self.containers(), OLD)
+
+    def container_changes(self):
+        calls = (json.loads(line) for line in (self.root / "calls.jsonl").read_text().splitlines())
+        return [args for args in calls if {"run", "up", "stop", "rm"} & set(args)]
+
+    def test_failed_handoff_recovery_stops_retrying_and_waits_for_an_operator(self):
+        # 2026-12-08: every timer run restarted a failing recovery and kept the VM starved.
+        self.enable_handoff()
+        state = self.root / ".oci-deploy"
+        first = self.deploy(AI_DOWN="1")
+        self.assertNotEqual(first.returncode, 0)
+        self.assertEqual((state / "in-progress").read_text().strip(), "handoff")
+        self.assertEqual((state / "recovery-failures").read_text().strip(), "1")
+        self.assertNotIn("NEEDS OPERATOR", first.stderr)
+        second = self.deploy(AI_DOWN="1")
+        self.assertNotEqual(second.returncode, 0)
+        self.assertEqual((state / "recovery-failures").read_text().strip(), "2")
+        self.assertIn("NEEDS OPERATOR", second.stderr)
+        changes = self.container_changes()
+        for _ in range(3):
+            held = self.deploy()
+            self.assertNotEqual(held.returncode, 0)
+            self.assertIn("NEEDS OPERATOR", held.stderr)
+            self.assertIn("in-progress=handoff", held.stderr)
+            self.assertIn("OCI_PULL_DEPLOY.md", held.stderr)
+        self.assertEqual(self.container_changes(), changes)
+        self.assertEqual(json.loads((self.root / "deploy-status/server-release.json").read_text())["commit"], "f" * 40)
+        # The documented manual recovery ends by removing in-progress; the timer then resumes.
+        (state / "in-progress").unlink()
+        self.assertEqual(self.deploy().returncode, 0)
+        self.assertFalse((state / "recovery-failures").exists())
+
+    def test_retry_leaves_a_healthy_new_pair_running(self):
+        self.enable_handoff()
+        state = self.root / ".oci-deploy"
+        (state / "last-attempt").write_text("123.1")
+        (state / "in-progress").write_text("handoff")
+        (state / "recovery-failures").write_text("1")
+        (state / "rollback.yml").write_text(f'services:\n  backend:\n    image: "{SPRING}"\n  ai:\n    image: "{OLD["ai"]}"\n')
+        (state / "candidate.yml").write_text(f'services:\n  backend:\n    image: "{SPRING}"\n  ai:\n    image: "{AI}"\n')
+        (self.root / "containers.json").write_text(json.dumps({"backend": SPRING, "ai": AI}))
+        result = self.deploy()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("running and healthy", result.stderr)
+        self.assertEqual(self.container_changes(), [])
+        self.assertEqual(self.containers(), {"backend": SPRING, "ai": AI})
+        self.assertEqual((state / "in-progress").read_text().strip(), "handoff")
+        # An unhealthy new pair is still rolled back on the retry.
+        result = self.deploy(FAIL_AI="1")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(self.containers(), {"backend": SPRING, "ai": OLD["ai"]})
+        self.assertFalse((state / "in-progress").exists())
+        self.assertFalse((state / "recovery-failures").exists())
+
+    def test_first_interrupted_recovery_still_rolls_back_a_healthy_new_pair(self):
+        self.start_with_matching_spring()
+        state = self.root / ".oci-deploy"
+        state.mkdir()
+        (state / "rollback.yml").write_text(f'services:\n  backend:\n    image: "{SPRING}"\n  ai:\n    image: "{OLD["ai"]}"\n')
+        (state / "candidate.yml").write_text(f'services:\n  backend:\n    image: "{SPRING}"\n  ai:\n    image: "{AI}"\n')
+        (state / "last-attempt").write_text("123.1")
+        (state / "in-progress").write_text("apply")
+        (self.root / "containers.json").write_text(json.dumps({"backend": SPRING, "ai": AI}))
+        result = self.deploy()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(self.containers(), {"backend": SPRING, "ai": OLD["ai"]})
