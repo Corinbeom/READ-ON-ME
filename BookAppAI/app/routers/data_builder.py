@@ -11,7 +11,7 @@ from app.services.home_picks import home_picks
 from app.services.reading_keyword_picks import public_picks
 from app.services.shelf_keywords import shelf_keywords
 from app.services.search_timing import measure_search_db
-from app.services import audience, corpus_ingestion
+from app.services import answer_polish, audience, corpus_ingestion, requested_form
 from app.services.release_status import confirm_release_status
 from app.services.reviewed_corpus import search_reviewed, read_inputs
 from app.services.reviewed_release import configured_release, verified_index
@@ -127,8 +127,8 @@ async def ai_search(
                 index = await verified_index(db, release)
                 index_ready = perf_counter()
                 with measure_search_db(db, timings):
-                    results = await search_reviewed(db, request.query, outcome,
-                                                    index=audience.for_query(index, request.query), timings=timings)
+                    scoped = requested_form.for_query(audience.for_query(index, request.query), request.query)
+                    results = await search_reviewed(db, request.query, outcome, index=scoped, timings=timings)
             finally:
                 transaction_exit = perf_counter()
         status = outcome.get("status", "NO_MATCH")
@@ -158,7 +158,7 @@ async def ai_search(
     response.headers["X-Search-Outcome"] = outcome.get("status", "NO_MATCH")
     response.headers["X-Search-Reason"] = outcome.get("reason_code", "NONE")
     response.headers["X-Search-Basis"] = outcome.get("basis", "NONE")
-    return results
+    return answer_polish.for_readers(results)
 
 
 async def keyword_books(x_reviewed_release: str | None = Header(default=None)):

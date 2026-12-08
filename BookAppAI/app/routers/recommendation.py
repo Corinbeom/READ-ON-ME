@@ -9,6 +9,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.database import get_db
 from app.schemas import ContentRecommendRequest, PickFromListRequest
 from app.security import require_internal_token
+from app.services.answer_polish import for_readers
 from app.services.list_pick import pick_from_list as pick_reviewed_list
 from app.services.reviewed_release import configured_release, verified_index
 
@@ -56,4 +57,4 @@ async def pick_from_list(
     response.headers["X-Search-Outcome"] = outcome.get("status", "NO_MATCH")
     response.headers["X-Search-Reason"] = outcome.get("reason_code", "NONE")
     response.headers["X-Search-Basis"] = "MY_LIST"
-    return picks
+    return for_readers(picks)
