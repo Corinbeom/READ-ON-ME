@@ -4,7 +4,7 @@ export type PolicySection = { title: string; body: PolicyBlock[] };
 
 export const PRIVACY_CONTACT = {
   owner: 'Read On Me 운영팀',
-  email: '［문의 이메일］',
+  email: 'readonme.help@gmail.com',
 };
 
 export const PRIVACY_EFFECTIVE_DATE = '2026년 12월 8일';
