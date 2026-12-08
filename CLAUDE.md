@@ -82,14 +82,14 @@ cd BookAppFront && npx expo start
 ### Java / Spring Boot
 - 응답 포맷은 `ApiResponse<T>` 래퍼를 반드시 사용한다.
 - 예외는 `BookExceptions`, `ReviewExceptions` 등 도메인별 중첩 클래스 방식을 따른다. 새 도메인 예외는 같은 패턴으로 추가한다.
-- `AiSearchService`에서 `.block()` 을 **절대 추가하지 않는다**. (PRD P0 이슈) 이 메서드는 논블로킹으로 전환 예정이다.
+- `AiSearchService`에서 `.block()` 을 **절대 추가하지 않는다**. 검색 경로는 논블로킹이고, 남은 가용성 확인 2곳도 줄여 나간다.
 - 데이터베이스 스키마 변경은 `src/main/resources/db/migration/`에 Flyway SQL 파일로 추가한다. JPA `ddl-auto=update`는 사용하지 않는다.
 - `@Transactional` 어노테이션은 서비스 계층에만 붙인다. 컨트롤러에는 붙이지 않는다.
 
 ### Python / FastAPI
 - 모듈 레벨에서 무거운 모델(`SentenceTransformer`)을 즉시 로드하지 않는다. `lifespan` 이벤트 핸들러나 의존성 주입으로 처리한다.
 - `print()` 대신 `logging` 모듈을 사용한다. 새 코드에 `print()` 를 추가하지 않는다.
-- DB 마이그레이션은 `Base.metadata.create_all()` 대신 Alembic을 도입할 예정이다. 스키마 변경 시 Alembic 마이그레이션 파일을 함께 생성한다.
+- DB 스키마는 Alembic(`BookAppAI/migrations/`)으로 관리한다. 스키마 변경 시 Alembic 마이그레이션 파일을 함께 생성한다.
 - `async def`로 선언된 함수 안에서 동기 블로킹 I/O(`requests`, `time.sleep` 등)를 호출하지 않는다.
 
 ### TypeScript / React Native
@@ -105,12 +105,12 @@ cd BookAppFront && npx expo start
 
 | 위치 | 문제 | PRD 우선순위 |
 |------|------|------------|
-| `AiSearchService.java:43` | `.block()` 사용 | P0 |
-| `NotificationService.java:36` | SSE 이미터 JVM 인메모리 | P0 |
-| `book_ai_service.py` (모듈 top) | SentenceTransformer 즉시 로드 | P0 |
-| `RecommendationService.java:47` | 전체 서재 메모리 적재 | P1 |
-| `BookAppAI/app/database.py` | Alembic 없음 | P1 |
-| Python 전체 | `print()` 로깅 | P2 |
+| `NotificationService.java:40` | SSE 이미터 JVM 인메모리 (서버 1대 전제) | P0 |
+| `RecommendationService.java:46` | 전체 서재 메모리 적재 (`getAllUserLibrariesWeighted`) | P1 |
+| `AiSearchService.java:64, 74` | 갈피 가용성 확인의 짧은 `.block()` 2곳 (3초 타임아웃). 검색 자체는 논블로킹 | P2 |
+| `BookAppAI/app/recommendation_service.py:27, 30` | 남은 `print()` 2곳 | P2 |
+
+해결됨(2026-12 확인): SentenceTransformer는 `_load_embedding_model()`에서 필요할 때 로드, AI 서버 스키마는 Alembic으로 관리.
 
 ---
 
