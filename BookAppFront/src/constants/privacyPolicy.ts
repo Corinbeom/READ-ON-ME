@@ -3,11 +3,11 @@ export type PolicyBlock = string | string[];
 export type PolicySection = { title: string; body: PolicyBlock[] };
 
 export const PRIVACY_CONTACT = {
-  owner: '［개인정보 보호책임자 이름］',
+  owner: 'Read On Me 운영팀',
   email: '［문의 이메일］',
 };
 
-export const PRIVACY_EFFECTIVE_DATE = '2026년 12월 ［일］';
+export const PRIVACY_EFFECTIVE_DATE = '2026년 12월 8일';
 
 export const PRIVACY_POLICY: PolicySection[] = [
   {
@@ -62,14 +62,17 @@ export const PRIVACY_POLICY: PolicySection[] = [
   {
     title: '5. 처리 위탁과 국외 이전',
     body: [
-      '서비스를 운영하려고 아래 회사의 서비스를 써요. 이 중 일부는 해외에 있어 정보가 국외로 전송돼요. 전송은 서비스를 쓸 때마다 암호화된 네트워크로 이뤄지고, 각 회사의 정책에 따라 보관돼요.',
+      '서비스를 운영하려고 아래 회사에 개인정보 처리를 맡기고 있어요.',
+      [
+        'Oracle Corporation(OCI 춘천 리전, 대한민국): 서비스 서버와 데이터베이스 운영',
+        '카카오(대한민국): 카카오 로그인 확인, 책 검색어 처리',
+      ],
+      '아래 회사는 해외에 있어 정보가 국외로 전송돼요. 전송은 서비스를 쓸 때마다 암호화된 네트워크로 이뤄지고, 각 회사의 정책에 따라 보관돼요.',
       [
         'Google LLC(미국) · Gemini API: 갈피 질문과 추천 후보 책 정보(내 목록에서 고를 때는 내 목록의 책 제목 포함)를 보내 추천을 만들어요.',
-        'Groq, Inc.(미국): 갈피 추천 후보 중 책을 고르는 데 질문과 후보 책 정보를 보내요.',
+        'Groq, Inc.(미국): Gemini가 응답하지 못할 때만, 갈피 추천 후보 중 책을 고르려고 질문과 후보 책 정보를 보내요.',
         'Cloudflare, Inc.(미국): 웹사이트를 전송하는 과정에서 접속 IP와 브라우저 정보가 처리돼요.',
-        'Oracle Corporation(［서버 리전］): 서비스 서버와 데이터베이스를 운영해요.',
         '브라우저 알림 서비스(Google, Apple, Mozilla 등, 미국): 알림을 켠 경우 알림 내용을 전달해요.',
-        '카카오(대한민국): 카카오 로그인 확인, 책 검색어 처리',
       ],
       '국립중앙도서관 도서관 정보나루에는 도서관 코드와 책 ISBN만 보내요. 개인정보는 보내지 않아요.',
       '국외 이전을 원하지 않으면 탈퇴하거나 갈피·알림 기능을 쓰지 않으면 돼요. 이 경우 해당 기능은 쓸 수 없어요.',
