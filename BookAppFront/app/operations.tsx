@@ -211,7 +211,7 @@ function OperationsDashboard() {
     <ScrollView style={{ backgroundColor: colors.background }}
       contentContainerStyle={[styles.content, { paddingBottom: Math.max(insets.bottom, Spacing.xl) }]}>
       <View style={styles.row}>
-        <View style={styles.filters}>
+        <View style={styles.tabs}>
           {sections.map(item => (
             <AppButton key={item.value} title={item.label} compact variant={section === item.value ? 'primary' : 'ghost'}
               accessibilityState={{ selected: section === item.value }} disabled={!!saving} onPress={() => setSection(item.value)} />
@@ -325,6 +325,8 @@ const styles = StyleSheet.create({
   content: { paddingHorizontal: SCREEN_LAYOUT.gutter, paddingTop: Spacing.md, gap: Spacing.sm },
   row: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: Spacing.xs },
   filters: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.xxs },
+  // Without shrinking, the tab strip keeps its one-line width on a phone and pushes the last tabs off screen.
+  tabs: { flex: 1, minWidth: 0, flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.xxs },
   stat: { flex: 1, minWidth: 80, borderWidth: 1, borderRadius: UI.cardRadius, padding: Spacing.sm },
   card: { borderWidth: 1, borderRadius: UI.cardRadius, padding: Spacing.md, gap: Spacing.xs },
   metrics: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.sm },
