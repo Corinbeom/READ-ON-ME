@@ -11,7 +11,7 @@ from app.services.home_picks import home_picks
 from app.services.reading_keyword_picks import public_picks
 from app.services.shelf_keywords import shelf_keywords
 from app.services.search_timing import measure_search_db
-from app.services import corpus_ingestion
+from app.services import audience, corpus_ingestion
 from app.services.release_status import confirm_release_status
 from app.services.reviewed_corpus import search_reviewed, read_inputs
 from app.services.reviewed_release import configured_release, verified_index
@@ -127,7 +127,8 @@ async def ai_search(
                 index = await verified_index(db, release)
                 index_ready = perf_counter()
                 with measure_search_db(db, timings):
-                    results = await search_reviewed(db, request.query, outcome, index=index, timings=timings)
+                    results = await search_reviewed(db, request.query, outcome,
+                                                    index=audience.for_query(index, request.query), timings=timings)
             finally:
                 transaction_exit = perf_counter()
         status = outcome.get("status", "NO_MATCH")
