@@ -262,7 +262,7 @@ export default function BookDetailScreen() {
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       keyboardVerticalOffset={Platform.OS === 'ios' ? headerHeight : 0}
     >
-      <Stack.Screen options={{ title: book?.title || '책 상세' }} />
+      <Stack.Screen options={{ title: book?.title || '책 상세', headerTitle: '' }} />
       <FlatList
         ref={flatListRef}
         contentContainerStyle={{ paddingBottom: Spacing.xl + insets.bottom }}
@@ -293,7 +293,6 @@ export default function BookDetailScreen() {
             {/* ── Description ── */}
             <View style={styles.descriptionSection}>
               <Text style={styles.sectionLabel}>소개</Text>
-              <Text style={styles.sectionMark}>§</Text>
               <Text
                 style={styles.description}
                 numberOfLines={isDescriptionExpanded ? undefined : 6}
@@ -304,7 +303,7 @@ export default function BookDetailScreen() {
               {source && <BookSourceLink source={source} />}
               {description.length > 200 && (
                 <AppButton compact variant="ghost" title={isDescriptionExpanded ? '접기' : '더보기'}
-                  style={{ alignSelf: 'flex-start' }} onPress={() => setIsDescriptionExpanded((prev) => !prev)} />
+                  style={{ alignSelf: 'flex-start', paddingHorizontal: 0 }} onPress={() => setIsDescriptionExpanded((prev) => !prev)} />
               )}
             </View>
 

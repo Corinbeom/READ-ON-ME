@@ -1,7 +1,7 @@
 import { SCREEN_LAYOUT } from '@/src/styles/screenLayout';
 import { Spacing, Typography, UI } from '@/src/styles/designTokens';
 
-import { StyleSheet, Platform } from 'react-native';
+import { StyleSheet } from 'react-native';
 import { Colors } from '@/constants/Colors';
 
 export const getBookDetailScreenStyles = (colorScheme: 'light' | 'dark') => {
@@ -17,12 +17,11 @@ export const getBookDetailScreenStyles = (colorScheme: 'light' | 'dark') => {
     meta: { ...Typography.caption, color: c.inkSoft, letterSpacing: 0.15, textTransform: 'uppercase' },
     descriptionSection: { paddingHorizontal: SCREEN_LAYOUT.gutter, paddingTop: 24, paddingBottom: 24, borderBottomWidth: 1, borderBottomColor: c.line, backgroundColor: c.background },
     sectionLabel: { ...Typography.label, letterSpacing: 0.2, textTransform: 'uppercase', color: c.inkSoft, marginBottom: 12 },
-    sectionMark: { fontSize: 20, fontFamily: 'NotoSerifKR-Regular', color: c.inkFaint, fontStyle: Platform.OS === 'android' ? 'normal' : 'italic', lineHeight: 26 },
     description: { ...Typography.body, color: c.text, marginTop: 6 },
     reviewHeaderRow: { flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: SCREEN_LAYOUT.gutter, paddingTop: 28, paddingBottom: 16, backgroundColor: c.background, alignItems: 'center', gap: Spacing.sm, flexWrap: 'wrap' },
     reviewSectionTitle: { ...Typography.section, color: c.text, letterSpacing: -0.3 },
     sortContainer: { flexDirection: 'row', gap: Spacing.xs },
-    reviewDividerTop: { height: 2, backgroundColor: c.text, marginHorizontal: SCREEN_LAYOUT.gutter },
+    reviewDividerTop: { height: 1, backgroundColor: c.line, marginHorizontal: SCREEN_LAYOUT.gutter },
     reviewDivider: { height: 1, backgroundColor: c.line, marginHorizontal: SCREEN_LAYOUT.gutter },
     reviewItem: { paddingHorizontal: SCREEN_LAYOUT.gutter, paddingVertical: 18, backgroundColor: c.background },
     reviewItemOwn: { backgroundColor: c.surface2 },
@@ -34,7 +33,7 @@ export const getBookDetailScreenStyles = (colorScheme: 'light' | 'dark') => {
     reviewActions: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.xs },
     reviewDate: { ...Typography.caption, color: c.inkSoft, letterSpacing: 0.1 },
     noReviews: { ...Typography.body, textAlign: 'center', color: c.inkSoft, marginHorizontal: SCREEN_LAYOUT.gutter, marginVertical: 28 },
-    reviewInputContainer: { marginHorizontal: SCREEN_LAYOUT.gutter, marginTop: 24, marginBottom: 40, borderTopWidth: 2, borderTopColor: c.text, paddingTop: 20, backgroundColor: c.background },
+    reviewInputContainer: { marginHorizontal: SCREEN_LAYOUT.gutter, marginTop: 24, marginBottom: 40, borderTopWidth: 1, borderTopColor: c.line, paddingTop: 20, backgroundColor: c.background },
     editingBanner: { flexDirection: 'row', justifyContent: 'space-between', borderWidth: 1, borderColor: c.line, paddingVertical: 10, paddingHorizontal: 14, marginBottom: 12, backgroundColor: c.surface2, alignItems: 'center', gap: Spacing.xs, flexWrap: 'wrap' },
     editingBannerText: { ...Typography.label, color: c.inkSoft },
     reviewInput: { padding: 12, textAlignVertical: 'top', backgroundColor: c.background, fontFamily: 'NotoSerifKR-Regular', color: c.text, minHeight: 112, maxHeight: 180, fontSize: Typography.input.fontSize, lineHeight: Typography.input.lineHeight, borderRadius: UI.controlRadius },
