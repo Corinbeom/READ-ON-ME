@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import { isAxiosError } from 'axios';
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, Switch, Text, View } from 'react-native';
+import { ActivityIndicator, Linking, Platform, Switch, Text, View } from 'react-native';
 import AppButton from '@/components/ui/AppButton';
 import { getLibraryAvailabilityStyles } from '@/components/styles/LibraryAvailability.styles';
 import { Colors } from '@/constants/Colors';
@@ -9,13 +9,17 @@ import { useColorScheme } from '@/hooks/useColorScheme';
 import { libraryLookupApi, libraryWatchApi } from '@/src/services/api';
 import { enableWebPush } from '@/src/services/webPush';
 import {
-  asOfLabel, availabilityStatus, naruAttribution, shortLibraryName, type LibraryAvailability,
+  asOfLabel, availabilityStatus, beforeVisitNote, naruAttribution, safeHomepage, shortLibraryName, telHref, visitHours,
+  type LibraryAvailability, type LibraryDetail,
 } from '@/src/utils/libraryAvailability';
 import { watchNoticeText } from '@/src/utils/webPushSupport';
 
 /** 책 상세의 "내 도서관" 칸. 상태를 색 배지로 먼저 보여주고, 도서관을 고르지 않았으면 설정으로 안내한다. */
-export default function LibraryAvailabilityLine({ isbn, libraryCode, bookId }: {
-  isbn: string; libraryCode?: string | null; bookId?: number | null;
+// 상세 화면을 오갈 때마다 같은 도서관 정보를 다시 묻지 않는다.
+const detailCache = new Map<string, LibraryDetail>();
+
+export default function LibraryAvailabilityLine({ isbn, libraryCode, bookId, title }: {
+  isbn: string; libraryCode?: string | null; bookId?: number | null; title?: string | null;
 }) {
   const scheme = useColorScheme() ?? 'light';
   const styles = getLibraryAvailabilityStyles(scheme);
@@ -25,6 +29,24 @@ export default function LibraryAvailabilityLine({ isbn, libraryCode, bookId }: {
   const [watching, setWatching] = useState<boolean | null>(null);
   const [watchBusy, setWatchBusy] = useState(false);
   const [watchNote, setWatchNote] = useState('');
+  const [detail, setDetail] = useState<LibraryDetail | null>(null);
+  const [copyNote, setCopyNote] = useState('');
+
+  useEffect(() => {
+    if (!libraryCode) return;
+    const cached = detailCache.get(libraryCode);
+    setDetail(cached ?? null);
+    if (cached) return;
+    const controller = new AbortController();
+    libraryLookupApi.mine(controller.signal)
+      .then(({ data }) => {
+        if (controller.signal.aborted || data.data.libCode !== libraryCode) return;
+        detailCache.set(libraryCode, data.data);
+        setDetail(data.data);
+      })
+      .catch(() => {});
+    return () => controller.abort();
+  }, [libraryCode]);
 
   useEffect(() => {
     if (!libraryCode || !bookId) return;
@@ -86,7 +108,24 @@ export default function LibraryAvailabilityLine({ isbn, libraryCode, bookId }: {
     }
   };
 
+  const openHomepage = async (url: string) => {
+    setCopyNote('');
+    if (Platform.OS === 'web' && title && typeof navigator !== 'undefined' && navigator.clipboard) {
+      try {
+        await navigator.clipboard.writeText(title);
+        setCopyNote(`책 제목을 복사했어요. 도서관 홈페이지 검색창에 붙여 넣어 보세요.`);
+      } catch {
+        // 복사를 못 해도 홈페이지는 연다.
+      }
+    }
+    void Linking.openURL(url);
+  };
+
   const status = result ? availabilityStatus(result) : null;
+  const homepage = safeHomepage(detail?.homepage);
+  const tel = telHref(detail?.tel);
+  const hours = visitHours(detail);
+  const visitNote = result && result.status === 'OK' ? beforeVisitNote(result) : null;
   const showWatch = !!bookId && watching !== null && (watching || status?.tone === 'onLoan');
   const badge = status ? { available: styles.badgeAvailable, onLoan: styles.badgeOnLoan, notHeld: styles.badgeMuted, unknown: styles.badgeMuted }[status.tone] : null;
   const ink = status ? { available: styles.inkAvailable, onLoan: styles.inkOnLoan, notHeld: styles.inkMuted, unknown: styles.inkMuted }[status.tone] : null;
@@ -106,6 +145,21 @@ export default function LibraryAvailabilityLine({ isbn, libraryCode, bookId }: {
             {shortLibraryName(result.libName)}{result.status === 'OK' ? ` · ${asOfLabel(result.asOf)}` : ''}
           </Text>
           {status.detail ? <Text style={styles.hint}>{status.detail}</Text> : null}
+          {visitNote ? (
+            <View style={styles.visit} testID="library-before-visit">
+              <Text style={styles.visitTitle}>가기 전에 확인해 보세요</Text>
+              <Text style={styles.hint}>{visitNote}</Text>
+              {homepage || tel ? (
+                <View style={styles.visitActions}>
+                  {homepage ? <AppButton title="홈페이지에서 확인" compact variant="secondary"
+                    accessibilityHint="도서관 홈페이지를 열고 책 제목을 복사해요" onPress={() => void openHomepage(homepage)} /> : null}
+                  {tel ? <AppButton title={`전화 ${detail?.tel}`} compact variant="ghost" onPress={() => void Linking.openURL(tel)} /> : null}
+                </View>
+              ) : null}
+              {copyNote ? <Text role="status" style={styles.hint}>{copyNote}</Text> : null}
+              {hours ? <Text style={styles.hours}>{hours}</Text> : null}
+            </View>
+          ) : null}
         </>
       ) : failed ? (
         <View style={[styles.badge, styles.badgeMuted]} role="status">

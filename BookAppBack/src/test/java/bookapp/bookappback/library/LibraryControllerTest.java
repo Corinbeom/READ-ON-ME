@@ -92,6 +92,78 @@ class LibraryControllerTest {
     }
 
     @Test
+    void myLibraryDetailGivesWaysToCheckBeforeGoing() throws Exception {
+        String auth = signIn();
+        mvc.perform(get("/api/users/me/library").header("Authorization", auth))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.code").value("LIBRARY_NOT_SET"));
+        mvc.perform(put("/api/users/me/library").header("Authorization", auth).contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"libCode\":\"111020\",\"libName\":\"정독도서관\"}"))
+                .andExpect(status().isOk());
+
+        var pending = mvc.perform(get("/api/users/me/library").header("Authorization", auth))
+                .andExpect(request().asyncStarted()).andReturn();
+        mvc.perform(asyncDispatch(pending))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.libName").value("정독도서관"))
+                .andExpect(jsonPath("$.data.tel").value("02-2011-5799"))
+                .andExpect(jsonPath("$.data.homepage").value("http://jeongdok.sen.go.kr"))
+                .andExpect(jsonPath("$.data.operatingTime").value("평일 07:00~22:00"))
+                .andExpect(jsonPath("$.data.closed").value("매월 첫째·셋째 수요일"));
+        org.junit.jupiter.api.Assertions.assertTrue(NARU.lastQuery.contains("libCode=111020"));
+    }
+
+    @Test
+    void batchAnswersEveryBookInRequestOrderOnceALibraryIsSet() throws Exception {
+        String auth = signIn();
+        String body = "{\"isbns\":[\"9788936434267\",\"9791161571188\",\"9788936434267\"]}";
+        mvc.perform(post("/api/library-availability/batch").header("Authorization", auth)
+                        .contentType(MediaType.APPLICATION_JSON).content(body))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.code").value("LIBRARY_NOT_SET"));
+
+        mvc.perform(put("/api/users/me/library").header("Authorization", auth).contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"libCode\":\"111020\",\"libName\":\"정독도서관\"}"))
+                .andExpect(status().isOk());
+        NARU.existBody.put("9791161571188", "{\"response\":{\"result\":{\"hasBook\":\"Y\",\"loanAvailable\":\"N\"}}}");
+        try {
+            var pending = mvc.perform(post("/api/library-availability/batch").header("Authorization", auth)
+                            .contentType(MediaType.APPLICATION_JSON).content(body))
+                    .andExpect(request().asyncStarted()).andReturn();
+            mvc.perform(asyncDispatch(pending))
+                    .andExpect(status().isOk())
+                    .andExpect(jsonPath("$.data.length()").value(2))
+                    .andExpect(jsonPath("$.data['9788936434267'].loanAvailable").value(true))
+                    .andExpect(jsonPath("$.data['9791161571188'].hasBook").value(true))
+                    .andExpect(jsonPath("$.data['9791161571188'].loanAvailable").value(false))
+                    .andExpect(jsonPath("$.data['9791161571188'].libName").value("정독도서관"));
+        } finally {
+            NARU.existBody.remove("9791161571188");
+        }
+    }
+
+    @Test
+    void batchRejectsBadIsbnsAndOversizedListsWithoutCallingNaru() throws Exception {
+        String auth = signIn();
+        int before = NARU.existCalls.get();
+
+        mvc.perform(post("/api/library-availability/batch").header("Authorization", auth)
+                        .contentType(MediaType.APPLICATION_JSON).content("{\"isbns\":[\"9788936434267\",\"12345\"]}"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value("INVALID_ISBN"));
+        String tooMany = mapper.writeValueAsString(Map.of("isbns",
+                java.util.stream.IntStream.range(0, 51).mapToObj(i -> String.format("97889364%05d", i)).toList()));
+        mvc.perform(post("/api/library-availability/batch").header("Authorization", auth)
+                        .contentType(MediaType.APPLICATION_JSON).content(tooMany))
+                .andExpect(status().isBadRequest());
+        mvc.perform(post("/api/library-availability/batch").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"isbns\":[\"9788936434267\"]}"))
+                .andExpect(status().isForbidden());
+
+        org.junit.jupiter.api.Assertions.assertEquals(before, NARU.existCalls.get());
+    }
+
+    @Test
     void badInputIsRejectedWithoutCallingNaru() throws Exception {
         String auth = signIn();
         int before = NARU.existCalls.get() + NARU.listCalls.get();

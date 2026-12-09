@@ -143,7 +143,7 @@ class LibraryWatchSchedulerTest {
         assertEquals(1, becameAvailable.pushesOk());
         var payload = new ObjectMapper().readTree(pushed.get(0));
         assertEquals("/book/" + ISBN + "?nid=" + payload.path("nid").asLong(), payload.path("url").asText());
-        assertTrue(payload.path("body").asText().contains("『소년이 온다』 지금 정독도서관에서 빌릴 수 있어요"));
+        assertTrue(payload.path("body").asText().matches("『소년이 온다』 \\d+월 \\d+일 기준 정독도서관에서 대출 가능해요"));
 
         runDay(AVAILABLE);
         assertEquals(1, alerts());

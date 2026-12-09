@@ -1,5 +1,6 @@
 package bookapp.bookappback.library.service;
 
+import bookapp.bookappback.library.dto.LibraryDetail;
 import bookapp.bookappback.library.dto.LibraryInfo;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -44,6 +45,43 @@ public class NaruLibraryClient {
     public Mono<List<LibraryInfo>> libraries(String region) {
         return get("/api/libSrch", uri -> uri.queryParam("region", region).queryParam("pageSize", 1000))
                 .map(this::parseLibraries);
+    }
+
+    /** 도서관 한 곳의 연락처·운영 정보. 정보나루가 모르는 코드면 빈 Mono. */
+    public Mono<LibraryDetail> library(String libCode) {
+        return get("/api/libSrch", uri -> uri.queryParam("libCode", libCode))
+                .flatMap(response -> Mono.justOrEmpty(parseDetail(response, libCode)));
+    }
+
+    static LibraryDetail parseDetail(JsonNode response, String libCode) {
+        for (JsonNode wrapper : response.path("libs")) {
+            JsonNode lib = wrapper.has("lib") ? wrapper.path("lib") : wrapper;
+            if (!libCode.equals(lib.path("libCode").asText("").trim())) continue;
+            return new LibraryDetail(libCode, lib.path("libName").asText("").trim(), text(lib, "tel"),
+                    homepage(lib.path("homepage").asText("")), text(lib, "operatingTime"), text(lib, "closed"));
+        }
+        return null;
+    }
+
+    private static String text(JsonNode lib, String field) {
+        String value = lib.path(field).asText("").trim();
+        return value.isEmpty() ? null : value.length() > 200 ? value.substring(0, 200) : value;
+    }
+
+    /** 화면에서 그대로 여는 주소라 http(s)만 남긴다. 정보나루에는 스킴 없는 주소도 섞여 있다. */
+    static String homepage(String raw) {
+        String value = raw == null ? "" : raw.trim();
+        if (value.isEmpty() || value.length() > 300 || value.chars().anyMatch(Character::isWhitespace)) return null;
+        if (!value.matches("(?i)https?://.*")) {
+            if (value.contains(":")) return null;
+            value = "http://" + value;
+        }
+        try {
+            var uri = java.net.URI.create(value);
+            return uri.getHost() != null && uri.getHost().contains(".") && uri.getUserInfo() == null ? value : null;
+        } catch (IllegalArgumentException failure) {
+            return null;
+        }
     }
 
     public Mono<Holding> holding(String libCode, String isbn13) {

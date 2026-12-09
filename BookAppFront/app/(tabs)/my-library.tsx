@@ -26,6 +26,9 @@ import type { Review } from '@/src/types/review';
 import { ReadingStatus } from '@/src/types/readingStatus';
 import { rememberShelfStatus } from '@/src/store/libraryStatusSlice';
 import { libraryWatchApi } from '@/src/services/api';
+import { useToReadAvailability } from '@/hooks/useToReadAvailability';
+import { getIsbn13 } from '@/src/utils/bookUtils';
+import { availabilityAsOf, availabilitySummary, availableCount, availableFirst } from '@/src/utils/libraryAvailability';
 
 const emptyLibrary: UserLibrary = { toReadBooks: [], readingBooks: [], completedBooks: [] };
 type LibraryList = { title: string; status?: ReadingStatus };
@@ -44,6 +47,12 @@ export default function MyLibraryScreen() {
   const [list, setList] = useState<LibraryList | null>(null);
   const [managedBook, setManagedBook] = useState<ManagedBook | null>(null);
   const [watchedIds, setWatchedIds] = useState<ReadonlySet<number>>(new Set());
+  const [onlyAvailable, setOnlyAvailable] = useState(false);
+  const availability = useToReadAvailability(isAuthenticated, user?.library_code, userLibrary.toReadBooks);
+  const toReadBooks = availableFirst(userLibrary.toReadBooks, getIsbn13, availability);
+  const toReadAvailable = availableCount(toReadBooks, getIsbn13, availability);
+  const toReadNote = !user?.library_code ? '내 도서관을 정하면 대출 가능한 책을 보여드려요'
+    : availabilitySummary(toReadAvailable, availability);
 
   useFocusEffect(useCallback(() => {
     if (!isAuthenticated || !user?.library_code) {
@@ -71,7 +80,7 @@ export default function MyLibraryScreen() {
     { text: '취소', style: 'cancel' },
     { text: '로그아웃', style: 'destructive', onPress: () => { void dispatch(signOut()); router.replace('/(tabs)'); } },
   ]);
-  const openBookListModal = (title: string, status: ReadingStatus) => setList({ title, status });
+  const openBookListModal = (title: string, status: ReadingStatus) => { setOnlyAvailable(false); setList({ title, status }); };
   const openReviewListModal = () => setList({ title: '내가 쓴 리뷰' });
   const closeModal = () => { if (editing) setManagedBook(null); else setList(null); };
   const manage = (book: BookDto, status: ReadingStatus) => {
@@ -84,6 +93,7 @@ export default function MyLibraryScreen() {
   const renderBookItem = ({ item }: { item: BookDto }) => (
     <View style={styles.bookItemContainer}>
       <LibraryBookCard book={item} onPress={() => setList(null)}
+        availability={list?.status === ReadingStatus.TO_READ ? availability[getIsbn13(item)] : undefined}
         onManage={list?.status ? () => manage(item, list.status!) : undefined} />
     </View>
   );
@@ -100,10 +110,14 @@ export default function MyLibraryScreen() {
   );
   const statItems = [
     { label: '읽는 중', title: '읽는 중', status: ReadingStatus.READING, books: userLibrary.readingBooks },
-    { label: '읽고 싶어요', title: '읽고 싶은 책', status: ReadingStatus.TO_READ, books: userLibrary.toReadBooks },
+    { label: '읽고 싶어요', title: '읽고 싶은 책', status: ReadingStatus.TO_READ, books: toReadBooks },
     { label: '완독', title: '완독한 책', status: ReadingStatus.COMPLETED, books: userLibrary.completedBooks },
   ];
-  const modalBooks = statItems.find(item => item.status === list?.status)?.books ?? [];
+  const listBooks = statItems.find(item => item.status === list?.status)?.books ?? [];
+  const canFilterAvailable = list?.status === ReadingStatus.TO_READ && toReadAvailable > 0;
+  const modalBooks = canFilterAvailable && onlyAvailable
+    ? listBooks.filter(book => availability[getIsbn13(book)]?.loanAvailable === true && availability[getIsbn13(book)]?.status === 'OK')
+    : listBooks;
   const modalTitle = editing ? '책 관리' : list?.title;
   const retryNotice = (message: string) => (
     <View style={styles.retryNotice}>
@@ -152,7 +166,10 @@ export default function MyLibraryScreen() {
                 {statItems.map(item => (
                   <LibraryShelf key={item.status} title={item.title} books={item.books} watchedIds={watchedIds}
                     onShowAll={() => openBookListModal(item.title, item.status)} onManage={book => manage(book, item.status)}
-                    onImport={item.status === ReadingStatus.TO_READ ? openLibraryImport : undefined} />
+                    onImport={item.status === ReadingStatus.TO_READ ? openLibraryImport : undefined}
+                    availability={item.status === ReadingStatus.TO_READ ? availability : undefined}
+                    note={item.status === ReadingStatus.TO_READ ? toReadNote : undefined}
+                    onNote={item.status === ReadingStatus.TO_READ && !user?.library_code ? () => router.push('/settings/library') : undefined} />
                 ))}
                 <LibraryDiscovery compact />
               </>
@@ -241,8 +258,18 @@ export default function MyLibraryScreen() {
                   ItemSeparatorComponent={() => <View style={styles.sectionDivider} />} contentContainerStyle={styles.modalReviewListContent} />
               ) : <Text style={styles.emptySectionText}>작성한 리뷰가 없습니다.</Text>
                 : modalBooks.length ? (
+                  <>
+                  {canFilterAvailable ? (
+                    <View style={styles.modalFilterRow}>
+                      <AppButton title={`대출 가능한 책만 (${toReadAvailable})`} compact
+                        variant={onlyAvailable ? 'primary' : 'secondary'} accessibilityState={{ selected: onlyAvailable }}
+                        onPress={() => setOnlyAvailable(value => !value)} />
+                      <Text style={styles.modalFilterNote}>{availabilityAsOf(availability)} · 그 뒤에 바뀌었을 수 있어요</Text>
+                    </View>
+                  ) : null}
                   <FlatList data={modalBooks} renderItem={renderBookItem} keyExtractor={(item) => String(item.id)}
                     contentContainerStyle={styles.modalBookListContent} numColumns={2} />
+                  </>
                 ) : <Text style={styles.emptySectionText}>등록된 책이 없습니다.</Text>}
             </View>
           </View>

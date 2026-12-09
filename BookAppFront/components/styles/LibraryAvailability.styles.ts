@@ -27,6 +27,10 @@ export function getLibraryAvailabilityStyles(theme: 'light' | 'dark') {
     watchText: { flex: 1, gap: 2 },
     watchLabel: { ...Typography.label, color: c.text },
     attribution: { ...Typography.caption, color: c.inkFaint },
+    visit: { marginTop: Spacing.xs, padding: Spacing.sm, gap: Spacing.xxs, borderRadius: UI.controlRadius, backgroundColor: c.surface2 },
+    visitTitle: { ...Typography.compactLabel, color: c.text },
+    visitActions: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: Spacing.xs, marginTop: Spacing.xxs },
+    hours: { ...Typography.caption, color: c.inkSoft, marginTop: Spacing.xxs },
   });
 }
 

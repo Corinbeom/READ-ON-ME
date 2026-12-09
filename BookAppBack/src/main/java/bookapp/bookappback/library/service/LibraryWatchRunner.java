@@ -50,7 +50,7 @@ public class LibraryWatchRunner {
             boolean available = Boolean.TRUE.equals(result.hasBook()) && Boolean.TRUE.equals(result.loanAvailable());
             if (watch.record(available, today, now)) {
                 var notification = notifications.notifyLibraryAvailable(user, watch.getBook(), displayTitle(watch.getBook()),
-                        shortName(user.getLibraryName()));
+                        shortName(user.getLibraryName()), LocalDate.parse(result.asOf()));
                 pending.add(new Pending(user.getId(), notification.getId(), "대출 가능해졌어요", notification.getMessage(),
                         "/book/" + watch.getBook().getIsbn13() + "?nid=" + notification.getId()));
             }

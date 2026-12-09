@@ -9,7 +9,7 @@ const source = readFileSync(path.join(__dirname, '../src/utils/libraryAvailabili
 const { outputText } = ts.transpileModule(source, {
   compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
 });
-const context = { exports: {} };
+const context = { exports: {}, URL };
 vm.runInNewContext(outputText, context);
 const { districtOf, libraryDistricts, filterLibraries, asOfLabel, availabilityStatus, shortLibraryName, libraryRegions } = context.exports;
 
@@ -58,4 +58,46 @@ test('all seventeen Naru region codes are offered once', () => {
   const codes = libraryRegions.map(region => region.code);
   assert.equal(new Set(codes).size, 17);
   assert.ok(codes.includes('11') && codes.includes('39'));
+});
+
+test('the to-read shelf puts books you can borrow now first and keeps the rest in order', () => {
+  const { availableFirst, availableCount, shelfAvailability, availabilitySummary } = context.exports;
+  const base = { libName: '화성시립남양도서관', asOf: '2026-12-08', status: 'OK' };
+  const byIsbn = {
+    a: { ...base, hasBook: true, loanAvailable: false },
+    b: { ...base, hasBook: true, loanAvailable: true },
+    c: { ...base, hasBook: false, loanAvailable: false },
+    d: { ...base, hasBook: null, loanAvailable: null, status: 'UNKNOWN' },
+    e: { ...base, hasBook: true, loanAvailable: true },
+  };
+  const books = ['d', 'a', 'x', 'c', 'b', 'e'];
+  assert.deepEqual([...availableFirst(books, isbn => isbn, byIsbn)], ['b', 'e', 'a', 'c', 'd', 'x']);
+  assert.equal(availableCount(books, isbn => isbn, byIsbn), 2);
+  assert.equal(shelfAvailability(byIsbn.b).label, '대출 가능');
+  assert.equal(shelfAvailability(byIsbn.a).label, '대출 중');
+  assert.equal(shelfAvailability(byIsbn.c).label, '도서관에 없음');
+  assert.equal(shelfAvailability(byIsbn.d), null);
+  assert.equal(shelfAvailability(undefined), null);
+  assert.equal(availabilitySummary(2, byIsbn), '12월 8일 기준 화성시립남양도서관에서 2권 대출 가능');
+  assert.equal(availabilitySummary(0, { a: byIsbn.a }), '12월 8일 기준 화성시립남양도서관에서 대출 가능한 책이 없어요');
+  assert.equal(availabilitySummary(0, { d: byIsbn.d }), null);
+  assert.equal(availabilitySummary(0, {}), null);
+  assert.equal(context.exports.availabilityAsOf(byIsbn), '12월 8일 기준');
+  assert.equal(context.exports.availabilityAsOf({ d: byIsbn.d }), null);
+});
+
+test('the before-visit box only links web addresses and names the date it is based on', () => {
+  const { safeHomepage, visitHours, telHref, beforeVisitNote } = context.exports;
+  assert.equal(safeHomepage('http://jeongdok.sen.go.kr'), 'http://jeongdok.sen.go.kr/');
+  assert.equal(safeHomepage('javascript:alert(1)'), null);
+  assert.equal(safeHomepage(null), null);
+  assert.equal(visitHours({ operatingTime: '평일 09:00~22:00', closed: '매주 월요일' }), '운영 평일 09:00~22:00 · 휴관 매주 월요일');
+  assert.equal(visitHours({ operatingTime: null, closed: '매주 월요일' }), '휴관 매주 월요일');
+  assert.equal(visitHours({ operatingTime: null, closed: null }), null);
+  assert.equal(telHref('031-8059-2600'), 'tel:03180592600');
+  assert.equal(telHref('없음'), null);
+  const base = { libName: '화성시립남양도서관', asOf: '2026-12-08', status: 'OK' };
+  assert.equal(beforeVisitNote({ ...base, hasBook: true, loanAvailable: true }), '12월 8일 마감 뒤에 다른 사람이 빌렸을 수 있어요.');
+  assert.equal(beforeVisitNote({ ...base, hasBook: true, loanAvailable: false }), '12월 8일 마감 뒤에 반납됐을 수 있어요.');
+  assert.equal(beforeVisitNote({ ...base, hasBook: false, loanAvailable: false }), null);
 });

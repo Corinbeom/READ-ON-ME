@@ -24,6 +24,7 @@ import java.time.Duration;
  * - /api/books/search, /api/books/reading-keyword-picks, /api/books/daily-choices : 각각 분당 60회
  * - POST /api/ai/search, /api/ai/jobs : 사용자별 분당 20회 (조회 폴링 제외)
  * - POST /api/library/import/preview, /commit : 사용자별 분당 10회 (둘이 한도를 공유)
+ * - POST /api/library-availability/batch : 사용자별 분당 10회 (요청마다 최대 50권)
  *
  * Redis 키: "rate:{endpoint}:{subject}" — TTL 1분
  * INCR은 원자적 연산이므로 다중 인스턴스 환경에서도 안전.
@@ -44,6 +45,7 @@ public class RateLimitFilter extends OncePerRequestFilter {
     private static final long LIBRARY_IMPORT_LIMIT = 10;
     private static final long LIBRARY_AVAILABILITY_LIMIT = 60;
     private static final long LIBRARY_LIST_LIMIT = 30;
+    private static final long LIBRARY_AVAILABILITY_BATCH_LIMIT = 10;
 
     @Override
     protected void doFilterInternal(
@@ -84,6 +86,12 @@ public class RateLimitFilter extends OncePerRequestFilter {
             if (auth != null && auth.getPrincipal() instanceof UserDetailsImpl &&
                     !consumeOrRespond(request, response, availabilityLookup ? "library-availability" : "library-list",
                             availabilityLookup ? LIBRARY_AVAILABILITY_LIMIT : LIBRARY_LIST_LIMIT)) {
+                return;
+            }
+        } else if ("POST".equals(request.getMethod()) && path.equals("/api/library-availability/batch")) {
+            var auth = SecurityContextHolder.getContext().getAuthentication();
+            if (auth != null && auth.getPrincipal() instanceof UserDetailsImpl &&
+                    !consumeOrRespond(request, response, "library-availability-batch", LIBRARY_AVAILABILITY_BATCH_LIMIT)) {
                 return;
             }
         } else if ("POST".equals(request.getMethod()) &&
