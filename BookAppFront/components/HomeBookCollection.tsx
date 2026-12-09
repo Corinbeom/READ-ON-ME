@@ -86,7 +86,7 @@ export default function HomeBookCollection() {
           <AppButton title="이 책 자세히 보기 →" variant="ghost" compact style={styles.detailAction}
             accessibilityLabel={`${selected.title} 상세 보기`} />
         </Link>
-        <AppButton title="이 주제로 갈피에게 물어보기 →" style={styles.primaryAction}
+        <AppButton title="이 주제로 갈피에게 물어보기 →" variant="secondary" style={styles.primaryAction}
           accessibilityHint="갈피 검색에서 질문을 편집할 수 있어요."
           onPress={() => router.push(aiSearchHref(selected.prompt))} />
       </> : <>
