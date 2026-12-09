@@ -38,7 +38,7 @@ export default function MainTabBar({ state, navigation, insets }: BottomTabBarPr
                 // Anchors activate with Enter; role=tab also needs Space activation.
                 if (event.key === ' ') { event.preventDefault(); event.currentTarget.click(); }
               } } : {})}
-              onFocus={() => setFocusedKey(route.key)} onBlur={() => setFocusedKey(null)}
+              onFocus={(event) => setFocusedKey(Platform.OS !== 'web' || (event?.target as unknown as HTMLElement | undefined)?.matches?.(':focus-visible') ? route.key : null)} onBlur={() => setFocusedKey(null)}
               onPress={() => {
                 const event = navigation.emit({ type: 'tabPress', target: route.key, canPreventDefault: true });
                 if (!selected && !event.defaultPrevented) navigation.navigate(route.name, route.params);
