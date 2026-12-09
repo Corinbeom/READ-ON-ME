@@ -8,6 +8,7 @@ import { useColorScheme } from '@/hooks/useColorScheme';
 import { bookApi, type DailyBookChoice } from '@/src/services/api';
 import { aiSearchHref } from '@/src/utils/aiSearchEntry';
 import { readBookAttribution } from '@/src/utils/bookAttribution';
+import { displayAuthors, displayBookTitle } from '@/src/utils/bookDisplay';
 import { untilNextKoreanDay } from '@/src/utils/koreanDay';
 import { getHomeBookCollectionStyles } from './styles/HomeBookCollection.styles';
 
@@ -44,7 +45,7 @@ export default function HomeBookCollection() {
       try {
         const { data } = await bookApi.getDailyChoices(signal);
         if (!Array.isArray(data)) throw new Error('Invalid daily choices');
-        if (!signal.aborted) setState({ status: 'ready', books: data });
+        if (!signal.aborted) setState({ status: 'ready', books: data.map(book => ({ ...book, title: displayBookTitle(book.title), authors: displayAuthors(book.authors) })) });
       } catch {
         if (!signal.aborted) setState({ status: 'error' });
       }

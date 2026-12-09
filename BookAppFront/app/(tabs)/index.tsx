@@ -138,7 +138,11 @@ export default function HomeScreen() {
         </View>
         {popular.books[0]?.loanRanking && (
           <Text style={styles.birthYearHint}>
-            {popular.books[0].loanRanking.source} · {popular.books[0].loanRanking.date} 기준 · {popular.books[0].loanRanking.ageGroup ? `${popular.books[0].loanRanking.ageGroup}대` : '전체 연령'}
+            {[
+              popular.books[0].loanRanking.source,
+              popular.books[0].loanRanking.date && `${popular.books[0].loanRanking.date} 기준`,
+              popular.books[0].loanRanking.ageGroup ? `${popular.books[0].loanRanking.ageGroup}대` : '전체 연령',
+            ].filter(Boolean).join(' · ')}
           </Text>
         )}
         {isAuthenticated && !user?.birth_year && (

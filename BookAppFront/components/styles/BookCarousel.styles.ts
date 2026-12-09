@@ -13,7 +13,7 @@ export const getBookCarouselStyles = (colorScheme: 'light' | 'dark') => {
     listContentContainer: { paddingHorizontal: SCREEN_LAYOUT.gutter, paddingBottom: 8, gap: 16 },
     bookItem: { width: 120 },
     bookThumbnail: { width: 110, height: 158, borderRadius: 0, backgroundColor: c.surface2, marginBottom: 8 },
-    bookTitle: { ...Typography.label, color: c.text, width: 110, fontFamily: 'NotoSerifKR-Regular', minHeight: 40 },
+    bookTitle: { ...Typography.label, color: c.text, width: 110, fontFamily: 'NotoSerifKR-Regular' },
     bookAuthor: { ...Typography.caption, color: c.inkSoft, width: 110, marginTop: 4, letterSpacing: 0.1, textTransform: 'uppercase' },
     refreshText: { ...Typography.caption, color: c.inkSoft, paddingHorizontal: SCREEN_LAYOUT.gutter, paddingVertical: 8, flexShrink: 1 },
     retryRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingRight: SCREEN_LAYOUT.gutter },
