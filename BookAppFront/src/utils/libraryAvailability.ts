@@ -61,8 +61,8 @@ export function availabilityStatus(result: LibraryAvailability): { tone: Availab
   }
   if (!result.hasBook) return { tone: 'notHeld', label: '이 도서관엔 없어요', detail: null };
   return result.loanAvailable
-    ? { tone: 'available', label: '바로 빌릴 수 있어요', detail: null }
-    : { tone: 'onLoan', label: '지금은 대출 중이에요', detail: '소장하고 있어서 반납되면 빌릴 수 있어요.' };
+    ? { tone: 'available', label: '대출 가능해요', detail: null }
+    : { tone: 'onLoan', label: '대출 중이에요', detail: '소장하고 있어서 반납되면 빌릴 수 있어요.' };
 }
 
 export type AvailabilityByIsbn = Readonly<Record<string, LibraryAvailability>>;
@@ -72,12 +72,12 @@ export function shelfAvailability(result: LibraryAvailability | undefined): { to
   if (!result) return null;
   const { tone } = availabilityStatus(result);
   if (tone === 'unknown') return null;
-  return { tone, label: tone === 'available' ? '바로 대출 가능' : tone === 'onLoan' ? '대출 중' : '도서관에 없음' };
+  return { tone, label: tone === 'available' ? '대출 가능' : tone === 'onLoan' ? '대출 중' : '도서관에 없음' };
 }
 
 const toneOrder: Record<AvailabilityTone, number> = { available: 0, onLoan: 1, notHeld: 2, unknown: 3 };
 
-/** 바로 빌릴 수 있는 책을 앞으로. 같은 상태끼리는 원래 순서를 지킨다. */
+/** 대출 가능한 책을 앞으로. 같은 상태끼리는 원래 순서를 지킨다. */
 export function availableFirst<T>(books: readonly T[], isbnOf: (book: T) => string | null | undefined, byIsbn: AvailabilityByIsbn): T[] {
   const rank = (book: T) => {
     const result = byIsbn[isbnOf(book) ?? ''];
@@ -95,11 +95,17 @@ export function availableCount<T>(books: readonly T[], isbnOf: (book: T) => stri
   }).length;
 }
 
-/** "화성시립남양도서관에서 지금 2권 빌릴 수 있어요 · 12월 8일 기준" */
+/** "12월 8일 기준 화성시립남양도서관에서 2권 대출 가능" — 정보나루 대출 상태는 전날 마감 기준이다. */
 export function availabilitySummary(count: number, byIsbn: AvailabilityByIsbn): string | null {
   const known = Object.values(byIsbn).find(result => result.status === 'OK');
   if (!known) return null;
   const library = shortLibraryName(known.libName);
-  const lead = count ? `${library}에서 지금 ${count}권 빌릴 수 있어요` : `${library}에서 지금 바로 빌릴 수 있는 책은 없어요`;
-  return `${lead} · ${asOfLabel(known.asOf)}`;
+  return count ? `${asOfLabel(known.asOf)} ${library}에서 ${count}권 대출 가능`
+    : `${asOfLabel(known.asOf)} ${library}에서 대출 가능한 책이 없어요`;
+}
+
+/** 목록 결과가 언제 기준인지. "12월 8일 기준" */
+export function availabilityAsOf(byIsbn: AvailabilityByIsbn): string | null {
+  const known = Object.values(byIsbn).find(result => result.status === 'OK');
+  return known ? asOfLabel(known.asOf) : null;
 }

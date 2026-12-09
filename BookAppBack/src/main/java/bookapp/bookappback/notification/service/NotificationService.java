@@ -145,8 +145,10 @@ public class NotificationService implements SmartLifecycle {
 
     /** '대출 가능' 알림을 알림함에 남긴다. 웹 푸시는 커밋 뒤 호출하는 쪽에서 보낸다. */
     @Transactional
-    public Notification notifyLibraryAvailable(User receiver, bookapp.bookappback.book.entity.Book book, String title, String libName) {
-        String message = "『" + title + "』 지금 " + libName + "에서 빌릴 수 있어요";
+    public Notification notifyLibraryAvailable(User receiver, bookapp.bookappback.book.entity.Book book, String title, String libName,
+                                               java.time.LocalDate asOf) {
+        // 정보나루 대출 상태는 전날 마감 기준이라 '지금'이라고 말하지 않고 날짜를 밝힌다.
+        String message = "『" + title + "』 " + asOf.getMonthValue() + "월 " + asOf.getDayOfMonth() + "일 기준 " + libName + "에서 대출 가능해요";
         if (message.length() > 255) {
             message = message.substring(0, 254) + "…";
         }

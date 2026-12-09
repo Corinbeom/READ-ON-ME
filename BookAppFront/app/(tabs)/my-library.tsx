@@ -28,7 +28,7 @@ import { rememberShelfStatus } from '@/src/store/libraryStatusSlice';
 import { libraryWatchApi } from '@/src/services/api';
 import { useToReadAvailability } from '@/hooks/useToReadAvailability';
 import { getIsbn13 } from '@/src/utils/bookUtils';
-import { availabilitySummary, availableCount, availableFirst } from '@/src/utils/libraryAvailability';
+import { availabilityAsOf, availabilitySummary, availableCount, availableFirst } from '@/src/utils/libraryAvailability';
 
 const emptyLibrary: UserLibrary = { toReadBooks: [], readingBooks: [], completedBooks: [] };
 type LibraryList = { title: string; status?: ReadingStatus };
@@ -51,7 +51,7 @@ export default function MyLibraryScreen() {
   const availability = useToReadAvailability(isAuthenticated, user?.library_code, userLibrary.toReadBooks);
   const toReadBooks = availableFirst(userLibrary.toReadBooks, getIsbn13, availability);
   const toReadAvailable = availableCount(toReadBooks, getIsbn13, availability);
-  const toReadNote = !user?.library_code ? '내 도서관을 정하면 지금 빌릴 수 있는 책을 보여드려요'
+  const toReadNote = !user?.library_code ? '내 도서관을 정하면 대출 가능한 책을 보여드려요'
     : availabilitySummary(toReadAvailable, availability);
 
   useFocusEffect(useCallback(() => {
@@ -261,9 +261,10 @@ export default function MyLibraryScreen() {
                   <>
                   {canFilterAvailable ? (
                     <View style={styles.modalFilterRow}>
-                      <AppButton title={`바로 빌릴 수 있는 책만 (${toReadAvailable})`} compact
+                      <AppButton title={`대출 가능한 책만 (${toReadAvailable})`} compact
                         variant={onlyAvailable ? 'primary' : 'secondary'} accessibilityState={{ selected: onlyAvailable }}
                         onPress={() => setOnlyAvailable(value => !value)} />
+                      <Text style={styles.modalFilterNote}>{availabilityAsOf(availability)} · 그 뒤에 바뀌었을 수 있어요</Text>
                     </View>
                   ) : null}
                   <FlatList data={modalBooks} renderItem={renderBookItem} keyExtractor={(item) => String(item.id)}
