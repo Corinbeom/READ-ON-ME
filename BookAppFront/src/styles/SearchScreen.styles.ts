@@ -33,6 +33,7 @@ export function getSearchScreenStyles(theme: 'light' | 'dark') {
     bookInfo: { flex: 1, marginLeft: Spacing.md },
     title: { ...Typography.bookTitle, color: c.text, marginBottom: Spacing.xxs },
     authors: { ...Typography.caption, color: c.inkSoft },
+    edition: { ...Typography.caption, color: c.inkSoft, marginTop: Spacing.xxs },
     chevron: { ...Typography.label, color: c.inkSoft, marginLeft: Spacing.xs },
     divider: { height: 1, backgroundColor: c.line, marginHorizontal: SCREEN_LAYOUT.gutter },
     refreshRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.xs, paddingHorizontal: SCREEN_LAYOUT.gutter, paddingTop: Spacing.lg, paddingBottom: Spacing.sm },
