@@ -6,6 +6,7 @@ import { Colors } from '@/constants/Colors';
 import { useColorScheme } from '@/hooks/useColorScheme';
 import { SCREEN_LAYOUT } from '@/src/styles/screenLayout';
 import { Spacing, Typography, UI } from '@/src/styles/designTokens';
+import { serifAccentFontStyle } from '@/src/utils/serifAccent';
 
 export default function TabScreen({ children, testID }: { children: ReactNode; testID: string }) {
   const colorScheme = useColorScheme() ?? 'light';
@@ -24,7 +25,7 @@ export function TabHeader({ title, children }: { title: string; children?: React
   const colorScheme = useColorScheme() ?? 'light';
   return (
     <View testID="tab-header" style={styles.header}>
-      <Text style={[styles.title, { color: Colors[colorScheme].text }]}>{title}</Text>
+      <Text style={[styles.title, { color: Colors[colorScheme].text, fontStyle: serifAccentFontStyle(title, Platform.OS) }]}>{title}</Text>
       {children}
     </View>
   );
@@ -46,7 +47,6 @@ const styles = StyleSheet.create({
     flexShrink: 0,
     minHeight: UI.compactControlHeight,
     ...Typography.display,
-    fontStyle: Platform.OS === 'android' ? 'normal' : 'italic',
     letterSpacing: -0.5,
   },
 });

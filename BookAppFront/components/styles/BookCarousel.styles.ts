@@ -17,6 +17,6 @@ export const getBookCarouselStyles = (colorScheme: 'light' | 'dark') => {
     bookAuthor: { ...Typography.caption, color: c.inkSoft, width: 110, marginTop: 4, letterSpacing: 0.1, textTransform: 'uppercase' },
     refreshText: { ...Typography.caption, color: c.inkSoft, paddingHorizontal: SCREEN_LAYOUT.gutter, paddingVertical: 8, flexShrink: 1 },
     retryRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingRight: SCREEN_LAYOUT.gutter },
-    emptyText: { ...Typography.body, color: c.inkSoft, fontStyle: 'italic', paddingVertical: 16, paddingHorizontal: SCREEN_LAYOUT.gutter },
+    emptyText: { ...Typography.body, color: c.inkSoft, paddingVertical: 16, paddingHorizontal: SCREEN_LAYOUT.gutter },
   });
 };

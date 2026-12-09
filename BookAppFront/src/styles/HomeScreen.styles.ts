@@ -1,5 +1,5 @@
 import { Spacing, Typography, UI } from '@/src/styles/designTokens';
-import { StyleSheet, Platform } from 'react-native';
+import { StyleSheet } from 'react-native';
 import { Colors } from '@/constants/Colors';
 import { SCREEN_LAYOUT } from './screenLayout';
 
@@ -33,7 +33,7 @@ export const getHomeScreenStyles = (colorScheme: 'light' | 'dark') => {
     birthYearHint: { ...Typography.caption, paddingHorizontal: SCREEN_LAYOUT.gutter, paddingBottom: 12, color: c.inkSoft, letterSpacing: 0.1 },
     centeredView: { flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: 'rgba(0,0,0,0.6)', padding: SCREEN_LAYOUT.gutter },
     modalView: { backgroundColor: c.card, alignItems: 'center', borderWidth: 1, borderColor: c.line, width: '100%', maxWidth: SCREEN_LAYOUT.formMaxWidth, padding: Spacing.lg, borderRadius: UI.dialogRadius },
-    modalTitle: { ...Typography.section, marginBottom: 12, textAlign: 'center', color: c.text, fontStyle: Platform.OS === 'android' ? 'normal' : 'italic' },
+    modalTitle: { ...Typography.section, marginBottom: 12, textAlign: 'center', color: c.text },
     modalText: { ...Typography.body, marginBottom: 20, textAlign: 'center', color: c.inkSoft },
   });
 };
