@@ -49,6 +49,7 @@ export const getMyLibraryScreenStyles = (colorScheme: 'light' | 'dark') => {
     modalTitleRow: { flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: SCREEN_LAYOUT.gutter, paddingTop: 24, paddingBottom: 16, borderBottomWidth: 1, borderBottomColor: c.line, alignItems: 'center', gap: Spacing.sm },
     modalTitle: { ...Typography.section, color: c.text, letterSpacing: -0.3, flexShrink: 1 },
     modalBookListContent: { padding: 16 },
+    modalFilterRow: { flexDirection: 'row', paddingHorizontal: 16, paddingTop: 12 },
     modalReviewListContent: { paddingVertical: Spacing.xs },
     bookActions: { paddingHorizontal: SCREEN_LAYOUT.gutter, paddingVertical: Spacing.lg, gap: Spacing.sm },
     actionDescription: { ...Typography.body, color: c.inkSoft },

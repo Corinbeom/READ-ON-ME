@@ -59,3 +59,27 @@ test('all seventeen Naru region codes are offered once', () => {
   assert.equal(new Set(codes).size, 17);
   assert.ok(codes.includes('11') && codes.includes('39'));
 });
+
+test('the to-read shelf puts books you can borrow now first and keeps the rest in order', () => {
+  const { availableFirst, availableCount, shelfAvailability, availabilitySummary } = context.exports;
+  const base = { libName: '화성시립남양도서관', asOf: '2026-12-08', status: 'OK' };
+  const byIsbn = {
+    a: { ...base, hasBook: true, loanAvailable: false },
+    b: { ...base, hasBook: true, loanAvailable: true },
+    c: { ...base, hasBook: false, loanAvailable: false },
+    d: { ...base, hasBook: null, loanAvailable: null, status: 'UNKNOWN' },
+    e: { ...base, hasBook: true, loanAvailable: true },
+  };
+  const books = ['d', 'a', 'x', 'c', 'b', 'e'];
+  assert.deepEqual([...availableFirst(books, isbn => isbn, byIsbn)], ['b', 'e', 'a', 'c', 'd', 'x']);
+  assert.equal(availableCount(books, isbn => isbn, byIsbn), 2);
+  assert.equal(shelfAvailability(byIsbn.b).label, '바로 대출 가능');
+  assert.equal(shelfAvailability(byIsbn.a).label, '대출 중');
+  assert.equal(shelfAvailability(byIsbn.c).label, '도서관에 없음');
+  assert.equal(shelfAvailability(byIsbn.d), null);
+  assert.equal(shelfAvailability(undefined), null);
+  assert.equal(availabilitySummary(2, byIsbn), '화성시립남양도서관에서 지금 2권 빌릴 수 있어요 · 12월 8일 기준');
+  assert.equal(availabilitySummary(0, { a: byIsbn.a }), '화성시립남양도서관에서 지금 바로 빌릴 수 있는 책은 없어요 · 12월 8일 기준');
+  assert.equal(availabilitySummary(0, { d: byIsbn.d }), null);
+  assert.equal(availabilitySummary(0, {}), null);
+});

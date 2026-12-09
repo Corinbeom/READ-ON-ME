@@ -64,3 +64,42 @@ export function availabilityStatus(result: LibraryAvailability): { tone: Availab
     ? { tone: 'available', label: '바로 빌릴 수 있어요', detail: null }
     : { tone: 'onLoan', label: '지금은 대출 중이에요', detail: '소장하고 있어서 반납되면 빌릴 수 있어요.' };
 }
+
+export type AvailabilityByIsbn = Readonly<Record<string, LibraryAvailability>>;
+
+/** 서재 카드에 붙는 짧은 표시. 확인하지 못한 책에는 아무것도 붙이지 않는다. */
+export function shelfAvailability(result: LibraryAvailability | undefined): { tone: AvailabilityTone; label: string } | null {
+  if (!result) return null;
+  const { tone } = availabilityStatus(result);
+  if (tone === 'unknown') return null;
+  return { tone, label: tone === 'available' ? '바로 대출 가능' : tone === 'onLoan' ? '대출 중' : '도서관에 없음' };
+}
+
+const toneOrder: Record<AvailabilityTone, number> = { available: 0, onLoan: 1, notHeld: 2, unknown: 3 };
+
+/** 바로 빌릴 수 있는 책을 앞으로. 같은 상태끼리는 원래 순서를 지킨다. */
+export function availableFirst<T>(books: readonly T[], isbnOf: (book: T) => string | null | undefined, byIsbn: AvailabilityByIsbn): T[] {
+  const rank = (book: T) => {
+    const result = byIsbn[isbnOf(book) ?? ''];
+    return toneOrder[result ? availabilityStatus(result).tone : 'unknown'];
+  };
+  return books.map((book, index) => ({ book, index, rank: rank(book) }))
+    .sort((a, b) => a.rank - b.rank || a.index - b.index)
+    .map(entry => entry.book);
+}
+
+export function availableCount<T>(books: readonly T[], isbnOf: (book: T) => string | null | undefined, byIsbn: AvailabilityByIsbn): number {
+  return books.filter(book => {
+    const result = byIsbn[isbnOf(book) ?? ''];
+    return !!result && availabilityStatus(result).tone === 'available';
+  }).length;
+}
+
+/** "화성시립남양도서관에서 지금 2권 빌릴 수 있어요 · 12월 8일 기준" */
+export function availabilitySummary(count: number, byIsbn: AvailabilityByIsbn): string | null {
+  const known = Object.values(byIsbn).find(result => result.status === 'OK');
+  if (!known) return null;
+  const library = shortLibraryName(known.libName);
+  const lead = count ? `${library}에서 지금 ${count}권 빌릴 수 있어요` : `${library}에서 지금 바로 빌릴 수 있는 책은 없어요`;
+  return `${lead} · ${asOfLabel(known.asOf)}`;
+}

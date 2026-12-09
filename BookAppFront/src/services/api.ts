@@ -478,6 +478,8 @@ export const libraryLookupApi = {
   clearMine: () => api.delete('/api/users/me/library'),
   availability: (isbn13: string, signal?: AbortSignal) =>
     api.get<{ data: LibraryAvailability }>(`/api/library-availability/${isbn13}`, { signal }),
+  availabilities: (isbns: string[], signal?: AbortSignal) =>
+    api.post<{ data: Record<string, LibraryAvailability> }>('/api/library-availability/batch', { isbns }, { signal }),
 };
 
 export type LibraryWatch = { bookId: number; isbn13: string; lastAvailable: boolean | null; lastCheckedOn: string | null };
