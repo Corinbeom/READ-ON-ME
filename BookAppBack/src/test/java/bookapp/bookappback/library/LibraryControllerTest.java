@@ -92,6 +92,28 @@ class LibraryControllerTest {
     }
 
     @Test
+    void myLibraryDetailGivesWaysToCheckBeforeGoing() throws Exception {
+        String auth = signIn();
+        mvc.perform(get("/api/users/me/library").header("Authorization", auth))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.code").value("LIBRARY_NOT_SET"));
+        mvc.perform(put("/api/users/me/library").header("Authorization", auth).contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"libCode\":\"111020\",\"libName\":\"정독도서관\"}"))
+                .andExpect(status().isOk());
+
+        var pending = mvc.perform(get("/api/users/me/library").header("Authorization", auth))
+                .andExpect(request().asyncStarted()).andReturn();
+        mvc.perform(asyncDispatch(pending))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.libName").value("정독도서관"))
+                .andExpect(jsonPath("$.data.tel").value("02-2011-5799"))
+                .andExpect(jsonPath("$.data.homepage").value("http://jeongdok.sen.go.kr"))
+                .andExpect(jsonPath("$.data.operatingTime").value("평일 07:00~22:00"))
+                .andExpect(jsonPath("$.data.closed").value("매월 첫째·셋째 수요일"));
+        org.junit.jupiter.api.Assertions.assertTrue(NARU.lastQuery.contains("libCode=111020"));
+    }
+
+    @Test
     void batchAnswersEveryBookInRequestOrderOnceALibraryIsSet() throws Exception {
         String auth = signIn();
         String body = "{\"isbns\":[\"9788936434267\",\"9791161571188\",\"9788936434267\"]}";

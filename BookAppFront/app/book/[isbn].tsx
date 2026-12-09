@@ -286,7 +286,7 @@ export default function BookDetailScreen() {
               : !isAuthenticated && bookIsbn ? <GuestBookLibraryStatus isbn={bookIsbn} /> : null}
 
             {isAuthenticated && user && bookIsbn ? (
-              <LibraryAvailabilityLine isbn={bookIsbn} libraryCode={user.library_code} bookId={book?.id} />
+              <LibraryAvailabilityLine isbn={bookIsbn} libraryCode={user.library_code} bookId={book?.id} title={book?.title} />
             ) : null}
 
             {/* ── Description ── */}

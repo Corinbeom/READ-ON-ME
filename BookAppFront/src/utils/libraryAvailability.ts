@@ -1,4 +1,7 @@
 export type LibraryInfo = { libCode: string; libName: string; address: string };
+export type LibraryDetail = {
+  libCode: string; libName: string; tel: string | null; homepage: string | null; operatingTime: string | null; closed: string | null;
+};
 export type LibraryAvailability = {
   libName: string;
   hasBook: boolean | null;
@@ -108,4 +111,35 @@ export function availabilitySummary(count: number, byIsbn: AvailabilityByIsbn): 
 export function availabilityAsOf(byIsbn: AvailabilityByIsbn): string | null {
   const known = Object.values(byIsbn).find(result => result.status === 'OK');
   return known ? asOfLabel(known.asOf) : null;
+}
+
+/** 서버가 걸러도 화면에서 여는 주소이니 http(s)만 한 번 더 허용한다. */
+export function safeHomepage(url: string | null | undefined): string | null {
+  if (!url) return null;
+  try {
+    const parsed = new URL(url);
+    return parsed.protocol === 'http:' || parsed.protocol === 'https:' ? parsed.href : null;
+  } catch {
+    return null;
+  }
+}
+
+/** "운영 평일 09:00~22:00 · 휴관 매주 월요일". 정보나루 문구를 해석하지 않고 그대로 보여준다. */
+export function visitHours(detail: LibraryDetail | null | undefined): string | null {
+  if (!detail) return null;
+  const parts = [detail.operatingTime && `운영 ${detail.operatingTime}`, detail.closed && `휴관 ${detail.closed}`].filter(Boolean);
+  return parts.length ? parts.join(' · ') : null;
+}
+
+export function telHref(tel: string | null | undefined): string | null {
+  const digits = (tel ?? '').replace(/[^0-9]/g, '');
+  return digits.length >= 7 && digits.length <= 12 ? `tel:${digits}` : null;
+}
+
+/** 가기 전에 확인하라는 한 줄. 날짜를 밝혀서 그 뒤 바뀌었을 수 있다는 걸 알린다. */
+export function beforeVisitNote(result: LibraryAvailability): string | null {
+  const { tone } = availabilityStatus(result);
+  if (tone === 'available') return `${asOfLabel(result.asOf).replace(' 기준', '')} 마감 뒤에 다른 사람이 빌렸을 수 있어요.`;
+  if (tone === 'onLoan') return `${asOfLabel(result.asOf).replace(' 기준', '')} 마감 뒤에 반납됐을 수 있어요.`;
+  return null;
 }

@@ -2,6 +2,7 @@ package bookapp.bookappback.library.service;
 
 import bookapp.bookappback.common.exception.LibraryExceptions;
 import bookapp.bookappback.library.dto.LibraryAvailability;
+import bookapp.bookappback.library.dto.LibraryDetail;
 import bookapp.bookappback.library.dto.LibraryInfo;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -82,6 +83,33 @@ public class LibraryLookupService {
                     log.warn("library_list_failed region={} error={}", region, failure.getClass().getSimpleName());
                     return new LibraryExceptions.LibraryListUnavailableException();
                 });
+    }
+
+    /** 내 도서관 연락처·운영 정보. 7일 캐시하고, 못 가져오면 이름만 돌려준다(캐시하지 않음). */
+    public Mono<LibraryDetail> detail(String libCode, String libName) {
+        String key = "lib:info:" + libCode;
+        return blocking(() -> redis.opsForValue().get(key))
+                .flatMap(cached -> Mono.justOrEmpty(readDetail(cached)))
+                .switchIfEmpty(Mono.defer(() -> blocking(this::consumeQuota)
+                        .flatMap(allowed -> allowed ? naru.library(libCode) : Mono.empty())
+                        .flatMap(found -> blocking(() -> {
+                            redis.opsForValue().set(key, objectMapper.writeValueAsString(found), LIST_TTL);
+                            return found;
+                        }))))
+                .map(found -> new LibraryDetail(libCode, libName, found.tel(), found.homepage(), found.operatingTime(), found.closed()))
+                .onErrorResume(failure -> {
+                    log.warn("library_detail_failed lib={} error={}", libCode, failure.getClass().getSimpleName());
+                    return Mono.empty();
+                })
+                .defaultIfEmpty(LibraryDetail.nameOnly(libCode, libName));
+    }
+
+    private LibraryDetail readDetail(String cached) {
+        try {
+            return objectMapper.readValue(cached, LibraryDetail.class);
+        } catch (Exception failure) {
+            return null;
+        }
     }
 
     public Mono<LibraryAvailability> availability(String libCode, String libName, String isbn13) {

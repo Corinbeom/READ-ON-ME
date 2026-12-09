@@ -14,7 +14,7 @@ public final class FakeNaru implements AutoCloseable {
     public final AtomicInteger existCalls = new AtomicInteger();
     public final AtomicInteger listCalls = new AtomicInteger();
     public final Map<String, String> existBody = new ConcurrentHashMap<>();
-    public volatile String listBody = "{\"response\":{\"libs\":[{\"lib\":{\"libCode\":\"111020\",\"libName\":\"정독도서관\",\"address\":\"서울특별시 종로구 북촌로5길 48\"}}]}}";
+    public volatile String listBody = "{\"response\":{\"libs\":[{\"lib\":{\"libCode\":\"111020\",\"libName\":\"정독도서관\",\"address\":\"서울특별시 종로구 북촌로5길 48\",\"tel\":\"02-2011-5799\",\"homepage\":\"jeongdok.sen.go.kr\",\"operatingTime\":\"평일 07:00~22:00\",\"closed\":\"매월 첫째·셋째 수요일\"}}]}}";
     public volatile String lastQuery = "";
     private final HttpServer server;
 

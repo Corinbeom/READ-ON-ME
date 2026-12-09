@@ -4,6 +4,7 @@ import bookapp.bookappback.common.dto.ApiResponse;
 import bookapp.bookappback.common.exception.LibraryExceptions;
 import bookapp.bookappback.library.dto.LibraryAvailability;
 import bookapp.bookappback.library.dto.LibraryAvailabilityBatchRequest;
+import bookapp.bookappback.library.dto.LibraryDetail;
 import bookapp.bookappback.library.dto.LibraryInfo;
 import bookapp.bookappback.library.dto.MyLibraryRequest;
 import bookapp.bookappback.library.service.LibraryLookupService;
@@ -40,6 +41,14 @@ public class LibraryController {
     @Operation(summary = "시·도 도서관 목록", description = "정보나루 libSrch 결과를 7일 캐시한다.")
     public Mono<ResponseEntity<ApiResponse<List<LibraryInfo>>>> libraries(@RequestParam String region) {
         return lookup.libraries(region).map(list -> ResponseEntity.ok(new ApiResponse<>(true, "도서관 목록", list)));
+    }
+
+    @GetMapping("/api/users/me/library")
+    @Operation(summary = "내 도서관 연락처·운영 정보", description = "홈페이지·전화·운영시간·휴관일(정보나루 libSrch, 7일 캐시). 미설정 시 409 LIBRARY_NOT_SET.")
+    public Mono<ResponseEntity<ApiResponse<LibraryDetail>>> myLibraryDetail(@AuthenticationPrincipal UserDetailsImpl principal) {
+        var library = myLibrary.find(principal.getUser().getId()).orElseThrow(LibraryExceptions.LibraryNotSetException::new);
+        return lookup.detail(library.libCode(), library.libName())
+                .map(detail -> ResponseEntity.ok(new ApiResponse<>(true, "내 도서관", detail)));
     }
 
     @PutMapping("/api/users/me/library")

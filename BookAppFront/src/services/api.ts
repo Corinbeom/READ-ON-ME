@@ -1,6 +1,6 @@
 // BookAppFront/src/services/api.ts
 import axios, { AxiosError, InternalAxiosRequestConfig, isCancel } from 'axios';
-import type { LibraryAvailability, LibraryInfo } from '../utils/libraryAvailability';
+import type { LibraryAvailability, LibraryDetail, LibraryInfo } from '../utils/libraryAvailability';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Platform } from 'react-native';
 import Constants from 'expo-constants';
@@ -476,6 +476,7 @@ export const libraryLookupApi = {
   setMine: (library: Pick<LibraryInfo, 'libCode' | 'libName'>) =>
     api.put<{ data: { libCode: string; libName: string } }>('/api/users/me/library', library),
   clearMine: () => api.delete('/api/users/me/library'),
+  mine: (signal?: AbortSignal) => api.get<{ data: LibraryDetail }>('/api/users/me/library', { signal }),
   availability: (isbn13: string, signal?: AbortSignal) =>
     api.get<{ data: LibraryAvailability }>(`/api/library-availability/${isbn13}`, { signal }),
   availabilities: (isbns: string[], signal?: AbortSignal) =>
