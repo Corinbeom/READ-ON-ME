@@ -18,6 +18,7 @@ import { getSearchScreenStyles } from '@/src/styles/SearchScreen.styles';
 import type { KakaoBook } from '@/src/types/kakaoBook';
 import { aiSearchHref } from '@/src/utils/aiSearchEntry';
 import { getIsbn13 } from '@/src/utils/bookUtils';
+import { displayEdition } from '@/src/utils/bookDisplay';
 import BookCover from '@/components/BookCover';
 import { MAX_SEARCH_LENGTH } from '@/src/utils/recentSearches';
 
@@ -39,6 +40,7 @@ export default function SearchScreen() {
         <View style={styles.bookInfo}>
           <Text style={styles.title} numberOfLines={2}>{item.title}</Text>
           <Text style={styles.authors} numberOfLines={1}>{item.authors.join(', ')}</Text>
+          {displayEdition(item) ? <Text style={styles.edition} numberOfLines={1}>{displayEdition(item)}</Text> : null}
         </View>
         {isbn13 ? <Text style={styles.chevron}>›</Text> : null}
       </TouchableOpacity>
