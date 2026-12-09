@@ -13,7 +13,7 @@ export const getBookDetailScreenStyles = (colorScheme: 'light' | 'dark') => {
     coverSection: { backgroundColor: c.background, paddingTop: 32, paddingBottom: 28, alignItems: 'center', borderBottomWidth: 1, borderBottomColor: c.line },
     cover: { width: 130, height: 186, borderRadius: 0 },
     titleSection: { paddingHorizontal: SCREEN_LAYOUT.gutter, paddingTop: 24, paddingBottom: Spacing.lg, borderBottomWidth: 1, borderBottomColor: c.line, backgroundColor: c.background },
-    title: { ...Typography.display, color: c.text, fontStyle: Platform.OS === 'android' ? 'normal' : 'italic', letterSpacing: -0.5, marginBottom: 10 },
+    title: { ...Typography.display, color: c.text, letterSpacing: -0.5, marginBottom: 10 },
     meta: { ...Typography.caption, color: c.inkSoft, letterSpacing: 0.15, textTransform: 'uppercase' },
     descriptionSection: { paddingHorizontal: SCREEN_LAYOUT.gutter, paddingTop: 24, paddingBottom: 24, borderBottomWidth: 1, borderBottomColor: c.line, backgroundColor: c.background },
     sectionLabel: { ...Typography.label, letterSpacing: 0.2, textTransform: 'uppercase', color: c.inkSoft, marginBottom: 12 },
@@ -43,6 +43,6 @@ export const getBookDetailScreenStyles = (colorScheme: 'light' | 'dark') => {
     ratingTouchArea: { paddingHorizontal: 4, paddingVertical: 4, minWidth: UI.iconButtonSize, minHeight: UI.iconButtonSize, alignItems: 'center', justifyContent: 'center' },
     starEmpty: { fontSize: 24, color: c.line, lineHeight: 30 },
     starFilled: { fontSize: 24, color: c.star, lineHeight: 30 },
-    loginPrompt: { ...Typography.body, color: c.inkSoft, textAlign: 'center', marginVertical: 20 },
+    loginPrompt: { ...Typography.body, color: c.inkSoft, textAlign: 'center', marginTop: 20, marginBottom: Spacing.md },
   });
 };

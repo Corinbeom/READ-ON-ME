@@ -10,10 +10,11 @@ import { useHeaderHeight } from '@react-navigation/elements';
 import { Spacing } from '@/src/styles/designTokens';
 import BookCover from '@/components/BookCover';
 import { getIsbn13 } from '@/src/utils/bookUtils';
+import { serifAccentFontStyle } from '@/src/utils/serifAccent';
 
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import {
   View,
   Text,
@@ -276,7 +277,7 @@ export default function BookDetailScreen() {
 
             {/* ── Title / Meta ── */}
             <View style={styles.titleSection}>
-              <Text style={styles.title}>{book?.title}</Text>
+              <Text style={[styles.title, { fontStyle: serifAccentFontStyle(book?.title, Platform.OS) }]}>{book?.title}</Text>
               <Text style={styles.meta}>{book?.authors}</Text>
             </View>
 
@@ -382,9 +383,13 @@ export default function BookDetailScreen() {
                 <AppButton title={submitButtonLabel} onPress={handleReviewSubmit} loading={submitting || reviewStatus === 'loading'} />
               </>
             ) : !isAuthenticated ? (
-              <Text style={styles.loginPrompt}>리뷰를 작성하려면 로그인이 필요합니다.</Text>
+              <>
+                <Text style={styles.loginPrompt}>로그인하면 이 책에 리뷰를 남길 수 있어요.</Text>
+                <AppButton title="로그인하고 리뷰 쓰기" variant="secondary"
+                  onPress={() => router.push({ pathname: '/auth/login', params: { returnTo: 'book-detail', isbn: bookIsbn } })} />
+              </>
             ) : (
-              <Text style={styles.loginPrompt}>이미 이 책에 대한 리뷰를 작성하셨습니다.</Text>
+              <Text style={styles.loginPrompt}>이 책에는 이미 리뷰를 남겼어요.</Text>
             )}
           </View>
         }
