@@ -22,6 +22,7 @@ export const getHomeScreenStyles = (colorScheme: 'light' | 'dark') => {
     aiTitle: { ...Typography.section, color: c.text, letterSpacing: -0.5 },
     aiSubtitle: { ...Typography.caption, color: c.inkSoft, marginTop: Spacing.xs },
     aiActions: { gap: Spacing.sm },
+    aiSectionWide: { borderBottomWidth: 0 },
     aiTitleWide: { ...Typography.display, fontSize: 36, lineHeight: 50 },
     aiSubtitleWide: { ...Typography.body, marginTop: Spacing.sm },
     wideHero: { flexDirection: 'row', alignItems: 'flex-start', gap: Spacing.lg },

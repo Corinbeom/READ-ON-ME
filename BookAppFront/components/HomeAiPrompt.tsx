@@ -56,7 +56,7 @@ export default function HomeAiPrompt({ wide = false }: { wide?: boolean }) {
   }, [focused]);
 
   return (
-    <View style={styles.aiSection} testID="home-ai-discovery">
+    <View style={[styles.aiSection, wide && styles.aiSectionWide]} testID="home-ai-discovery">
       <View style={styles.aiContent}>
         {isAuthenticated ? (
           <View style={styles.aiCopy}>
