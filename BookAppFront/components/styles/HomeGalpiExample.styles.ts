@@ -27,5 +27,7 @@ export function getHomeGalpiExampleStyles(theme: 'light' | 'dark') {
     evidence: { ...Typography.caption, color: c.inkSoft, borderLeftWidth: 2, borderLeftColor: c.line, paddingLeft: Spacing.xs },
     note: { ...Typography.caption, color: c.inkSoft, marginTop: Spacing.sm },
     actions: { gap: Spacing.xs, marginTop: Spacing.md },
+    actionsWide: { alignItems: 'flex-start' },
+    wideAction: { minWidth: 280 },
   });
 }

@@ -23,6 +23,9 @@ export const getHomeScreenStyles = (colorScheme: 'light' | 'dark') => {
     aiTitle: { ...Typography.section, color: c.text, letterSpacing: -0.5 },
     aiSubtitle: { ...Typography.caption, color: c.inkSoft, marginTop: Spacing.xs },
     aiActions: { gap: Spacing.sm },
+    // 데스크탑에서는 버튼을 칸 폭에 맞춰 늘이지 않고 글자에 맞는 폭으로 둔다.
+    aiActionsWide: { alignItems: 'flex-start' },
+    wideAction: { minWidth: 280 },
     aiSectionWide: { borderBottomWidth: 0 },
     aiTitleWide: { ...Typography.display, fontSize: 36, lineHeight: 50 },
     // 가입 전 소개 문장은 첫 화면의 핵심 설명이라 본문 크기로 둔다.

@@ -232,9 +232,10 @@ export default function TryScreen() {
             placeholder={'소년이 온다 - 한강\n불편한 편의점\n아몬드'}
             hint={`한 줄에 한 권, 최대 ${guestTrialMaxLines}권. 저장하지 않아요.`} />
           <Text style={[styles.counter, lineCount > guestTrialMaxLines && styles.counterOver]}>{lineCount}/{guestTrialMaxLines}줄</Text>
-          {!text.trim() ? <AppButton title="예시 목록으로 해 보기" variant="secondary" compact onPress={() => setText(guestTrialExample)} /> : null}
+          {!text.trim() ? <AppButton title="예시 목록으로 해 보기" variant="secondary" compact style={wide ? styles.wideAction : undefined} onPress={() => setText(guestTrialExample)} /> : null}
           {error ? <Text role="alert" style={styles.error}>{error}</Text> : null}
           <AppButton title={busy === 'borrowable' ? '도서관 서가를 확인하고 있어요…' : '빌릴 수 있는 책 찾기'} loading={busy === 'borrowable'}
+            style={wide ? styles.wideAction : undefined}
             disabled={!text.trim() || lineCount > guestTrialMaxLines || busy !== null} onPress={() => void check()} />
         </>
       ) : (

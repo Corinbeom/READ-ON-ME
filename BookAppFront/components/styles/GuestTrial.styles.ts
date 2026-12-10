@@ -35,6 +35,8 @@ export function getGuestTrialStyles(theme: 'light' | 'dark') {
     // 위쪽 머리글(홈으로·제목)과 왼쪽 끝을 맞춘다.
     narrowFrame: { flex: 1, width: '100%', maxWidth: SCREEN_LAYOUT.maxWidth, alignSelf: 'flex-start' },
     narrowContent: { width: '100%', maxWidth: SCREEN_LAYOUT.maxWidth, alignSelf: 'flex-start' },
+    // 데스크탑 2단계 버튼은 입력칸 폭(590px)까지 늘이지 않는다.
+    wideAction: { alignSelf: 'flex-start', minWidth: 280 },
     columns: { flexDirection: 'row', alignItems: 'flex-start', gap: Spacing.xl },
     column: { flex: 1, minWidth: 0, gap: Spacing.lg },
     chips: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.xs },

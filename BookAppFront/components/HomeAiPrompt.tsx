@@ -76,14 +76,14 @@ export default function HomeAiPrompt({ wide = false }: { wide?: boolean }) {
       <Text testID="home-typing-prompt" aria-hidden style={styles.aiPromptText} numberOfLines={1}>
         예: {typedText}<Text style={{ opacity: cursorOn ? 1 : 0 }}>|</Text>
       </Text>
-      <View style={styles.aiActions}>
+      <View style={[styles.aiActions, wide && styles.aiActionsWide]}>
         {isAuthenticated ? (
           <>
             <AppButton title="오늘 읽을 책 골라 받기" onPress={() => router.push(aiSearchHref())} />
             <AppButton title="읽고 싶은 책 목록 붙여넣기" variant="secondary" onPress={() => router.push('/library-import')} />
           </>
         ) : (
-          <AppButton title="가입 없이 해 보기" onPress={() => router.push('/try')} accessibilityHint="도서관을 고르고 목록을 붙여넣는 화면으로 이동해요." />
+          <AppButton title="가입 없이 해 보기" style={wide ? styles.wideAction : undefined} onPress={() => router.push('/try')} accessibilityHint="도서관을 고르고 목록을 붙여넣는 화면으로 이동해요." />
         )}
       </View>
     </View>
