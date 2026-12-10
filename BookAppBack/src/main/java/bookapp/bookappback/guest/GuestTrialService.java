@@ -49,7 +49,6 @@ public class GuestTrialService {
     static final long DAILY_PICKS_PER_SUBJECT = 5;
     private static final int AVAILABILITY_CONCURRENCY = 4;
     private static final DateTimeFormatter DAY = DateTimeFormatter.BASIC_ISO_DATE;
-    private static final Duration COUNTER_TTL = Duration.ofDays(8);
 
     private final LibraryImportService imports;
     private final LibraryLookupService lookup;
@@ -57,11 +56,12 @@ public class GuestTrialService {
     private final AiSearchCapacity capacity;
     private final GalpiAvailability availability;
     private final StringRedisTemplate redis;
+    private final GuestTrialLog trialLog;
     private final long dailyPicksTotal;
     Clock clock = Clock.system(LibraryLookupService.SEOUL);
 
     public GuestTrialService(LibraryImportService imports, LibraryLookupService lookup, AiSearchService galpi,
-                             AiSearchCapacity capacity, GalpiAvailability availability, StringRedisTemplate redis,
+                             AiSearchCapacity capacity, GalpiAvailability availability, StringRedisTemplate redis, GuestTrialLog trialLog,
                              @Value("${guest.trial.daily-picks:300}") long dailyPicksTotal) {
         this.imports = imports;
         this.lookup = lookup;
@@ -69,6 +69,7 @@ public class GuestTrialService {
         this.capacity = capacity;
         this.availability = availability;
         this.redis = redis;
+        this.trialLog = trialLog;
         this.dailyPicksTotal = dailyPicksTotal;
     }
 
@@ -159,10 +160,10 @@ public class GuestTrialService {
         }
     }
 
-    /** 체험 단계별 하루 횟수를 남긴다(Redis는 블로킹이라 응답 스레드에서 비켜 둔다). 실패해도 체험은 막지 않는다. */
+    /** 체험 단계별 하루 횟수를 DB에 남긴다(블로킹이라 응답 스레드에서 비켜 둔다). 실패해도 체험은 막지 않는다. */
     private <T> Mono<T> counted(String step, T value) {
         return Mono.fromCallable(() -> {
-                    increment("guest:trial:" + step + ":" + LocalDate.now(clock).format(DAY), COUNTER_TTL);
+                    trialLog.count(LocalDate.now(clock), step);
                     return value;
                 })
                 .subscribeOn(Schedulers.boundedElastic())

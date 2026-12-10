@@ -3,6 +3,7 @@ package bookapp.bookappback.operations;
 import bookapp.bookappback.common.dto.ApiResponse;
 import bookapp.bookappback.operations.OperationsAlerts.Alert;
 import bookapp.bookappback.operations.OperationsInsights.Growth;
+import bookapp.bookappback.operations.OperationsInsights.GuestTrial;
 import bookapp.bookappback.operations.OperationsInsights.Quality;
 import bookapp.bookappback.operations.OperationsInsightsService.Attention;
 import bookapp.bookappback.push.service.WebPushService;
@@ -32,6 +33,11 @@ public class OperationsInsightsController {
     @GetMapping("/galpi-quality")
     public ApiResponse<Quality> galpiQuality() {
         return new ApiResponse<>(true, "갈피 품질 조회 완료", insights.quality(ZonedDateTime.now()));
+    }
+
+    @GetMapping("/guest-trial")
+    public ApiResponse<GuestTrial> guestTrial() {
+        return new ApiResponse<>(true, "가입 전 체험 지표 조회 완료", insights.guestTrial(ZonedDateTime.now()));
     }
 
     @GetMapping("/attention")

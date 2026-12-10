@@ -2,6 +2,7 @@ package bookapp.bookappback.operations;
 
 import bookapp.bookappback.operations.OperationsAlerts.Alert;
 import bookapp.bookappback.operations.OperationsAlerts.Signals;
+import bookapp.bookappback.operations.OperationsInsights.GuestTrial;
 import bookapp.bookappback.operations.OperationsInsights.Growth;
 import bookapp.bookappback.operations.OperationsInsights.Job;
 import bookapp.bookappback.operations.OperationsInsights.Member;
@@ -15,12 +16,15 @@ import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.OffsetDateTime;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 
 /** Reads the numbers behind the growth, Galpi quality and attention views, and turns them into alerts. */
@@ -30,6 +34,8 @@ public class OperationsInsightsService {
     static final int COHORT_WEEKS = 8;
     static final int QUALITY_DAYS = 7;
     static final int MISS_LIMIT = 15;
+    static final int TRIAL_DAYS = 14;
+    static final int TRIAL_CLAIM_DAYS = 30;
     private static final String OUTCOME = """
             CASE
                 WHEN status = 'FAILED' OR result_outcome = 'DEGRADED_EMPTY' THEN 'error'
@@ -84,6 +90,34 @@ public class OperationsInsightsService {
     public Quality quality(ZonedDateTime now) {
         var jobs = finishedJobs(OperationsUserOverviewController.seoulDayStart(now, QUALITY_DAYS - 1));
         return OperationsInsights.quality(jobs, now, ZoneId.systemDefault(), QUALITY_DAYS, MISS_LIMIT);
+    }
+
+    // A claim within a day of signing up counts as a signup that came through the trial; operators are left out.
+    public GuestTrial guestTrial(ZonedDateTime now) {
+        LocalDate today = now.withZoneSameInstant(OperationsInsights.SEOUL).toLocalDate();
+        Map<LocalDate, long[]> counts = new HashMap<>();
+        jdbc.sql("SELECT trial_date, step, total FROM guest_trial_daily WHERE trial_date >= :since")
+                .param("since", today.minusDays(TRIAL_DAYS - 1))
+                .query((row, index) -> {
+                    long[] day = counts.computeIfAbsent(row.getObject("trial_date", LocalDate.class), key -> new long[2]);
+                    day["pick".equals(row.getString("step")) ? 1 : 0] = row.getLong("total");
+                    return day;
+                }).list();
+        ZoneId storageZone = ZoneId.systemDefault();
+        long[] claims = new long[2];
+        jdbc.sql("""
+                SELECT c.user_id, c.created_at AS claimed_at, u.created_at AS joined_at
+                FROM guest_trial_claim c JOIN users u ON u.id = c.user_id
+                WHERE c.created_at >= :since
+                """).param("since", now.minusDays(TRIAL_CLAIM_DAYS).toOffsetDateTime())
+                .query((row, index) -> {
+                    if (access.adminUserIds().contains(row.getLong("user_id"))) return claims;
+                    OffsetDateTime claimed = row.getObject("claimed_at", OffsetDateTime.class);
+                    OffsetDateTime joined = row.getObject("joined_at", LocalDateTime.class).atZone(storageZone).toOffsetDateTime();
+                    claims[claimed.isAfter(joined.plusDays(1)) ? 1 : 0]++;
+                    return claims;
+                }).list();
+        return new GuestTrial(OperationsInsights.trialDays(counts, now, TRIAL_DAYS), claims[0], claims[1]);
     }
 
     public Attention attention(ZonedDateTime now) {

@@ -38,6 +38,7 @@ class GuestTrialControllerTest {
     static final String CHAEKSIK = "9788936433598";
 
     @Autowired MockMvc mvc;
+    @Autowired org.springframework.jdbc.core.simple.JdbcClient jdbc;
     @MockitoBean StringRedisTemplate redis;
     @MockitoBean KakaoSearchCacheService kakao;
     FakeRedis store;
@@ -54,6 +55,9 @@ class GuestTrialControllerTest {
 
     @BeforeEach
     void setUp() {
+        // Flyway is off in tests; these tables have no JPA entity, so create them as the migration does.
+        jdbc.sql("CREATE TABLE IF NOT EXISTS guest_trial_daily (trial_date DATE NOT NULL, step VARCHAR(16) NOT NULL, total BIGINT NOT NULL DEFAULT 0, PRIMARY KEY (trial_date, step))").update();
+        jdbc.sql("CREATE TABLE IF NOT EXISTS guest_trial_claim (user_id BIGINT PRIMARY KEY, created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP)").update();
         store = new FakeRedis();
         store.attach(redis);
         when(kakao.searchBooks(eq("소년이 온다"), anyInt(), anyInt(), anyString(), anyString()))
@@ -104,7 +108,9 @@ class GuestTrialControllerTest {
         } finally {
             NARU.existBody.remove(CHAEKSIK);
         }
-        org.junit.jupiter.api.Assertions.assertTrue(store.store.keySet().stream().anyMatch(key -> key.startsWith("guest:trial:borrowable:")));
+        long counted = jdbc.sql("SELECT total FROM guest_trial_daily WHERE trial_date = :day AND step = 'borrowable'")
+                .param("day", LocalDate.now(ZoneId.of("Asia/Seoul"))).query(Long.class).single();
+        org.junit.jupiter.api.Assertions.assertTrue(counted >= 1);
     }
 
     @Test
@@ -119,5 +125,19 @@ class GuestTrialControllerTest {
                         .content("{\"query\":\"가볍게\",\"books\":[{\"isbn13\":\"" + SONYEON + "\",\"title\":\"소년이 온다\"}]}"))
                 .andExpect(status().isBadRequest());
         org.junit.jupiter.api.Assertions.assertEquals(before, NARU.existCalls.get());
+    }
+
+    @Test
+    void claimingTheTrialNeedsAnAccountAndIsRecordedOnce() throws Exception {
+        mvc.perform(post("/api/guest/claimed")).andExpect(status().isForbidden());
+        var user = new bookapp.bookappback.user.entity.User();
+        user.setId(901L);
+        var principal = new bookapp.bookappback.security.UserDetailsImpl(user);
+        for (int i = 0; i < 2; i++) {
+            mvc.perform(post("/api/guest/claimed").with(org.springframework.security.test.web.servlet.request
+                    .SecurityMockMvcRequestPostProcessors.user(principal))).andExpect(status().isNoContent());
+        }
+        long claims = jdbc.sql("SELECT count(*) FROM guest_trial_claim WHERE user_id = 901").query(Long.class).single();
+        org.junit.jupiter.api.Assertions.assertEquals(1, claims);
     }
 }
