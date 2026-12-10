@@ -84,9 +84,10 @@ export default function HomeScreen() {
             </TouchableOpacity>
           ) : (
             <View style={styles.authButtons}>
-              <AppButton title="로그인" variant="secondary" compact onPress={() => router.push('/auth/login')} />
+              {/* 360px 폭 휴대폰에서도 로고와 한 줄에 들어가도록 좌우 여백을 줄인다. */}
+              <AppButton title="로그인" variant="secondary" compact style={styles.authButton} onPress={() => router.push('/auth/login')} />
               {/* 데스크탑에서는 소개의 체험 버튼 하나만 검정 주 버튼으로 둔다. */}
-              <AppButton title="회원가입" compact variant={wideGuest ? 'secondary' : undefined} onPress={() => router.push('/auth/register')} />
+              <AppButton title="회원가입" compact style={styles.authButton} variant={wideGuest ? 'secondary' : undefined} onPress={() => router.push('/auth/register')} />
             </View>
           )}
         </View>

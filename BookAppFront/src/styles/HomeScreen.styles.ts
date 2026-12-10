@@ -13,6 +13,7 @@ export const getHomeScreenStyles = (colorScheme: 'light' | 'dark') => {
     issueBar: { borderTopWidth: 1, borderBottomWidth: 1, borderColor: c.line, paddingHorizontal: SCREEN_LAYOUT.gutter, paddingVertical: 8, flexDirection: 'row', justifyContent: 'space-between', backgroundColor: c.background },
     issueBarText: { ...Typography.caption, letterSpacing: 0.2, textTransform: 'uppercase', color: c.inkSoft },
     authButtons: { flexDirection: 'row', gap: Spacing.xs },
+    authButton: { paddingHorizontal: Spacing.sm },
     notificationBellButton: { position: 'relative', justifyContent: 'center', alignItems: 'center', width: UI.iconButtonSize, height: UI.iconButtonSize, borderRadius: UI.controlRadius },
     notificationDot: { position: 'absolute', width: 6, height: 6, borderRadius: 3, backgroundColor: c.danger, top: Spacing.xs, right: Spacing.xs },
     aiSection: { marginHorizontal: SCREEN_LAYOUT.gutter, paddingBottom: Spacing.lg, borderBottomWidth: 1, borderBottomColor: c.line, marginTop: Spacing.lg },

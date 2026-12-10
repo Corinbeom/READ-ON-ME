@@ -39,7 +39,7 @@ const styles = StyleSheet.create({
     paddingBottom: SCREEN_LAYOUT.headerBottomPadding,
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: Spacing.sm,
+    gap: Spacing.xs,
     justifyContent: 'space-between',
     alignItems: 'flex-start',
   },
