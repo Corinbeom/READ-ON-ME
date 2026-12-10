@@ -1,7 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { libraryLookupApi } from '@/src/services/api';
+import { guestTrialApi, libraryLookupApi } from '@/src/services/api';
 import type { AppDispatch, RootState } from '@/src/store';
 import { setMyLibrary } from '@/src/store/authSlice';
 import { commitLibraryImport } from '@/src/store/libraryStatusSlice';
@@ -39,6 +39,7 @@ export function claimGuestTrial(dispatch: AppDispatch): Promise<void> {
       added = result.payload.added;
     }
     await AsyncStorage.removeItem(GUEST_TRIAL_KEY).catch(() => {});
+    void guestTrialApi.claimed().catch(() => {});
     const parts = [librarySet ? `내 도서관을 ${shortLibraryName(trial.libName)}으로 정했고` : '', `${added}권을 읽고 싶은 책에 담았어요.`];
     customAlert('체험한 목록을 옮겼어요', `${parts.filter(Boolean).join(' ')} 대출 중인 책은 서재에서 알림을 켜 두세요.`);
   })().finally(() => { claiming = null; });

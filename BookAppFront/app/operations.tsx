@@ -9,6 +9,7 @@ import OperationsAlertDevice from '@/components/OperationsAlertDevice';
 import OperationsAttention from '@/components/OperationsAttention';
 import OperationsGalpiQuality from '@/components/OperationsGalpiQuality';
 import OperationsGrowth from '@/components/OperationsGrowth';
+import OperationsGuestTrial from '@/components/OperationsGuestTrial';
 import OperationsLimits from '@/components/OperationsLimits';
 import OperationsRecommendationFeedback from '@/components/OperationsRecommendationFeedback';
 import OperationsUserOverview from '@/components/OperationsUserOverview';
@@ -294,7 +295,10 @@ function OperationsDashboard() {
         ) : null}
       </> : section === 'recommendation-feedback' ? <OperationsRecommendationFeedback revision={revision} />
         : section === 'users' ? <OperationsUserOverview revision={revision} recommendation={summary.recommendation} />
-        : section === 'growth' ? <OperationsGrowth growth={growth} failed={growthFailed} onRetry={refresh} />
+        : section === 'growth' ? <>
+          <OperationsGrowth growth={growth} failed={growthFailed} onRetry={refresh} />
+          <OperationsGuestTrial revision={revision} />
+        </>
         : section === 'galpi-quality' ? <OperationsGalpiQuality revision={revision} /> : <>
         <View style={[styles.card, { borderColor: colors.line, backgroundColor: colors.card }]}>
           <Text style={[Typography.section, text]}>갈피 추천 · 최근 24시간</Text>

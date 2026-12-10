@@ -11,7 +11,7 @@ import type { BookDto } from '../types/BookDto';
 import type { GuestBorrowable } from '../utils/guestTrial';
 import type { AiSearchTiming } from '../utils/aiSearchTiming';
 import type { AiSearchSource } from '../utils/myListSearch';
-import type { Attention, AttentionItem, GalpiQuality, Growth } from '../utils/operationsInsights';
+import type { Attention, AttentionItem, GalpiQuality, Growth, GuestTrialInsights } from '../utils/operationsInsights';
 import type { KakaoExchange, KakaoStart } from '../utils/kakaoLogin';
 import { createSessionRefresher } from '../utils/sessionRefresh';
 import type { FeedbackCategory, FeedbackStatus, RecommendationRating } from '../utils/feedback';
@@ -360,6 +360,7 @@ export type OperationsRecommendationFeedbackPage = {
 export const operationsApi = {
   growth: (signal: AbortSignal) => api.get<AiJobResponse<Growth>>(operationsPath + '/growth', { signal }),
   galpiQuality: (signal: AbortSignal) => api.get<AiJobResponse<GalpiQuality>>(operationsPath + '/galpi-quality', { signal }),
+  guestTrial: (signal: AbortSignal) => api.get<AiJobResponse<GuestTrialInsights>>(operationsPath + '/guest-trial', { signal }),
   attention: (signal: AbortSignal) => api.get<AiJobResponse<Attention>>(operationsPath + '/attention', { signal }),
   alerts: (signal: AbortSignal) => api.get<AiJobResponse<AttentionItem[]>>(operationsPath + '/alerts', { signal }),
   testAlertPush: () => api.post<AiJobResponse<{ ok: number; gone: number }>>(operationsPath + '/alerts/test-push'),
@@ -493,6 +494,8 @@ export const guestTrialApi = {
   pick: (query: string, books: { isbn13: string; title: string; authors: string[] }[], signal?: AbortSignal) =>
     api.post<{ data: { books: AiSearchBook[]; status: string; reasonCode: string | null } }>('/api/guest/pick', { query, books },
       { signal, timeout: 70000, ...handledHere }),
+  // 체험 목록을 서재로 옮긴 계정을 남긴다(운영 화면의 체험 → 가입 집계용).
+  claimed: () => api.post('/api/guest/claimed', null, handledHere),
 };
 
 export type LibraryWatch = { bookId: number; isbn13: string; lastAvailable: boolean | null; lastCheckedOn: string | null };

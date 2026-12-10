@@ -58,6 +58,25 @@ final class OperationsInsights {
     @JsonNaming(PropertyNamingStrategies.LowerCamelCaseStrategy.class)
     record Quality(List<Day> days, List<SourceQuality> sources, List<Reason> reasons, List<Miss> misses) {}
 
+    @JsonNaming(PropertyNamingStrategies.LowerCamelCaseStrategy.class)
+    record TrialDay(String date, long borrowable, long pick) {}
+
+    /** newSignups: 가입한 지 하루 안에 체험 목록을 옮긴 계정, existingMembers: 원래 있던 계정으로 로그인해 옮긴 계정. */
+    @JsonNaming(PropertyNamingStrategies.LowerCamelCaseStrategy.class)
+    record GuestTrial(List<TrialDay> days, long newSignups, long existingMembers) {}
+
+    /** Oldest day first, with zero-filled days so quiet days still show. */
+    static List<TrialDay> trialDays(Map<LocalDate, long[]> counts, ZonedDateTime now, int days) {
+        LocalDate today = now.withZoneSameInstant(SEOUL).toLocalDate();
+        List<TrialDay> list = new ArrayList<>();
+        for (int i = days - 1; i >= 0; i--) {
+            LocalDate day = today.minusDays(i);
+            long[] count = counts.getOrDefault(day, new long[2]);
+            list.add(new TrialDay(day.toString(), count[0], count[1]));
+        }
+        return list;
+    }
+
     static LocalDate seoulDate(LocalDateTime stored, ZoneId storageZone) {
         return stored.atZone(storageZone).withZoneSameInstant(SEOUL).toLocalDate();
     }

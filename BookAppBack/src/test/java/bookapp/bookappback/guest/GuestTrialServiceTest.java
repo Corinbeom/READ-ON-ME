@@ -46,7 +46,7 @@ class GuestTrialServiceTest {
         store.attach(redis);
         var availability = new GalpiAvailability(galpi, "release", mock(AiSearchJobRepository.class));
         service = new GuestTrialService(mock(LibraryImportService.class), mock(LibraryLookupService.class), galpi,
-                capacity, availability, redis, 300);
+                capacity, availability, redis, mock(GuestTrialLog.class), 300);
     }
 
     @Test

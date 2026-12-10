@@ -47,6 +47,8 @@ class OperationsInsightsIntegrationTest {
                     target_user_id BIGINT NOT NULL, action VARCHAR(16) NOT NULL, reason VARCHAR(16),
                     created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP)
                 """).update();
+        jdbc.sql("CREATE TABLE IF NOT EXISTS guest_trial_daily (trial_date DATE NOT NULL, step VARCHAR(16) NOT NULL, total BIGINT NOT NULL DEFAULT 0, PRIMARY KEY (trial_date, step))").update();
+        jdbc.sql("CREATE TABLE IF NOT EXISTS guest_trial_claim (user_id BIGINT PRIMARY KEY, created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP)").update();
         jdbc.sql("""
                 CREATE TABLE IF NOT EXISTS signup_attribution (
                     user_id BIGINT PRIMARY KEY, ref VARCHAR(32) NOT NULL,
@@ -64,7 +66,7 @@ class OperationsInsightsIntegrationTest {
     @Test
     void insightsAreForOperatorsOnly() throws Exception {
         for (String path : new String[] {"/api/operations/growth", "/api/operations/galpi-quality", "/api/operations/attention",
-                "/api/operations/alerts", "/api/operations/users/801"}) {
+                "/api/operations/alerts", "/api/operations/guest-trial", "/api/operations/users/801"}) {
             mvc.perform(get(path)).andExpect(status().isForbidden());
             mvc.perform(get(path).with(user(principal(7L)))).andExpect(status().isForbidden());
         }
@@ -108,6 +110,32 @@ class OperationsInsightsIntegrationTest {
                 .andExpect(jsonPath("$.data.sources[1].ref").value("threads"))
                 .andExpect(jsonPath("$.data.sources[1].activated").value(1))
                 .andExpect(jsonPath("$.data.sources[0].activated").value(0));
+    }
+
+    @Test
+    void guestTrialShowsDailyCountsAndSplitsClaimsIntoNewSignupsAndExistingMembers() throws Exception {
+        java.time.LocalDate today = java.time.LocalDate.now(OperationsInsights.SEOUL);
+        jdbc.sql("DELETE FROM guest_trial_daily").update(); // other test classes share the in-memory DB
+        jdbc.sql("INSERT INTO guest_trial_daily (trial_date, step, total) VALUES (:today, 'borrowable', 7), (:today, 'pick', 3), (:old, 'pick', 9)")
+                .param("today", today).param("old", today.minusDays(OperationsInsightsService.TRIAL_DAYS)).update();
+        LocalDateTime now = LocalDateTime.now();
+        jdbc.sql("""
+                INSERT INTO users (id, email, password, nickname, created_at) VALUES
+                    (811, 'new@example.test', 'x', 'Trial01', :fresh),
+                    (812, 'old@example.test', 'x', 'Trial02', :old),
+                    (5, 'ops@example.test', 'x', 'Operator', :fresh)
+                """).param("fresh", now.minusHours(1)).param("old", now.minusDays(40)).update();
+        jdbc.sql("INSERT INTO guest_trial_claim (user_id) VALUES (811), (812), (5)").update();
+
+        mvc.perform(get("/api/operations/guest-trial").with(user(principal(5L))))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.days.length()").value(OperationsInsightsService.TRIAL_DAYS))
+                .andExpect(jsonPath("$.data.days[0].pick").value(0))
+                .andExpect(jsonPath("$.data.days[13].date").value(today.toString()))
+                .andExpect(jsonPath("$.data.days[13].borrowable").value(7))
+                .andExpect(jsonPath("$.data.days[13].pick").value(3))
+                .andExpect(jsonPath("$.data.newSignups").value(1))
+                .andExpect(jsonPath("$.data.existingMembers").value(1));
     }
 
     @Test
