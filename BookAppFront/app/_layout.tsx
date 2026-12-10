@@ -32,8 +32,7 @@ import customAlert from '@/src/utils/alert';
 /** 웹에서 앱 폭을 정한다. 데스크탑에서는 가입 전 첫 화면과 체험만 넓게 펼치고, 나머지는 휴대폰 폭 그대로 둔다. */
 function AppFrame({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const isAuthenticated = useSelector((state: RootState) => state.auth.isAuthenticated);
-  const wide = useWideLayout() && usesWideFrame(pathname, isAuthenticated);
+  const wide = useWideLayout() && usesWideFrame(pathname);
   return (
     <ThemedView style={[{ flex: 1 }, Platform.OS === 'web' && {
       width: '100%', maxWidth: wide ? SCREEN_LAYOUT.wideMaxWidth : SCREEN_LAYOUT.maxWidth, alignSelf: 'center',

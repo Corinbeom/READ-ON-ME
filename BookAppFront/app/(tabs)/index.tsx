@@ -43,82 +43,15 @@ export default function HomeScreen() {
   const styles = getHomeScreenStyles(colorScheme);
   const c = Colors[colorScheme];
   const hasUnreadNotifications = unreadCount > 0;
-  const wideGuest = useWideLayout() && !isAuthenticated;
+  const wide = useWideLayout();
+  const wideGuest = wide && !isAuthenticated;
+  const wideMember = wide && isAuthenticated;
 
   const now = new Date();
   const issueLabel = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, '0')}`;
 
-  return (
-    <TabScreen testID="home-tab-screen">
-    {Platform.OS === 'web' ? (
-      <Head>
-        <title>{shareTitle}</title>
-        <meta name="description" content={shareDescription} />
-        <link rel="canonical" href={homeUrl} />
-        <meta property="og:type" content="website" />
-        <meta property="og:site_name" content="Read On Me" />
-        <meta property="og:locale" content="ko_KR" />
-        <meta property="og:title" content={shareTitle} />
-        <meta property="og:description" content={shareDescription} />
-        <meta property="og:url" content={homeUrl} />
-        <meta property="og:image" content={`${homeUrl}galpi-share-card.png`} />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
-        <meta property="og:image:alt" content="Read On Me. 다음에 읽을 한 권, 갈피와 함께." />
-        <meta name="twitter:card" content="summary_large_image" />
-      </Head>
-    ) : null}
-    <ScrollView style={styles.container} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-
-      {/* ── Masthead ── */}
-      <TabHeader title="Read On Me">
-        <View style={styles.mastheadRight}>
-          {isAuthenticated ? (
-            <TouchableOpacity
-              onPress={() => router.push('/notifications')}
-              style={styles.notificationBellButton}
-              accessibilityLabel="알림 확인"
-            >
-              <Bell size={22} color={c.text} aria-hidden />
-              {hasUnreadNotifications && <View style={styles.notificationDot} />}
-            </TouchableOpacity>
-          ) : (
-            <View style={styles.authButtons}>
-              {/* 360px 폭 휴대폰에서도 로고와 한 줄에 들어가도록 좌우 여백을 줄인다. */}
-              <AppButton title="로그인" variant="secondary" compact style={styles.authButton} onPress={() => router.push('/auth/login')} />
-              {/* 첫 화면의 검정 주 버튼은 소개의 체험 버튼 하나만 둔다. */}
-              <AppButton title="회원가입" compact style={styles.authButton} variant="secondary" onPress={() => router.push('/auth/register')} />
-            </View>
-          )}
-        </View>
-      </TabHeader>
-
-      {/* ── Issue Bar ── */}
-      <View style={styles.issueBar}>
-        <Text style={styles.issueBarText}>{issueLabel} · Read On Me</Text>
-        <Text style={styles.issueBarText}>다음에 읽을 한 권</Text>
-      </View>
-
-      {/* 가입 전 체험의 대출 확인은 갈피 없이도 되므로, 비로그인 첫 화면은 갈피 상태와 상관없이 보인다. */}
-      {wideGuest ? (
-        <>
-          <View style={styles.wideHero}>
-            <View style={styles.wideHeroColumn}><HomeAiPrompt wide /></View>
-            {/* 예시는 미리 정한 내용이라 갈피 상태와 상관없이 오른쪽 칸을 채운다. */}
-            <View style={styles.wideColumn}><HomeGalpiExample wide /></View>
-          </View>
-        </>
-      ) : (
-        <>
-          {!isAuthenticated && <HomeAiPrompt />}
-          <GalpiAvailability>
-            {isAuthenticated && <HomeAiPrompt />}
-            {!isAuthenticated && <HomeGalpiExample />}
-            {/* 가입 전에는 로그인이 필요한 갈피 검색으로 이어지므로, 체험 하나만 남긴다. */}
-            {isAuthenticated && <HomeBookCollection />}
-          </GalpiAvailability>
-        </>
-      )}
+  const feed = (
+    <>
       {/* ── 개인 추천 ── */}
       {isAuthenticated && (
         <View testID="home-recommendations">
@@ -182,6 +115,92 @@ export default function HomeScreen() {
         <AppButton title="의견 보내기" compact variant="ghost" onPress={() => router.push('/feedback')} />
         <AppButton title="개인정보처리방침" compact variant="ghost" onPress={() => router.push('/privacy')} />
       </View>
+    </>
+  );
+
+  return (
+    <TabScreen testID="home-tab-screen">
+    {Platform.OS === 'web' ? (
+      <Head>
+        <title>{shareTitle}</title>
+        <meta name="description" content={shareDescription} />
+        <link rel="canonical" href={homeUrl} />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Read On Me" />
+        <meta property="og:locale" content="ko_KR" />
+        <meta property="og:title" content={shareTitle} />
+        <meta property="og:description" content={shareDescription} />
+        <meta property="og:url" content={homeUrl} />
+        <meta property="og:image" content={`${homeUrl}galpi-share-card.png`} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="Read On Me. 다음에 읽을 한 권, 갈피와 함께." />
+        <meta name="twitter:card" content="summary_large_image" />
+      </Head>
+    ) : null}
+    <ScrollView style={styles.container} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+
+      {/* ── Masthead ── */}
+      <TabHeader title="Read On Me">
+        <View style={styles.mastheadRight}>
+          {isAuthenticated ? (
+            <TouchableOpacity
+              onPress={() => router.push('/notifications')}
+              style={styles.notificationBellButton}
+              accessibilityLabel="알림 확인"
+            >
+              <Bell size={22} color={c.text} aria-hidden />
+              {hasUnreadNotifications && <View style={styles.notificationDot} />}
+            </TouchableOpacity>
+          ) : (
+            <View style={styles.authButtons}>
+              {/* 360px 폭 휴대폰에서도 로고와 한 줄에 들어가도록 좌우 여백을 줄인다. */}
+              <AppButton title="로그인" variant="secondary" compact style={styles.authButton} onPress={() => router.push('/auth/login')} />
+              {/* 첫 화면의 검정 주 버튼은 소개의 체험 버튼 하나만 둔다. */}
+              <AppButton title="회원가입" compact style={styles.authButton} variant="secondary" onPress={() => router.push('/auth/register')} />
+            </View>
+          )}
+        </View>
+      </TabHeader>
+
+      {/* ── Issue Bar ── */}
+      <View style={styles.issueBar}>
+        <Text style={styles.issueBarText}>{issueLabel} · Read On Me</Text>
+        <Text style={styles.issueBarText}>다음에 읽을 한 권</Text>
+      </View>
+
+      {/* 가입 전 체험의 대출 확인은 갈피 없이도 되므로, 비로그인 첫 화면은 갈피 상태와 상관없이 보인다. */}
+      {wideGuest ? (
+        <>
+          <View style={styles.wideHero}>
+            <View style={styles.wideHeroColumn}><HomeAiPrompt wide /></View>
+            {/* 예시는 미리 정한 내용이라 갈피 상태와 상관없이 오른쪽 칸을 채운다. */}
+            <View style={styles.wideColumn}><HomeGalpiExample wide /></View>
+          </View>
+        </>
+      ) : wideMember ? null : (
+        <>
+          {!isAuthenticated && <HomeAiPrompt />}
+          <GalpiAvailability>
+            {isAuthenticated && <HomeAiPrompt />}
+            {!isAuthenticated && <HomeGalpiExample />}
+            {/* 가입 전에는 로그인이 필요한 갈피 검색으로 이어지므로, 체험 하나만 남긴다. */}
+            {isAuthenticated && <HomeBookCollection />}
+          </GalpiAvailability>
+        </>
+      )}
+      {wideMember ? (
+        // 데스크탑: 갈피 묻기를 왼쪽에 붙여 두고, 추천·최근 본 책·인기 책은 오른쪽에 이어 둔다.
+        <View style={styles.wideHero}>
+          <View style={styles.wideHeroColumn}>
+            <GalpiAvailability>
+              <HomeAiPrompt />
+              <HomeBookCollection />
+            </GalpiAvailability>
+          </View>
+          <View style={styles.wideColumn}>{feed}</View>
+        </View>
+      ) : feed}
 
       {/* ── Modal ── */}
       <Modal

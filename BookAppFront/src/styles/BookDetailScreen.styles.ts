@@ -9,6 +9,10 @@ export const getBookDetailScreenStyles = (colorScheme: 'light' | 'dark') => {
 
   return StyleSheet.create({
     container: { backgroundColor: c.background, paddingBottom: 60 },
+    fill: { flex: 1 },
+    wideColumns: { flex: 1, flexDirection: 'row' },
+    wideSide: { width: 380, flexGrow: 0, flexShrink: 0, borderRightWidth: 1, borderRightColor: c.line },
+    wideMain: { flex: 1 },
     centered: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: c.background, padding: SCREEN_LAYOUT.gutter },
     coverSection: { backgroundColor: c.background, paddingTop: 32, paddingBottom: 28, alignItems: 'center', borderBottomWidth: 1, borderBottomColor: c.line },
     cover: { width: 130, height: 186, borderRadius: 0 },

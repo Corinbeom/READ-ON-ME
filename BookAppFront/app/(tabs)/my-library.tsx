@@ -14,6 +14,7 @@ import ScreenState from '@/components/ui/ScreenState';
 import BookListSkeleton from '@/components/ui/BookListSkeleton';
 import { useLibraryOverview } from '@/hooks/useLibraryOverview';
 import { useColorScheme } from '@/hooks/useColorScheme';
+import { useWideLayout } from '@/hooks/useWideLayout';
 import { getMyLibraryScreenStyles } from '@/src/styles/MyLibraryScreen.styles';
 import BookCover from '@/components/BookCover';
 import { libraryBookCount, type UserLibrary } from '@/src/utils/libraryOverview';
@@ -68,6 +69,7 @@ export default function MyLibraryScreen() {
   const editing = managedBook && isAuthenticated && managedBook.userId === user?.id ? managedBook : null;
   const colorScheme = useColorScheme() ?? 'light';
   const styles = getMyLibraryScreenStyles(colorScheme);
+  const wide = useWideLayout();
   const limitedNotifications = notifications.slice(0, 3);
   const hasUnreadNotifications = unreadCount > 0;
 
@@ -126,6 +128,106 @@ export default function MyLibraryScreen() {
     </View>
   );
 
+  const ready = isAuthenticated && !!overview.library;
+  const profile = isAuthenticated && user ? <LibraryProfile key={user.id} user={user} /> : null;
+  const stats = ready && hasBooks ? (
+    <View style={styles.statsRow}>
+      {statItems.map((item, index) => (
+        <React.Fragment key={item.label}>
+          {index ? <View style={styles.statDivider} /> : null}
+          <TouchableOpacity style={styles.statItem} accessibilityRole="button"
+            accessibilityLabel={`${item.label} ${item.books.length}권`} onPress={() => openBookListModal(item.label, item.status)}>
+            <Text style={styles.statCount}>{item.books.length}</Text>
+            <Text style={styles.statLabel}>{item.label}</Text>
+          </TouchableOpacity>
+        </React.Fragment>
+      ))}
+    </View>
+  ) : null;
+  const loading = isAuthenticated && !overview.library ? overview.libraryError
+    ? <ScreenState title="서재를 불러오지 못했어요" description="연결 상태를 확인하고 다시 시도해주세요."
+      action="다시 시도" onAction={overview.reload} />
+    : <BookListSkeleton layout="library" label="서재의 책을 불러오고 있어요" /> : null;
+  const shelves = ready ? (
+    <>
+      {overview.libraryError ? retryNotice(overview.libraryError) : null}
+      {hasBooks ? statItems.map(item => (
+        <LibraryShelf key={item.status} title={item.title} books={item.books} watchedIds={watchedIds} grid={wide}
+          onShowAll={() => openBookListModal(item.title, item.status)} onManage={book => manage(book, item.status)}
+          onImport={item.status === ReadingStatus.TO_READ ? openLibraryImport : undefined}
+          availability={item.status === ReadingStatus.TO_READ ? availability : undefined}
+          note={item.status === ReadingStatus.TO_READ ? toReadNote : undefined}
+          onNote={item.status === ReadingStatus.TO_READ && !user?.library_code ? () => router.push('/settings/library') : undefined} />
+      )) : <LibraryDiscovery />}
+    </>
+  ) : null;
+  const discovery = ready && hasBooks ? <LibraryDiscovery compact /> : null;
+  const keywords = ready ? (
+    <>
+      {readingKeywords ? <LibraryReadingKeywords key={user?.id} data={readingKeywords} library={userLibrary} /> : null}
+      {overview.keywordsError ? retryNotice(overview.keywordsError) : null}
+    </>
+  ) : null;
+  const reviews = ready ? (
+    <>
+      {myReviews.length > 0 ? (
+        <TouchableOpacity style={styles.reviewsSummaryRow} accessibilityRole="button" onPress={openReviewListModal}>
+          <View style={styles.reviewsSummaryLeft}>
+            <Text style={styles.reviewsSummaryCount}>{myReviews.length}</Text>
+            <Text style={styles.reviewsSummaryLabel}>내가 쓴 리뷰</Text>
+          </View>
+          <Text style={styles.reviewsSummaryArrow}>전체 보기 →</Text>
+        </TouchableOpacity>
+      ) : null}
+      {hasBooks || myReviews.length > 0 || overview.reviewsError ? (
+        <>
+          <View style={styles.sectionHeader}><Text style={styles.sectionTitle}>나의 최근 리뷰</Text></View>
+          <View style={styles.sectionDividerTop} />
+          {overview.reviewsError ? retryNotice(overview.reviewsError) : null}
+          {overview.reviews === null ? !overview.reviewsError
+            ? <Text style={styles.loadingText}>리뷰를 불러오고 있어요.</Text> : null
+            : myReviews.length ? myReviews.slice(0, 3).map((review, index) => (
+              <React.Fragment key={review.id}>
+                {index ? <View style={styles.sectionDivider} /> : null}
+                {renderReviewItem({ item: review })}
+              </React.Fragment>
+            )) : <Text style={styles.emptySectionText}>아직 작성한 리뷰가 없습니다.</Text>}
+        </>
+      ) : null}
+    </>
+  ) : null;
+  const recentNotifications = ready && notifications.length > 0 ? (
+    <>
+      <View style={styles.sectionHeader}>
+        <Text style={styles.sectionTitle}>최근 알림</Text>
+        <View style={styles.notificationHeaderActions}>
+          {unreadCount > 0 && <Text style={styles.notificationBadge}>{unreadCount}개 새 알림</Text>}
+          {hasUnreadNotifications && <AppButton title="모두 읽음" compact variant="ghost" onPress={handleMarkAllNotifications} />}
+        </View>
+      </View>
+      <View style={styles.sectionDividerTop} />
+      {limitedNotifications.map((notification, index) => (
+        <React.Fragment key={notification.id}>
+          {index > 0 && <View style={styles.sectionDivider} />}
+          <TouchableOpacity style={[styles.notificationItem, !notification.read && styles.notificationUnreadItem]}
+            onPress={() => handleNotificationPress(notification.id)}>
+            {!notification.read && <View style={styles.notificationUnreadDot} />}
+            <View style={styles.notificationCopy}>
+              <Text style={styles.notificationMessage}>{notification.message}</Text>
+              <Text style={styles.notificationMeta}>{new Date(notification.createdAt).toLocaleString()}</Text>
+            </View>
+          </TouchableOpacity>
+        </React.Fragment>
+      ))}
+    </>
+  ) : null;
+  const accountLinks = ready ? (
+    <View style={[styles.accountLinks, wide && styles.accountLinksWide]}>
+      <AppButton title="개인정보처리방침" variant="ghost" compact onPress={() => router.push('/privacy')} />
+      <AppButton title="회원 탈퇴" variant="ghost" compact onPress={() => router.push('/settings/account')} />
+    </View>
+  ) : null;
+
   return (
     <TabScreen testID="library-tab-screen">
       <ScrollView style={styles.container} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
@@ -137,113 +239,40 @@ export default function MyLibraryScreen() {
             </View>
           ) : null}
         </TabHeader>
-        {isAuthenticated && user ? (
-          <LibraryProfile key={user.id} user={user} />
-        ) : <LibraryDiscovery guest />}
-
-        {isAuthenticated && !overview.library ? overview.libraryError
-          ? <ScreenState title="서재를 불러오지 못했어요" description="연결 상태를 확인하고 다시 시도해주세요."
-            action="다시 시도" onAction={overview.reload} />
-          : <BookListSkeleton layout="library" label="서재의 책을 불러오고 있어요" /> : null}
-
-        {isAuthenticated && overview.library ? (
-          <>
-            {overview.libraryError ? retryNotice(overview.libraryError) : null}
-            {hasBooks ? (
-              <>
-                <View style={styles.statsRow}>
-                  {statItems.map((item, index) => (
-                    <React.Fragment key={item.label}>
-                      {index ? <View style={styles.statDivider} /> : null}
-                      <TouchableOpacity style={styles.statItem} accessibilityRole="button"
-                        accessibilityLabel={`${item.label} ${item.books.length}권`} onPress={() => openBookListModal(item.label, item.status)}>
-                        <Text style={styles.statCount}>{item.books.length}</Text>
-                        <Text style={styles.statLabel}>{item.label}</Text>
-                      </TouchableOpacity>
-                    </React.Fragment>
-                  ))}
-                </View>
-                {statItems.map(item => (
-                  <LibraryShelf key={item.status} title={item.title} books={item.books} watchedIds={watchedIds}
-                    onShowAll={() => openBookListModal(item.title, item.status)} onManage={book => manage(book, item.status)}
-                    onImport={item.status === ReadingStatus.TO_READ ? openLibraryImport : undefined}
-                    availability={item.status === ReadingStatus.TO_READ ? availability : undefined}
-                    note={item.status === ReadingStatus.TO_READ ? toReadNote : undefined}
-                    onNote={item.status === ReadingStatus.TO_READ && !user?.library_code ? () => router.push('/settings/library') : undefined} />
-                ))}
-                <LibraryDiscovery compact />
-              </>
-            ) : <LibraryDiscovery />}
-            {readingKeywords && overview.library ? <LibraryReadingKeywords key={user?.id} data={readingKeywords} library={userLibrary} /> : null}
-
-            {overview.keywordsError ? retryNotice(overview.keywordsError) : null}
-            {myReviews.length > 0 ? (
-              <TouchableOpacity style={styles.reviewsSummaryRow} accessibilityRole="button" onPress={openReviewListModal}>
-                <View style={styles.reviewsSummaryLeft}>
-                  <Text style={styles.reviewsSummaryCount}>{myReviews.length}</Text>
-                  <Text style={styles.reviewsSummaryLabel}>내가 쓴 리뷰</Text>
-                </View>
-                <Text style={styles.reviewsSummaryArrow}>전체 보기 →</Text>
-              </TouchableOpacity>
-            ) : null}
-            {hasBooks || myReviews.length > 0 || overview.reviewsError ? (
-              <>
-            <View style={styles.sectionHeader}><Text style={styles.sectionTitle}>나의 최근 리뷰</Text></View>
-            <View style={styles.sectionDividerTop} />
-            {overview.reviewsError ? retryNotice(overview.reviewsError) : null}
-            {overview.reviews === null ? !overview.reviewsError
-              ? <Text style={styles.loadingText}>리뷰를 불러오고 있어요.</Text> : null
-              : myReviews.length ? myReviews.slice(0, 3).map((review, index) => (
-                <React.Fragment key={review.id}>
-                  {index ? <View style={styles.sectionDivider} /> : null}
-                  {renderReviewItem({ item: review })}
-                </React.Fragment>
-              )) : <Text style={styles.emptySectionText}>아직 작성한 리뷰가 없습니다.</Text>}
-              </>
-            ) : null}
-            {notifications.length > 0 ? (
-              <>
-          {/* ── Notifications ── */}
-          <View style={styles.sectionHeader}>
-            <Text style={styles.sectionTitle}>최근 알림</Text>
-            <View style={styles.notificationHeaderActions}>
-              {unreadCount > 0 && (
-                <Text style={styles.notificationBadge}>{unreadCount}개 새 알림</Text>
-              )}
-              {hasUnreadNotifications && (
-                <AppButton title="모두 읽음" compact variant="ghost" onPress={handleMarkAllNotifications} />
-              )}
+        {!isAuthenticated ? <View style={wide ? styles.wideGuest : undefined}><LibraryDiscovery guest /></View>
+          : wide ? (
+            // 데스크탑: 왼쪽에 계정·요약을 붙여 두고, 오른쪽에 책장을 격자로 펼친다.
+            <View style={styles.wideColumns}>
+              <View style={styles.wideSide}>
+                {profile}
+                {stats}
+                {discovery}
+                {accountLinks}
+              </View>
+              <View style={styles.wideMain}>
+                {loading}
+                {shelves}
+                {keywords}
+                {reviews}
+                {recentNotifications}
+              </View>
             </View>
-          </View>
-          <View style={styles.sectionDividerTop} />
-
-          {limitedNotifications.map((notification, index) => (
-              <React.Fragment key={notification.id}>
-                {index > 0 && <View style={styles.sectionDivider} />}
-                <TouchableOpacity
-                  style={[styles.notificationItem, !notification.read && styles.notificationUnreadItem]}
-                  onPress={() => handleNotificationPress(notification.id)}
-                >
-                  {!notification.read && <View style={styles.notificationUnreadDot} />}
-                  <View style={styles.notificationCopy}>
-                    <Text style={styles.notificationMessage}>{notification.message}</Text>
-                    <Text style={styles.notificationMeta}>
-                      {new Date(notification.createdAt).toLocaleString()}
-                    </Text>
-                  </View>
-                </TouchableOpacity>
-              </React.Fragment>
-          ))}              </>
-            ) : null}
-            <View style={styles.accountLinks}>
-              <AppButton title="개인정보처리방침" variant="ghost" compact onPress={() => router.push('/privacy')} />
-              <AppButton title="회원 탈퇴" variant="ghost" compact onPress={() => router.push('/settings/account')} />
-            </View>
-          </>
-        ) : null}
-        <Modal animationType="slide" transparent visible={!!modalTitle} onRequestClose={closeModal}>
-          <View style={styles.modalOverlay}>
-            <View style={[styles.modalContent, { paddingBottom: insets.bottom }]} role="dialog" aria-modal accessibilityViewIsModal accessibilityLabel={modalTitle}>
+          ) : (
+            <>
+              {profile}
+              {loading}
+              {stats}
+              {shelves}
+              {discovery}
+              {keywords}
+              {reviews}
+              {recentNotifications}
+              {accountLinks}
+            </>
+          )}
+        <Modal animationType={wide ? 'fade' : 'slide'} transparent visible={!!modalTitle} onRequestClose={closeModal}>
+          <View style={[styles.modalOverlay, wide && styles.modalOverlayWide]}>
+            <View style={[styles.modalContent, wide && styles.modalContentWide, { paddingBottom: insets.bottom }]} role="dialog" aria-modal accessibilityViewIsModal accessibilityLabel={modalTitle}>
               <View style={styles.modalTitleRow}>
                 <Text accessibilityRole="header" style={styles.modalTitle}>{modalTitle}</Text>
                 <AppButton title="닫기" variant="ghost" compact onPress={closeModal} />
@@ -267,8 +296,8 @@ export default function MyLibraryScreen() {
                       <Text style={styles.modalFilterNote}>{availabilityAsOf(availability)} · 그 뒤에 바뀌었을 수 있어요</Text>
                     </View>
                   ) : null}
-                  <FlatList data={modalBooks} renderItem={renderBookItem} keyExtractor={(item) => String(item.id)}
-                    contentContainerStyle={styles.modalBookListContent} numColumns={2} />
+                  <FlatList key={wide ? 'wide' : 'narrow'} data={modalBooks} renderItem={renderBookItem} keyExtractor={(item) => String(item.id)}
+                    contentContainerStyle={styles.modalBookListContent} numColumns={wide ? 5 : 2} />
                   </>
                 ) : <Text style={styles.emptySectionText}>등록된 책이 없습니다.</Text>}
             </View>

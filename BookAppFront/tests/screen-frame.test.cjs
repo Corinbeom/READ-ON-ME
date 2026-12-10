@@ -13,13 +13,16 @@ const context = { exports: {} };
 vm.runInNewContext(outputText, context);
 const { usesWideFrame, isWideViewport, wideBreakpoint } = context.exports;
 
-test('only the logged-out home and the trial spread into two columns', () => {
-  assert.equal(usesWideFrame('/', false), true);
-  assert.equal(usesWideFrame('/try', false), true);
-  assert.equal(usesWideFrame('/try/', true), true);
-  assert.equal(usesWideFrame('/', true), false);
-  assert.equal(usesWideFrame('/search', false), false);
-  assert.equal(usesWideFrame('/auth/register', false), false);
+test('screens that lay out many books use the wide frame; forms stay narrow', () => {
+  assert.equal(usesWideFrame('/'), true);
+  assert.equal(usesWideFrame('/try/'), true);
+  assert.equal(usesWideFrame('/search'), true);
+  assert.equal(usesWideFrame('/my-library'), true);
+  assert.equal(usesWideFrame('/ai-books'), true);
+  assert.equal(usesWideFrame('/book/9788936434120'), true);
+  assert.equal(usesWideFrame('/auth/register'), false);
+  assert.equal(usesWideFrame('/settings/library'), false);
+  assert.equal(usesWideFrame('/notifications'), false);
 });
 
 test('desktop layout starts at the breakpoint on web only', () => {

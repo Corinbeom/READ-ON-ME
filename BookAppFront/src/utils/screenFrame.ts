@@ -1,10 +1,12 @@
 /** 웹 넓은 화면에서 이 폭 이상이면 데스크탑 배치를 쓴다. */
 export const wideBreakpoint = 1024;
 
-/** 데스크탑 배치에서 두 칸으로 펼치는 화면: 가입 전 첫 화면과 체험 화면만. */
-export function usesWideFrame(pathname: string, isAuthenticated: boolean) {
+// 책을 여러 권 펼쳐 보는 화면만 넓은 틀을 쓴다. 로그인·설정 같은 입력 화면은 좁은 칸이 읽기 쉽다.
+const widePaths = new Set(['/', '/try', '/search', '/my-library', '/ai-books']);
+
+export function usesWideFrame(pathname: string) {
   const path = pathname.replace(/\/+$/, '') || '/';
-  return path === '/try' || (path === '/' && !isAuthenticated);
+  return widePaths.has(path) || path.startsWith('/book/');
 }
 
 export function isWideViewport(platform: string, width: number) {

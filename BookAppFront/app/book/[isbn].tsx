@@ -20,6 +20,7 @@ import {
   Text,
   TouchableOpacity,
   FlatList,
+  ScrollView,
   KeyboardAvoidingView,
   Platform,
 } from 'react-native';
@@ -36,6 +37,7 @@ import { Review } from '@/src/types/review';
 import { getBookDetailScreenStyles } from '../../src/styles/BookDetailScreen.styles';
 import { BookDto } from '../../src/types/BookDto';
 import { useColorScheme } from '@/hooks/useColorScheme';
+import { useWideLayout } from '@/hooks/useWideLayout';
 import { rememberBookView } from '@/hooks/useRecentBooks';
 
 import { createLatestBookRequest } from '@/src/utils/latestBookRequest';
@@ -51,6 +53,7 @@ export default function BookDetailScreen() {
 
   const colorScheme = useColorScheme() ?? 'dark';
   const styles = getBookDetailScreenStyles(colorScheme);
+  const wide = useWideLayout();
 
   const { isAuthenticated, user } = useSelector((state: RootState) => state.auth);
   const { reviews: loadedReviews, submitting, list: reviewList } = useSelector((state: RootState) => state.reviews);
@@ -256,6 +259,71 @@ export default function BookDetailScreen() {
     );
   }
 
+  const side = (
+    <>
+      {/* ── Cover ── */}
+      <View style={styles.coverSection}>
+        <BookCover uri={book?.thumbnail} lookupIsbn={bookIsbn} style={styles.cover} />
+      </View>
+
+      {/* ── Title / Meta ── */}
+      <View style={styles.titleSection}>
+        <Text style={[styles.title, { fontStyle: serifAccentFontStyle(book?.title, Platform.OS) }]}>{book?.title}</Text>
+        <Text style={styles.meta}>{book?.authors}</Text>
+      </View>
+
+      {isAuthenticated && user && book ? (book.id ? <BookLibraryStatus bookId={book.id} userId={user.id} />
+        : <NewBookLibraryStatus key={bookIsbn} isbn={bookIsbn} userId={user.id} onSaved={id => setBook(current =>
+            current?.isbn13 === bookIsbn ? { ...current, id } : current)} />)
+        : !isAuthenticated && bookIsbn ? <GuestBookLibraryStatus isbn={bookIsbn} /> : null}
+
+      {isAuthenticated && user && bookIsbn ? (
+        <LibraryAvailabilityLine isbn={bookIsbn} libraryCode={user.library_code} bookId={book?.id} title={book?.title} />
+      ) : null}
+    </>
+  );
+  const details = (
+    <>
+      {/* ── Description ── */}
+      <View style={styles.descriptionSection}>
+        <Text style={styles.sectionLabel}>소개</Text>
+        <Text
+          style={styles.description}
+          numberOfLines={isDescriptionExpanded ? undefined : 6}
+          ellipsizeMode="tail"
+        >
+          {description || '소개 정보가 없습니다.'}
+        </Text>
+        {source && <BookSourceLink source={source} />}
+        {description.length > 200 && (
+          <AppButton compact variant="ghost" title={isDescriptionExpanded ? '접기' : '더보기'}
+            style={{ alignSelf: 'flex-start', paddingHorizontal: 0 }} onPress={() => setIsDescriptionExpanded((prev) => !prev)} />
+        )}
+      </View>
+
+      {/* ── Reviews Header ── */}
+      <View style={styles.reviewHeaderRow}>
+        <Text style={styles.reviewSectionTitle}>리뷰</Text>
+        <View style={styles.sortContainer}>
+          <AppButton compact title="최신순" variant={sort === 'latest' ? 'secondary' : 'ghost'} accessibilityState={{ selected: sort === 'latest' }} onPress={() => setSort('latest')} />
+          <AppButton compact title="좋아요순" variant={sort === 'likes' ? 'secondary' : 'ghost'} accessibilityState={{ selected: sort === 'likes' }} onPress={() => setSort('likes')} />
+        </View>
+      </View>
+
+      <View style={styles.reviewDividerTop} />
+
+      {reviewStatus === 'failed' && book?.id ? (
+        <ScreenState title="리뷰를 불러오지 못했어요" action="다시 시도"
+          onAction={reloadReviews} />
+      ) : null}
+      {reviewStatus === 'ready' && reviews.length === 0 && (
+        <Text style={styles.noReviews}>
+          아직 작성된 리뷰가 없어요.{'\n'}첫 번째 리뷰를 남겨보세요.
+        </Text>
+      )}
+    </>
+  );
+
   return (
     <KeyboardAvoidingView
       style={{ flex: 1 }}
@@ -263,72 +331,15 @@ export default function BookDetailScreen() {
       keyboardVerticalOffset={Platform.OS === 'ios' ? headerHeight : 0}
     >
       <Stack.Screen options={{ title: book?.title || '책 상세', headerTitle: '' }} />
+      {/* 데스크탑: 왼쪽에 표지와 서재 버튼을 두고, 소개와 리뷰는 오른쪽에서 따로 스크롤한다. */}
+      <View style={wide ? styles.wideColumns : styles.fill}>
+      {wide ? <ScrollView style={styles.wideSide} contentContainerStyle={{ paddingBottom: Spacing.xl }}>{side}</ScrollView> : null}
       <FlatList
         ref={flatListRef}
         contentContainerStyle={{ paddingBottom: Spacing.xl + insets.bottom }}
         keyboardShouldPersistTaps="handled"
-        style={{ backgroundColor: styles.container.backgroundColor }}
-        ListHeaderComponent={
-          <>
-            {/* ── Cover ── */}
-            <View style={styles.coverSection}>
-              <BookCover uri={book?.thumbnail} lookupIsbn={bookIsbn} style={styles.cover} />
-            </View>
-
-            {/* ── Title / Meta ── */}
-            <View style={styles.titleSection}>
-              <Text style={[styles.title, { fontStyle: serifAccentFontStyle(book?.title, Platform.OS) }]}>{book?.title}</Text>
-              <Text style={styles.meta}>{book?.authors}</Text>
-            </View>
-
-            {isAuthenticated && user && book ? (book.id ? <BookLibraryStatus bookId={book.id} userId={user.id} />
-              : <NewBookLibraryStatus key={bookIsbn} isbn={bookIsbn} userId={user.id} onSaved={id => setBook(current =>
-                  current?.isbn13 === bookIsbn ? { ...current, id } : current)} />)
-              : !isAuthenticated && bookIsbn ? <GuestBookLibraryStatus isbn={bookIsbn} /> : null}
-
-            {isAuthenticated && user && bookIsbn ? (
-              <LibraryAvailabilityLine isbn={bookIsbn} libraryCode={user.library_code} bookId={book?.id} title={book?.title} />
-            ) : null}
-
-            {/* ── Description ── */}
-            <View style={styles.descriptionSection}>
-              <Text style={styles.sectionLabel}>소개</Text>
-              <Text
-                style={styles.description}
-                numberOfLines={isDescriptionExpanded ? undefined : 6}
-                ellipsizeMode="tail"
-              >
-                {description || '소개 정보가 없습니다.'}
-              </Text>
-              {source && <BookSourceLink source={source} />}
-              {description.length > 200 && (
-                <AppButton compact variant="ghost" title={isDescriptionExpanded ? '접기' : '더보기'}
-                  style={{ alignSelf: 'flex-start', paddingHorizontal: 0 }} onPress={() => setIsDescriptionExpanded((prev) => !prev)} />
-              )}
-            </View>
-
-            {/* ── Reviews Header ── */}
-            <View style={styles.reviewHeaderRow}>
-              <Text style={styles.reviewSectionTitle}>리뷰</Text>
-              <View style={styles.sortContainer}>
-                <AppButton compact title="최신순" variant={sort === 'latest' ? 'secondary' : 'ghost'} accessibilityState={{ selected: sort === 'latest' }} onPress={() => setSort('latest')} />
-                <AppButton compact title="좋아요순" variant={sort === 'likes' ? 'secondary' : 'ghost'} accessibilityState={{ selected: sort === 'likes' }} onPress={() => setSort('likes')} />
-              </View>
-            </View>
-
-            <View style={styles.reviewDividerTop} />
-
-            {reviewStatus === 'failed' && book?.id ? (
-              <ScreenState title="리뷰를 불러오지 못했어요" action="다시 시도"
-                onAction={reloadReviews} />
-            ) : null}
-            {reviewStatus === 'ready' && reviews.length === 0 && (
-              <Text style={styles.noReviews}>
-                아직 작성된 리뷰가 없어요.{'\n'}첫 번째 리뷰를 남겨보세요.
-              </Text>
-            )}
-          </>
-        }
+        style={[{ backgroundColor: styles.container.backgroundColor }, wide && styles.wideMain]}
+        ListHeaderComponent={wide ? details : <>{side}{details}</>}
         data={reviews}
         keyExtractor={(item) => item.id.toString()}
         ItemSeparatorComponent={() => <View style={styles.reviewDivider} />}
@@ -393,6 +404,7 @@ export default function BookDetailScreen() {
           </View>
         }
       />
+      </View>
     </KeyboardAvoidingView>
   );
 }
