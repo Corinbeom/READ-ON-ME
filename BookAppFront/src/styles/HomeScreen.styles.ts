@@ -25,7 +25,8 @@ export const getHomeScreenStyles = (colorScheme: 'light' | 'dark') => {
     aiActions: { gap: Spacing.sm },
     aiSectionWide: { borderBottomWidth: 0 },
     aiTitleWide: { ...Typography.display, fontSize: 36, lineHeight: 50 },
-    aiSubtitleWide: { ...Typography.body, marginTop: Spacing.sm },
+    // 가입 전 소개 문장은 첫 화면의 핵심 설명이라 본문 크기로 둔다.
+    aiSubtitleGuest: { ...Typography.body, marginTop: Spacing.sm },
     wideHero: { flexDirection: 'row', alignItems: 'flex-start', gap: Spacing.lg },
     wideColumn: { flex: 1, minWidth: 0 },
     // 오른쪽 예시가 길어도 왼쪽 소개와 체험 버튼이 화면에 남도록 고정한다(웹 전용 값).
