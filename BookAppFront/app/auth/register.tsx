@@ -4,13 +4,13 @@ import { View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useDispatch, useSelector } from 'react-redux';
 import { AppDispatch, RootState } from '@/src/store';
-import { signUp } from '@/src/store/authSlice';
+import { signIn, signUp } from '@/src/store/authSlice';
 import AuthScreen from '@/components/AuthScreen';
 import AppButton from '@/components/ui/AppButton';
 import { FormField } from '@/components/ui/AppTextInput';
 import { ThemedText } from '@/components/ThemedText';
 import { Spacing, Typography } from '@/src/styles/designTokens';
-import { authReturnParams } from '@/src/utils/aiSearchEntry';
+import { authReturnHref, authReturnParams } from '@/src/utils/aiSearchEntry';
 
 const validationRules = {
   nickname: { minLength: 2, maxLength: 10, message: '닉네임은 2-10자 사이여야 합니다' },
@@ -59,6 +59,14 @@ export default function RegisterScreen() {
     try {
       const result = await dispatch(signUp({ nickname, email, password, birth_year: birthYear }));
       if (signUp.fulfilled.match(result)) {
+        // 가입하자마자 같은 정보로 로그인해, 체험에서 온 사람이 로그인 화면을 한 번 더 거치지 않게 한다.
+        const signedIn = await dispatch(signIn({ email, password }));
+        if (signIn.fulfilled.match(signedIn)) {
+          const destination = authReturnHref(returnParams);
+          if (destination === '/') router.replace(destination);
+          else router.dismissTo(destination);
+          return;
+        }
         customAlert('성공', '회원가입이 완료되었습니다!', [{ text: '로그인하기', onPress: () => router.replace({ pathname: '/auth/login', params: returnParams }) }]);
       } else {
         const payload = result.payload as any;
