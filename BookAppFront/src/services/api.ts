@@ -8,6 +8,7 @@ import { ReadingStatus } from '../types/readingStatus'
 import type { HomeRecommendations } from '../types/homeRecommendations';
 import type { ImportCommitResponse, ImportPreviewResponse } from '../types/libraryImport';
 import type { BookDto } from '../types/BookDto';
+import type { GuestBorrowable } from '../utils/guestTrial';
 import type { AiSearchTiming } from '../utils/aiSearchTiming';
 import type { AiSearchSource } from '../utils/myListSearch';
 import type { Attention, AttentionItem, GalpiQuality, Growth } from '../utils/operationsInsights';
@@ -476,11 +477,22 @@ export const libraryLookupApi = {
   setMine: (library: Pick<LibraryInfo, 'libCode' | 'libName'>) =>
     api.put<{ data: { libCode: string; libName: string } }>('/api/users/me/library', library),
   clearMine: () => api.delete('/api/users/me/library'),
-  mine: (signal?: AbortSignal) => api.get<{ data: LibraryDetail }>('/api/users/me/library', { signal }),
+  mine: (signal?: AbortSignal, options?: LocalRequestOptions) =>
+    api.get<{ data: LibraryDetail }>('/api/users/me/library', { signal, ...options }),
   availability: (isbn13: string, signal?: AbortSignal) =>
     api.get<{ data: LibraryAvailability }>(`/api/library-availability/${isbn13}`, { signal }),
   availabilities: (isbns: string[], signal?: AbortSignal) =>
     api.post<{ data: Record<string, LibraryAvailability> }>('/api/library-availability/batch', { isbns }, { signal }),
+};
+
+// 🧪 가입 전 체험(로그인 없이): 목록의 대출 여부 → 갈피 두 권
+const handledHere: LocalRequestOptions = { handleErrorLocally: true };
+export const guestTrialApi = {
+  borrowable: (body: { libCode: string; libName: string; text: string }, signal?: AbortSignal) =>
+    api.post<{ data: GuestBorrowable }>('/api/guest/borrowable', body, { signal, timeout: libraryImportTimeoutMs, ...handledHere }),
+  pick: (query: string, books: { isbn13: string; title: string; authors: string[] }[], signal?: AbortSignal) =>
+    api.post<{ data: { books: AiSearchBook[]; status: string; reasonCode: string | null } }>('/api/guest/pick', { query, books },
+      { signal, timeout: 70000, ...handledHere }),
 };
 
 export type LibraryWatch = { bookId: number; isbn13: string; lastAvailable: boolean | null; lastCheckedOn: string | null };

@@ -27,8 +27,8 @@ import { useColorScheme } from '@/hooks/useColorScheme';
 import { Colors } from '@/constants/Colors';
 
 const homeUrl = 'https://read-on-me-beta.pages.dev/';
-const shareTitle = 'Read On Me · 읽고 싶은 책은 쌓였는데, 오늘 뭐 읽지?';
-const shareDescription = '메모장에 쌓아 둔 읽고 싶은 책 목록을 붙여넣으세요. AI 사서 갈피가 오늘 상황에 맞는 두 권을 골라 근거와 함께 비교해 드려요.';
+const shareTitle = 'Read On Me · 읽고 싶은 책 중 오늘 빌릴 수 있는 책에서 골라 드려요';
+const shareDescription = '동네 도서관을 고르고 읽고 싶은 책 목록을 붙여넣으세요. 지금 대출 가능한 책 가운데 AI 사서 갈피가 오늘 상황에 맞는 두 권을 골라 드려요. 가입 없이 해 볼 수 있어요.';
 
 export default function HomeScreen() {
   const [modalVisible, setModalVisible] = useState(false);
@@ -95,8 +95,10 @@ export default function HomeScreen() {
         <Text style={styles.issueBarText}>다음에 읽을 한 권</Text>
       </View>
 
+      {/* 가입 전 체험의 대출 확인은 갈피 없이도 되므로, 비로그인 첫 화면은 갈피 상태와 상관없이 보인다. */}
+      {!isAuthenticated && <HomeAiPrompt />}
       <GalpiAvailability>
-        <HomeAiPrompt />
+        {isAuthenticated && <HomeAiPrompt />}
         {!isAuthenticated && <HomeGalpiExample />}
         <HomeBookCollection />
       </GalpiAvailability>

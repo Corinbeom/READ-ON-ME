@@ -2,11 +2,13 @@ import { useEffect, useMemo, useState } from 'react';
 import { useIsFocused } from '@react-navigation/native';
 import { router } from 'expo-router';
 import { Text, View } from 'react-native';
+import { useSelector } from 'react-redux';
 
 import BookmarkMascot from '@/components/BookmarkMascot';
 import AppButton from '@/components/ui/AppButton';
 import { useColorScheme } from '@/hooks/useColorScheme';
 import { getHomeScreenStyles } from '@/src/styles/HomeScreen.styles';
+import type { RootState } from '@/src/store';
 import { aiSearchHref } from '@/src/utils/aiSearchEntry';
 
 const PROMPTS = [
@@ -22,6 +24,7 @@ export default function HomeAiPrompt() {
   const colorScheme = useColorScheme() ?? 'light';
   const styles = useMemo(() => getHomeScreenStyles(colorScheme), [colorScheme]);
   const focused = useIsFocused();
+  const isAuthenticated = useSelector((state: RootState) => state.auth.isAuthenticated);
   const [typedText, setTypedText] = useState('');
   const [promptIdx, setPromptIdx] = useState(0);
   const [isTyping, setIsTyping] = useState(true);
@@ -55,19 +58,33 @@ export default function HomeAiPrompt() {
   return (
     <View style={styles.aiSection} testID="home-ai-discovery">
       <View style={styles.aiContent}>
-        <View style={styles.aiCopy}>
-          <Text style={styles.aiLabel}>AI 사서 갈피</Text>
-          <Text accessibilityRole="header" style={styles.aiTitle}>읽고 싶은 책은 쌓였는데,{`\n`}오늘 뭐 읽지?</Text>
-          <Text style={styles.aiSubtitle}>목록을 붙여넣고 오늘 상황을 말하면, 갈피가 그중 두 권을 골라 비교해 드려요.</Text>
-        </View>
+        {isAuthenticated ? (
+          <View style={styles.aiCopy}>
+            <Text style={styles.aiLabel}>AI 사서 갈피</Text>
+            <Text accessibilityRole="header" style={styles.aiTitle}>읽고 싶은 책은 쌓였는데,{`\n`}오늘 뭐 읽지?</Text>
+            <Text style={styles.aiSubtitle}>목록을 붙여넣고 오늘 상황을 말하면, 갈피가 그중 두 권을 골라 비교해 드려요.</Text>
+          </View>
+        ) : (
+          <View style={styles.aiCopy}>
+            <Text style={styles.aiLabel}>내 목록 × 동네 도서관 × AI 사서 갈피</Text>
+            <Text accessibilityRole="header" style={styles.aiTitle}>읽고 싶은 책 중에서,{`\n`}오늘 빌릴 수 있는 책으로{`\n`}골라 드려요</Text>
+            <Text style={styles.aiSubtitle}>도서관을 고르고 목록을 붙여넣으면, 지금 대출 가능한 책을 찾아 갈피가 오늘 상황에 맞는 두 권을 골라요. 가입 없이 해 볼 수 있어요.</Text>
+          </View>
+        )}
         <BookmarkMascot state="idle" size={60} compact />
       </View>
       <Text testID="home-typing-prompt" aria-hidden style={styles.aiPromptText} numberOfLines={1}>
         예: {typedText}<Text style={{ opacity: cursorOn ? 1 : 0 }}>|</Text>
       </Text>
       <View style={styles.aiActions}>
-        <AppButton title="오늘 읽을 책 골라 받기" onPress={() => router.push(aiSearchHref())} />
-        <AppButton title="읽고 싶은 책 목록 붙여넣기" variant="secondary" onPress={() => router.push('/library-import')} />
+        {isAuthenticated ? (
+          <>
+            <AppButton title="오늘 읽을 책 골라 받기" onPress={() => router.push(aiSearchHref())} />
+            <AppButton title="읽고 싶은 책 목록 붙여넣기" variant="secondary" onPress={() => router.push('/library-import')} />
+          </>
+        ) : (
+          <AppButton title="가입 없이 해 보기" onPress={() => router.push('/try')} accessibilityHint="도서관을 고르고 목록을 붙여넣는 화면으로 이동해요." />
+        )}
       </View>
     </View>
   );

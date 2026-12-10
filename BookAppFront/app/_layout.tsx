@@ -17,6 +17,7 @@ import NotificationToast from '@/components/NotificationToast';
 import AppButton from '@/components/ui/AppButton';
 import WebAlertHost from '@/components/WebAlertHost';
 import SignupRefTracker from '@/components/SignupRefTracker';
+import GuestTrialClaimer from '@/components/GuestTrialClaimer';
 import { SCREEN_LAYOUT } from '@/src/styles/screenLayout';
 import { Typography } from '@/src/styles/designTokens';
 import { getProfile, setToken, logout } from '@/src/store/authSlice';
@@ -159,6 +160,7 @@ export default function RootLayout() {
         <NotificationListener />
         <WebAlertHost />
         <SignupRefTracker />
+        <GuestTrialClaimer />
         <Stack
           screenOptions={{
             headerStyle: {
@@ -196,6 +198,10 @@ export default function RootLayout() {
           })} />
           <Stack.Screen name="privacy" options={({ navigation }) => ({
             title: '개인정보처리방침',
+            headerLeft: navigation.canGoBack() ? undefined : () => <HomeHeaderButton />,
+          })} />
+          <Stack.Screen name="try" options={({ navigation }) => ({
+            title: '가입 없이 해 보기',
             headerLeft: navigation.canGoBack() ? undefined : () => <HomeHeaderButton />,
           })} />
           <Stack.Screen name="library-import" options={({ navigation }) => ({

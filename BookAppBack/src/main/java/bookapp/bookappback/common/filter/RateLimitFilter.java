@@ -25,6 +25,8 @@ import java.time.Duration;
  * - POST /api/ai/search, /api/ai/jobs : 사용자별 분당 20회 (조회 폴링 제외)
  * - POST /api/library/import/preview, /commit : 사용자별 분당 10회 (둘이 한도를 공유)
  * - POST /api/library-availability/batch : 사용자별 분당 10회 (요청마다 최대 50권)
+ * - GET /api/libraries : 사용자(비로그인은 IP)별 분당 30회
+ * - POST /api/guest/borrowable : IP별 분당 5회 (요청마다 최대 20권), /api/guest/pick : IP별 분당 3회 (하루 한도는 서비스에서)
  *
  * Redis 키: "rate:{endpoint}:{subject}" — TTL 1분
  * INCR은 원자적 연산이므로 다중 인스턴스 환경에서도 안전.
@@ -46,6 +48,8 @@ public class RateLimitFilter extends OncePerRequestFilter {
     private static final long LIBRARY_AVAILABILITY_LIMIT = 60;
     private static final long LIBRARY_LIST_LIMIT = 30;
     private static final long LIBRARY_AVAILABILITY_BATCH_LIMIT = 10;
+    private static final long GUEST_BORROWABLE_LIMIT = 5;
+    private static final long GUEST_PICK_LIMIT = 3;
 
     @Override
     protected void doFilterInternal(
@@ -83,7 +87,9 @@ public class RateLimitFilter extends OncePerRequestFilter {
             // 정보나루 일일 호출 한도를 사용자 한 명이 다 쓰지 못하게 한다.
             boolean availabilityLookup = path.startsWith("/api/library-availability/");
             var auth = SecurityContextHolder.getContext().getAuthentication();
-            if (auth != null && auth.getPrincipal() instanceof UserDetailsImpl &&
+            boolean signedIn = auth != null && auth.getPrincipal() instanceof UserDetailsImpl;
+            // 도서관 목록은 가입 전 체험에도 열려 있어 비로그인도 IP로 센다.
+            if ((signedIn || !availabilityLookup) &&
                     !consumeOrRespond(request, response, availabilityLookup ? "library-availability" : "library-list",
                             availabilityLookup ? LIBRARY_AVAILABILITY_LIMIT : LIBRARY_LIST_LIMIT)) {
                 return;
@@ -92,6 +98,13 @@ public class RateLimitFilter extends OncePerRequestFilter {
             var auth = SecurityContextHolder.getContext().getAuthentication();
             if (auth != null && auth.getPrincipal() instanceof UserDetailsImpl &&
                     !consumeOrRespond(request, response, "library-availability-batch", LIBRARY_AVAILABILITY_BATCH_LIMIT)) {
+                return;
+            }
+        } else if ("POST".equals(request.getMethod()) &&
+                (path.equals("/api/guest/borrowable") || path.equals("/api/guest/pick"))) {
+            boolean pick = path.endsWith("/pick");
+            if (!consumeOrRespond(request, response, pick ? "guest-pick" : "guest-borrowable",
+                    pick ? GUEST_PICK_LIMIT : GUEST_BORROWABLE_LIMIT)) {
                 return;
             }
         } else if ("POST".equals(request.getMethod()) &&
