@@ -85,7 +85,8 @@ export default function HomeScreen() {
           ) : (
             <View style={styles.authButtons}>
               <AppButton title="로그인" variant="secondary" compact onPress={() => router.push('/auth/login')} />
-              <AppButton title="회원가입" compact onPress={() => router.push('/auth/register')} />
+              {/* 데스크탑에서는 소개의 체험 버튼 하나만 검정 주 버튼으로 둔다. */}
+              <AppButton title="회원가입" compact variant={wideGuest ? 'secondary' : undefined} onPress={() => router.push('/auth/register')} />
             </View>
           )}
         </View>
