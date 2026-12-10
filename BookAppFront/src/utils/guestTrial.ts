@@ -53,6 +53,13 @@ export const scopeNote: Record<PickScope, string> = {
   all: '도서관에 있는 책이 두 권이 안 돼서, 붙여넣은 목록 전체에서 골랐어요.',
 };
 
+/** 결과 위 안내. 갈피는 책 소개에서 근거를 찾은 책만 고르므로 한 권만 돌아올 수 있다. */
+export function pickNote(scope: PickScope, count: number) {
+  return count === 1
+    ? `${scopeNote[scope]} 오늘 상황에 맞는 근거를 책 소개에서 찾은 책이 한 권뿐이라, 한 권만 골랐어요.`
+    : scopeNote[scope];
+}
+
 export function countTrialLines(text: string) {
   return text.split(/\r?\n/).filter(line => line.trim()).length;
 }

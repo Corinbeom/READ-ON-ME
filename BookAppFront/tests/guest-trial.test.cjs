@@ -11,7 +11,7 @@ const { outputText } = ts.transpileModule(source, {
 });
 const context = { exports: {}, Date, JSON, Number, Set };
 vm.runInNewContext(outputText, context);
-const { shelve, pickCandidates, readStoredTrial, storedTrial, borrowableHeadline, countTrialLines, guestTrialExample, guestTrialMaxLines } = context.exports;
+const { shelve, pickCandidates, readStoredTrial, storedTrial, borrowableHeadline, countTrialLines, guestTrialExample, guestTrialMaxLines, pickNote } = context.exports;
 
 const book = (isbn13, { hasBook = true, loanAvailable = true, status = 'OK' } = {}) =>
   ({ line: isbn13, isbn13, title: isbn13, authors: [], thumbnail: null, exact: true, hasBook, loanAvailable, status });
@@ -49,4 +49,10 @@ test('headline counts borrowable books and the example fits the limit', () => {
   assert.equal(borrowableHeadline([LOAN]), '1권 중 지금 빌릴 수 있는 책은 없어요');
   assert.ok(countTrialLines(guestTrialExample) <= guestTrialMaxLines);
   assert.equal(countTrialLines('a\n\n b \r\nc'), 3);
+});
+
+test('pick note says why only one book came back', () => {
+  assert.equal(pickNote('borrowable', 2), '지금 빌릴 수 있는 책 가운데서 골랐어요.');
+  assert.match(pickNote('borrowable', 1), /^지금 빌릴 수 있는 책 가운데서 골랐어요\. .*한 권만 골랐어요\.$/);
+  assert.match(pickNote('all', 1), /붙여넣은 목록 전체에서 골랐어요\. .*한 권만/);
 });

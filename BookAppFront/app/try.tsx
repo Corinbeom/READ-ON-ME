@@ -18,7 +18,7 @@ import { guestTrialApi, type AiSearchBook } from '@/src/services/api';
 import type { AppDispatch, RootState } from '@/src/store';
 import {
   GUEST_TRIAL_KEY, borrowableHeadline, countTrialLines, guestSituations, guestTrialExample, guestTrialMaxLines,
-  pickCandidates, scopeNote, shelve, storedTrial, type GuestBook, type GuestBorrowable, type PickScope,
+  pickCandidates, pickNote, shelve, storedTrial, type GuestBook, type GuestBorrowable, type PickScope,
 } from '@/src/utils/guestTrial';
 import { asOfLabel, naruAttribution, shortLibraryName, type LibraryInfo } from '@/src/utils/libraryAvailability';
 
@@ -58,7 +58,7 @@ export default function TryScreen() {
         <>
           <Text style={styles.step}>1/3 · 도서관</Text>
           <Text accessibilityRole="header" style={styles.title}>도서관을 골라 주세요</Text>
-          <Text style={styles.intro}>읽고 싶은 책 가운데 이 도서관에서 지금 빌릴 수 있는 책을 찾아, 갈피가 오늘 읽을 두 권을 골라 드려요.</Text>
+          <Text style={styles.intro}>읽고 싶은 책 가운데 이 도서관에서 지금 빌릴 수 있는 책을 찾아, 갈피가 오늘 읽을 책을 두 권까지 골라 드려요.</Text>
         </>
       } />
       </View>
@@ -163,7 +163,7 @@ export default function TryScreen() {
           {candidates ? (
             <View style={[styles.galpi, wide && styles.galpiWide]}>
               <Text accessibilityRole="header" style={styles.headline}>이 중에 오늘은 뭘 읽을까요?</Text>
-              <Text style={styles.intro}>오늘 상황을 고르거나 적으면, AI 사서 갈피가 두 권을 골라 이유를 붙여 드려요.</Text>
+              <Text style={styles.intro}>오늘 상황을 고르거나 적으면, AI 사서 갈피가 두 권까지 골라 이유를 붙여 드려요.</Text>
               <View style={styles.chips} role="radiogroup" accessibilityLabel="오늘 상황">
                 {guestSituations.map(item => (
                   <Pressable key={item} accessibilityRole="radio" accessibilityState={{ checked: situation === item }}
@@ -175,11 +175,11 @@ export default function TryScreen() {
               <FormField label="오늘 상황" value={situation} onChangeText={setSituation} maxLength={200}
                 placeholder="예: 출근길 지하철에서 짧게" />
               {error ? <Text role="alert" style={styles.error}>{error}</Text> : null}
-              <AppButton title={busy === 'pick' ? '갈피가 고르고 있어요…' : '갈피에게 두 권 골라 받기'} loading={busy === 'pick'}
+              <AppButton title={busy === 'pick' ? '갈피가 고르고 있어요…' : '갈피에게 골라 받기'} loading={busy === 'pick'}
                 disabled={!situation.trim() || busy !== null} onPress={() => void pick()} />
               {picks && picks.books.length ? (
                 <View style={styles.picks}>
-                  <Text style={styles.note}>{scopeNote[picks.scope]}</Text>
+                  <Text style={styles.note}>{pickNote(picks.scope, picks.books.length)}</Text>
                   {picks.books.map((book, index) => (
                     <AiBookChoiceCard key={book.isbn} book={book} position={index + 1} showEvidence
                       onDetails={() => router.push(`/book/${book.isbn}`)} />
