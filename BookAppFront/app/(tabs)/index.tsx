@@ -29,7 +29,7 @@ import { Colors } from '@/constants/Colors';
 
 const homeUrl = 'https://read-on-me-beta.pages.dev/';
 const shareTitle = 'Read On Me · 읽고 싶은 책 중 오늘 빌릴 수 있는 책에서 골라 드려요';
-const shareDescription = '동네 도서관을 고르고 읽고 싶은 책 목록을 붙여넣으세요. 지금 대출 가능한 책 가운데 AI 사서 갈피가 오늘 상황에 맞는 두 권을 골라 드려요. 가입 없이 해 볼 수 있어요.';
+const shareDescription = '동네 도서관을 고르고 읽고 싶은 책 목록을 붙여넣으세요. 지금 대출 가능한 책 가운데 AI 사서 갈피가 오늘 상황에 맞는 책을 두 권까지 골라 드려요. 가입 없이 해 볼 수 있어요.';
 
 export default function HomeScreen() {
   const [modalVisible, setModalVisible] = useState(false);
