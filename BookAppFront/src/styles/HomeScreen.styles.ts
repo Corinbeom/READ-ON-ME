@@ -26,6 +26,8 @@ export const getHomeScreenStyles = (colorScheme: 'light' | 'dark') => {
     aiSubtitleWide: { ...Typography.body, marginTop: Spacing.sm },
     wideHero: { flexDirection: 'row', alignItems: 'flex-start', gap: Spacing.lg },
     wideColumn: { flex: 1, minWidth: 0 },
+    // 오른쪽 예시가 길어도 왼쪽 소개와 체험 버튼이 화면에 남도록 고정한다(웹 전용 값).
+    wideHeroColumn: { flex: 1, minWidth: 0, position: 'sticky' as 'relative', top: 0 },
     aiPromptText: { ...Typography.compactLabel, color: c.inkSoft, height: 24, marginTop: Spacing.sm, marginBottom: Spacing.md },
     recentSection: { paddingVertical: Spacing.lg, borderBottomWidth: 1, borderBottomColor: c.line },
     recentHeading: { flex: 1, gap: Spacing.xxs },

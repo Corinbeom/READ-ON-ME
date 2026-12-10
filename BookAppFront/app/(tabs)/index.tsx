@@ -101,7 +101,7 @@ export default function HomeScreen() {
       {wideGuest ? (
         <>
           <View style={styles.wideHero}>
-            <View style={styles.wideColumn}><HomeAiPrompt wide /></View>
+            <View style={styles.wideHeroColumn}><HomeAiPrompt wide /></View>
             {/* 예시는 미리 정한 내용이라 갈피 상태와 상관없이 오른쪽 칸을 채운다. */}
             <View style={styles.wideColumn}><HomeGalpiExample /></View>
           </View>
