@@ -32,8 +32,9 @@ export function getGuestTrialStyles(theme: 'light' | 'dark') {
     galpi: { gap: Spacing.sm, paddingTop: Spacing.md, borderTopWidth: 1, borderColor: c.line },
     galpiWide: { padding: Spacing.lg, borderWidth: 1, borderTopWidth: 1 },
     fill: { flex: 1 },
-    narrowFrame: { flex: 1, width: '100%', maxWidth: SCREEN_LAYOUT.maxWidth, alignSelf: 'center' },
-    narrowContent: { width: '100%', maxWidth: SCREEN_LAYOUT.maxWidth, alignSelf: 'center' },
+    // 위쪽 머리글(홈으로·제목)과 왼쪽 끝을 맞춘다.
+    narrowFrame: { flex: 1, width: '100%', maxWidth: SCREEN_LAYOUT.maxWidth, alignSelf: 'flex-start' },
+    narrowContent: { width: '100%', maxWidth: SCREEN_LAYOUT.maxWidth, alignSelf: 'flex-start' },
     columns: { flexDirection: 'row', alignItems: 'flex-start', gap: Spacing.xl },
     column: { flex: 1, minWidth: 0, gap: Spacing.lg },
     chips: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.xs },
