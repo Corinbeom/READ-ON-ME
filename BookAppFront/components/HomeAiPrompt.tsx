@@ -20,7 +20,7 @@ const PROMPTS = [
   '성장하는 주인공 나오는 소설',
 ];
 
-export default function HomeAiPrompt() {
+export default function HomeAiPrompt({ wide = false }: { wide?: boolean }) {
   const colorScheme = useColorScheme() ?? 'light';
   const styles = useMemo(() => getHomeScreenStyles(colorScheme), [colorScheme]);
   const focused = useIsFocused();
@@ -67,11 +67,11 @@ export default function HomeAiPrompt() {
         ) : (
           <View style={styles.aiCopy}>
             <Text style={styles.aiLabel}>내 목록 × 동네 도서관 × AI 사서 갈피</Text>
-            <Text accessibilityRole="header" style={styles.aiTitle}>읽고 싶은 책 중에서,{`\n`}오늘 빌릴 수 있는 책으로{`\n`}골라 드려요</Text>
-            <Text style={styles.aiSubtitle}>도서관을 고르고 목록을 붙여넣으면, 지금 대출 가능한 책을 찾아 갈피가 오늘 상황에 맞는 두 권을 골라요. 가입 없이 해 볼 수 있어요.</Text>
+            <Text accessibilityRole="header" style={[styles.aiTitle, wide && styles.aiTitleWide]}>읽고 싶은 책 중에서,{`\n`}오늘 빌릴 수 있는 책으로{`\n`}골라 드려요</Text>
+            <Text style={[styles.aiSubtitle, wide && styles.aiSubtitleWide]}>도서관을 고르고 목록을 붙여넣으면, 지금 대출 가능한 책을 찾아 갈피가 오늘 상황에 맞는 두 권을 골라요. 가입 없이 해 볼 수 있어요.</Text>
           </View>
         )}
-        <BookmarkMascot state="idle" size={60} compact />
+        <BookmarkMascot state="idle" size={wide ? 84 : 60} compact />
       </View>
       <Text testID="home-typing-prompt" aria-hidden style={styles.aiPromptText} numberOfLines={1}>
         예: {typedText}<Text style={{ opacity: cursorOn ? 1 : 0 }}>|</Text>

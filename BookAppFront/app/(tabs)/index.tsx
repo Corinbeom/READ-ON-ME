@@ -24,6 +24,7 @@ import HomeGalpiExample from '@/components/HomeGalpiExample';
 import HomeRecentBooks from '@/components/HomeRecentBooks';
 import TabScreen, { TabHeader } from '@/components/TabScreen';
 import { useColorScheme } from '@/hooks/useColorScheme';
+import { useWideLayout } from '@/hooks/useWideLayout';
 import { Colors } from '@/constants/Colors';
 
 const homeUrl = 'https://read-on-me-beta.pages.dev/';
@@ -42,6 +43,7 @@ export default function HomeScreen() {
   const styles = getHomeScreenStyles(colorScheme);
   const c = Colors[colorScheme];
   const hasUnreadNotifications = unreadCount > 0;
+  const wideGuest = useWideLayout() && !isAuthenticated;
 
   const now = new Date();
   const issueLabel = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, '0')}`;
@@ -96,12 +98,25 @@ export default function HomeScreen() {
       </View>
 
       {/* 가입 전 체험의 대출 확인은 갈피 없이도 되므로, 비로그인 첫 화면은 갈피 상태와 상관없이 보인다. */}
-      {!isAuthenticated && <HomeAiPrompt />}
-      <GalpiAvailability>
-        {isAuthenticated && <HomeAiPrompt />}
-        {!isAuthenticated && <HomeGalpiExample />}
-        <HomeBookCollection />
-      </GalpiAvailability>
+      {wideGuest ? (
+        <>
+          <View style={styles.wideHero}>
+            <View style={styles.wideColumn}><HomeAiPrompt wide /></View>
+            {/* 예시는 미리 정한 내용이라 갈피 상태와 상관없이 오른쪽 칸을 채운다. */}
+            <View style={styles.wideColumn}><HomeGalpiExample /></View>
+          </View>
+          <GalpiAvailability hideDuringMaintenance><HomeBookCollection /></GalpiAvailability>
+        </>
+      ) : (
+        <>
+          {!isAuthenticated && <HomeAiPrompt />}
+          <GalpiAvailability>
+            {isAuthenticated && <HomeAiPrompt />}
+            {!isAuthenticated && <HomeGalpiExample />}
+            <HomeBookCollection />
+          </GalpiAvailability>
+        </>
+      )}
       {/* ── 개인 추천 ── */}
       {isAuthenticated && (
         <View testID="home-recommendations">

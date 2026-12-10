@@ -2,6 +2,7 @@ import { Spacing, Typography, UI } from './designTokens';
 
 export const SCREEN_LAYOUT = {
   maxWidth: 640,
+  wideMaxWidth: 1120,
   formMaxWidth: 440,
   gutter: Spacing.lg,
   bottomPadding: Spacing.xl,
