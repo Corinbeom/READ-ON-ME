@@ -241,8 +241,9 @@ export default function TryScreen() {
         <>
           {wide ? (
             <View style={styles.columns}>
-              <View style={styles.column}>{resultList}{signupBox}</View>
-              <View style={styles.column}>{galpiSection}</View>
+              <View style={styles.column}>{resultList}</View>
+              {/* 가입 상자를 갈피 옆 첫 화면 안에 둔다(왼쪽 목록 끝은 화면 아래로 밀린다). */}
+              <View style={styles.column}>{galpiSection}{signupBox}</View>
             </View>
           ) : (
             <>{resultList}{galpiSection}{signupBox}</>
