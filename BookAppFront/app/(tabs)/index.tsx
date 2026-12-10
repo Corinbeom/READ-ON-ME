@@ -106,7 +106,6 @@ export default function HomeScreen() {
             {/* 예시는 미리 정한 내용이라 갈피 상태와 상관없이 오른쪽 칸을 채운다. */}
             <View style={styles.wideColumn}><HomeGalpiExample /></View>
           </View>
-          <GalpiAvailability hideDuringMaintenance><HomeBookCollection /></GalpiAvailability>
         </>
       ) : (
         <>
@@ -114,7 +113,8 @@ export default function HomeScreen() {
           <GalpiAvailability>
             {isAuthenticated && <HomeAiPrompt />}
             {!isAuthenticated && <HomeGalpiExample />}
-            <HomeBookCollection />
+            {/* 가입 전에는 로그인이 필요한 갈피 검색으로 이어지므로, 체험 하나만 남긴다. */}
+            {isAuthenticated && <HomeBookCollection />}
           </GalpiAvailability>
         </>
       )}
