@@ -15,10 +15,10 @@ const tabs = {
   'my-library': { label: '서재', icon: BookOpen },
 } as const;
 
-export default function MainTabBar({ state, navigation, insets }: BottomTabBarProps) {
+export default function MainTabBar({ state, navigation, insets, wide = false }: BottomTabBarProps & { wide?: boolean }) {
   const scheme = useColorScheme() ?? 'light';
   const c = Colors[scheme];
-  const styles = getMainTabBarStyles(scheme, insets);
+  const styles = getMainTabBarStyles(scheme, insets, wide);
   const { buildHref } = useLinkBuilder();
   const [focusedKey, setFocusedKey] = useState<string | null>(null);
   return (
@@ -48,7 +48,7 @@ export default function MainTabBar({ state, navigation, insets }: BottomTabBarPr
                 backgroundColor: selected ? c.surface2 : 'transparent',
                 borderColor: focusedKey === route.key ? c.text : 'transparent',
               }]}>
-                <Icon size={22} color={color} strokeWidth={selected ? 2 : 1.6} aria-hidden />
+                <Icon size={wide ? 18 : 22} color={color} strokeWidth={selected ? 2 : 1.6} aria-hidden />
                 <Text style={[Typography.compactLabel, { color }]}>{item.label}</Text>
               </View>
             </PlatformPressable>

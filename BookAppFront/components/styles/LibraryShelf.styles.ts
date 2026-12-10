@@ -10,10 +10,15 @@ export function getLibraryShelfStyles(theme: 'light' | 'dark') {
   return StyleSheet.create({
     shelf: { paddingTop: Spacing.lg, paddingBottom: Spacing.xs },
     header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: Spacing.sm, paddingHorizontal: SCREEN_LAYOUT.gutter, marginBottom: Spacing.sm },
-    heading: { flexDirection: 'row', alignItems: 'baseline', flex: 1, gap: Spacing.xs },
-    title: { ...Typography.section, color: c.text, flexShrink: 1 },
+    heading: { flexDirection: 'row', alignItems: 'baseline', flex: 1, gap: Spacing.xs, minWidth: 0 },
+    // 375px 폭에서 '읽고 싶은 책' 제목이 두 줄로 깨지지 않게 오른쪽 버튼 여백을 줄인다.
+    headerActions: { flexDirection: 'row', flexShrink: 0 },
+    headerAction: { paddingHorizontal: Spacing.xs },
+    title: { ...Typography.section, color: c.text, flexShrink: 0 },
     count: { ...Typography.caption, color: c.inkSoft },
     books: { paddingHorizontal: SCREEN_LAYOUT.gutter, paddingBottom: Spacing.xs, gap: Spacing.md },
+    // 데스크탑은 옆으로 넘기기 대신 줄바꿈 격자로 보여 준다.
+    grid: { flexDirection: 'row', flexWrap: 'wrap', paddingHorizontal: SCREEN_LAYOUT.gutter, paddingBottom: Spacing.xs, columnGap: Spacing.md, rowGap: Spacing.lg },
     book,
     cover,
     compactBook: { ...book, width: 82 },

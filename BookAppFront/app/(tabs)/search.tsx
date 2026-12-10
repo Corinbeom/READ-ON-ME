@@ -1,6 +1,6 @@
 import GalpiAvailability from '@/components/GalpiAvailability';
 import { useRef } from 'react';
-import { ActivityIndicator, FlatList, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, FlatList, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { Link, router } from 'expo-router';
 import { Clock3, X } from 'lucide-react-native';
 import BookmarkMascot from '@/components/BookmarkMascot';
@@ -12,6 +12,7 @@ import BookListSkeleton from '@/components/ui/BookListSkeleton';
 import { Colors } from '@/constants/Colors';
 import { useBookSearch } from '@/hooks/useBookSearch';
 import { useColorScheme } from '@/hooks/useColorScheme';
+import { useWideLayout } from '@/hooks/useWideLayout';
 import { useRecentSearches } from '@/hooks/useRecentSearches';
 import { AI_SEARCH_EXAMPLES } from '@/src/constants/aiSearchExamples';
 import { getSearchScreenStyles } from '@/src/styles/SearchScreen.styles';
@@ -31,11 +32,15 @@ export default function SearchScreen() {
   const input = useRef<TextInput>(null);
   const typing = search.status === 'idle' && !!search.query.trim();
   const previewing = search.status === 'idle' && search.suggestions.length > 0;
+  const wide = useWideLayout();
+  // 데스크탑에서는 검색 결과를 두 줄로 놓아 한 화면에 더 많은 책을 본다.
+  const grid = wide && !previewing;
+  // Link asChild는 스타일 배열을 웹 DOM에 그대로 넘겨 오류가 나므로 하나로 합쳐 넘긴다.
 
   const renderBookItem = ({ item }: { item: KakaoBook }) => {
     const isbn13 = getIsbn13(item);
     const content = (
-      <TouchableOpacity style={styles.bookItem} activeOpacity={0.8} disabled={!isbn13}>
+      <TouchableOpacity style={grid ? StyleSheet.flatten([styles.bookItem, styles.gridItem]) : styles.bookItem} activeOpacity={0.8} disabled={!isbn13}>
         <BookCover uri={item.thumbnail} style={styles.thumbnail} resizeMode="cover" />
         <View style={styles.bookInfo}>
           <Text style={styles.title} numberOfLines={2}>{item.title}</Text>
@@ -60,7 +65,8 @@ export default function SearchScreen() {
   );
 
   const startContent = (
-    <View>
+    <View style={wide ? styles.wideStart : undefined}>
+      <View style={wide ? styles.wideStartColumn : undefined}>
       {history.items.length ? (
         <View style={styles.section} testID="recent-book-searches">
           <View style={styles.sectionHeading}>
@@ -84,6 +90,8 @@ export default function SearchScreen() {
         </View>
       ) : <Text style={styles.intro}>책 제목이나 작가 이름으로 검색해보세요.</Text>}
       {history.error ? <Text accessibilityRole="alert" style={styles.historyError}>{history.error}</Text> : null}
+      </View>
+      <View style={wide ? styles.wideStartColumn : undefined}>
       <GalpiAvailability hideDuringMaintenance>
         <View style={styles.aiCard} testID="search-ai-discovery">
           <View style={styles.aiHeading}>
@@ -100,6 +108,7 @@ export default function SearchScreen() {
           </View>
         </View>
       </GalpiAvailability>
+      </View>
     </View>
   );
 
@@ -123,7 +132,7 @@ export default function SearchScreen() {
     <TabScreen testID="search-tab-screen">
       <TabHeader title="검색." />
       <View style={styles.searchSection}>
-        <View style={styles.searchRow}>
+        <View style={[styles.searchRow, wide && styles.searchRowWide]}>
           <AppTextInput ref={input} inline style={styles.searchInput} placeholder="제목 또는 저자"
             accessibilityLabel="제목 또는 저자" autoCapitalize="none" autoCorrect={false}
             value={search.query} onChangeText={search.changeQuery} maxLength={MAX_SEARCH_LENGTH}
@@ -134,6 +143,7 @@ export default function SearchScreen() {
         </View>
       </View>
       <FlatList
+        key={grid ? 'grid' : 'list'} numColumns={grid ? 2 : 1}
         data={search.status === 'success' || search.retaining ? search.books : search.status === 'idle' ? search.suggestions : []}
         renderItem={previewing ? renderSuggestion : renderBookItem}
         keyExtractor={(item, index) => `${item.isbn || item.title}:${index}`}

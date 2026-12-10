@@ -13,6 +13,7 @@ import { FormField } from '@/components/ui/AppTextInput';
 import { getGuestTrialStyles } from '@/components/styles/GuestTrial.styles';
 import { Spacing } from '@/src/styles/designTokens';
 import { useColorScheme } from '@/hooks/useColorScheme';
+import { useWideLayout } from '@/hooks/useWideLayout';
 import { guestTrialApi, type AiSearchBook } from '@/src/services/api';
 import type { AppDispatch, RootState } from '@/src/store';
 import {
@@ -36,6 +37,7 @@ export default function TryScreen() {
   const insets = useSafeAreaInsets();
   const styles = getGuestTrialStyles(useColorScheme() ?? 'light');
   const isAuthenticated = useSelector((state: RootState) => state.auth.isAuthenticated);
+  const wide = useWideLayout();
   const [library, setLibrary] = useState<Library | null>(null);
   const [text, setText] = useState('');
   const [result, setResult] = useState<GuestBorrowable | null>(null);
@@ -50,6 +52,8 @@ export default function TryScreen() {
 
   if (!library) {
     return (
+      <View style={[styles.screen, styles.fill]}>
+      <View style={styles.narrowFrame}>
       <LibraryPicker busyCode={null} onChoose={chosen => setLibrary({ libCode: chosen.libCode, libName: chosen.libName })} header={
         <>
           <Text style={styles.step}>1/3 · 도서관</Text>
@@ -57,6 +61,8 @@ export default function TryScreen() {
           <Text style={styles.intro}>읽고 싶은 책 가운데 이 도서관에서 지금 빌릴 수 있는 책을 찾아, 갈피가 오늘 읽을 두 권을 골라 드려요.</Text>
         </>
       } />
+      </View>
+      </View>
     );
   }
 
@@ -133,30 +139,8 @@ export default function TryScreen() {
     </View>
   ) : null;
 
-  return (
-    <ScrollView ref={scroll} style={styles.screen} keyboardShouldPersistTaps="handled"
-      contentContainerStyle={[styles.content, { paddingBottom: Math.max(insets.bottom, Spacing.xl) }]}>
-      <View style={styles.libraryRow}>
-        <Text style={styles.library} numberOfLines={1}>내 도서관 · {shortLibraryName(library.libName)}</Text>
-        <AppButton title="바꾸기" compact variant="ghost" disabled={!!busy}
-          onPress={() => { controller.current?.abort(); setLibrary(null); setResult(null); setPicks(null); setError(''); }} />
-      </View>
-
-      {!result ? (
-        <>
-          <Text style={styles.step}>2/3 · 읽고 싶은 책</Text>
-          <Text accessibilityRole="header" style={styles.title}>목록을 붙여넣어 주세요</Text>
-          <FormField label="책 목록" value={text} multiline editable={busy === null} onChangeText={setText} style={styles.input}
-            placeholder={'소년이 온다 - 한강\n불편한 편의점\n아몬드'}
-            hint={`한 줄에 한 권, 최대 ${guestTrialMaxLines}권. 저장하지 않아요.`} />
-          <Text style={[styles.counter, lineCount > guestTrialMaxLines && styles.counterOver]}>{lineCount}/{guestTrialMaxLines}줄</Text>
-          {!text.trim() ? <AppButton title="예시 목록으로 해 보기" variant="secondary" compact onPress={() => setText(guestTrialExample)} /> : null}
-          {error ? <Text role="alert" style={styles.error}>{error}</Text> : null}
-          <AppButton title={busy === 'borrowable' ? '도서관 서가를 확인하고 있어요…' : '빌릴 수 있는 책 찾기'} loading={busy === 'borrowable'}
-            disabled={!text.trim() || lineCount > guestTrialMaxLines || busy !== null} onPress={() => void check()} />
-        </>
-      ) : (
-        <>
+  const resultList = result && (
+    <>
           <Text style={styles.step}>3/3 · 결과</Text>
           <View>
             <Text accessibilityRole="header" style={styles.headline}>{borrowableHeadline(books)}</Text>
@@ -171,9 +155,13 @@ export default function TryScreen() {
           ) : null}
           <AppButton title="목록 고치기" compact variant="ghost" disabled={busy !== null}
             onPress={() => { setResult(null); setPicks(null); setError(''); }} />
+    </>
+  );
 
+  const galpiSection = (
+    <>
           {candidates ? (
-            <View style={styles.galpi}>
+            <View style={[styles.galpi, wide && styles.galpiWide]}>
               <Text accessibilityRole="header" style={styles.headline}>이 중에 오늘은 뭘 읽을까요?</Text>
               <Text style={styles.intro}>오늘 상황을 고르거나 적으면, AI 사서 갈피가 두 권을 골라 이유를 붙여 드려요.</Text>
               <View style={styles.chips} role="radiogroup" accessibilityLabel="오늘 상황">
@@ -201,6 +189,11 @@ export default function TryScreen() {
             </View>
           ) : error ? <Text role="alert" style={styles.error}>{error}</Text> : null}
 
+    </>
+  );
+
+  const signupBox = (
+    <>
           {books.length ? (
             <View style={styles.signup}>
               <Text accessibilityRole="header" style={styles.signupTitle}>목록 저장하고 대출 알림 받기</Text>
@@ -219,6 +212,43 @@ export default function TryScreen() {
               ) : null}
             </View>
           ) : null}
+    </>
+  );
+
+  return (
+    <ScrollView ref={scroll} style={styles.screen} keyboardShouldPersistTaps="handled"
+      contentContainerStyle={[styles.content, !(wide && result) && styles.narrowContent, { paddingBottom: Math.max(insets.bottom, Spacing.xl) }]}>
+      <View style={styles.libraryRow}>
+        <Text style={styles.library} numberOfLines={1}>내 도서관 · {shortLibraryName(library.libName)}</Text>
+        <AppButton title="바꾸기" compact variant="ghost" disabled={!!busy}
+          onPress={() => { controller.current?.abort(); setLibrary(null); setResult(null); setPicks(null); setError(''); }} />
+      </View>
+
+      {!result ? (
+        <>
+          <Text style={styles.step}>2/3 · 읽고 싶은 책</Text>
+          <Text accessibilityRole="header" style={styles.title}>목록을 붙여넣어 주세요</Text>
+          <FormField label="책 목록" value={text} multiline editable={busy === null} onChangeText={setText} style={styles.input}
+            placeholder={'소년이 온다 - 한강\n불편한 편의점\n아몬드'}
+            hint={`한 줄에 한 권, 최대 ${guestTrialMaxLines}권. 저장하지 않아요.`} />
+          <Text style={[styles.counter, lineCount > guestTrialMaxLines && styles.counterOver]}>{lineCount}/{guestTrialMaxLines}줄</Text>
+          {!text.trim() ? <AppButton title="예시 목록으로 해 보기" variant="secondary" compact style={wide ? styles.wideAction : undefined} onPress={() => setText(guestTrialExample)} /> : null}
+          {error ? <Text role="alert" style={styles.error}>{error}</Text> : null}
+          <AppButton title={busy === 'borrowable' ? '도서관 서가를 확인하고 있어요…' : '빌릴 수 있는 책 찾기'} loading={busy === 'borrowable'}
+            style={wide ? styles.wideAction : undefined}
+            disabled={!text.trim() || lineCount > guestTrialMaxLines || busy !== null} onPress={() => void check()} />
+        </>
+      ) : (
+        <>
+          {wide ? (
+            <View style={styles.columns}>
+              <View style={styles.column}>{resultList}</View>
+              {/* 가입 상자를 갈피 옆 첫 화면 안에 둔다(왼쪽 목록 끝은 화면 아래로 밀린다). */}
+              <View style={styles.column}>{galpiSection}{signupBox}</View>
+            </View>
+          ) : (
+            <>{resultList}{galpiSection}{signupBox}</>
+          )}
           <Text style={styles.note}>{naruAttribution}</Text>
         </>
       )}

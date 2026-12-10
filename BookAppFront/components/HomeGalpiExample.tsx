@@ -6,7 +6,7 @@ import { useColorScheme } from '@/hooks/useColorScheme';
 import { GALPI_EXAMPLE } from '@/src/constants/galpiExample';
 import { getHomeGalpiExampleStyles } from './styles/HomeGalpiExample.styles';
 
-export default function HomeGalpiExample() {
+export default function HomeGalpiExample({ wide = false }: { wide?: boolean }) {
   const styles = getHomeGalpiExampleStyles(useColorScheme() ?? 'light');
   const picked = new Set(GALPI_EXAMPLE.picks.map(book => book.isbn));
   return (
@@ -41,8 +41,8 @@ export default function HomeGalpiExample() {
       </View>
       <Text style={styles.note}>추천 이유는 책 소개에 실제로 있는 문장을 근거로 붙여요. 결과는 내 목록과 오늘 상황에 따라 달라져요.</Text>
 
-      <View style={styles.actions}>
-        <AppButton title="내 목록으로 해 보기" variant="secondary" onPress={() => router.push('/try')}
+      <View style={[styles.actions, wide && styles.actionsWide]}>
+        <AppButton title="내 목록으로 해 보기" variant="secondary" style={wide ? styles.wideAction : undefined} onPress={() => router.push('/try')}
           accessibilityHint="가입 없이 도서관을 고르고 목록을 붙여넣는 화면으로 이동해요." />
         <AppButton title="이미 계정이 있어요" variant="ghost" compact onPress={() => router.push('/auth/login')} />
       </View>

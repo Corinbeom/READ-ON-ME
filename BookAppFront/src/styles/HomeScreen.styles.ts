@@ -13,6 +13,7 @@ export const getHomeScreenStyles = (colorScheme: 'light' | 'dark') => {
     issueBar: { borderTopWidth: 1, borderBottomWidth: 1, borderColor: c.line, paddingHorizontal: SCREEN_LAYOUT.gutter, paddingVertical: 8, flexDirection: 'row', justifyContent: 'space-between', backgroundColor: c.background },
     issueBarText: { ...Typography.caption, letterSpacing: 0.2, textTransform: 'uppercase', color: c.inkSoft },
     authButtons: { flexDirection: 'row', gap: Spacing.xs },
+    authButton: { paddingHorizontal: Spacing.sm },
     notificationBellButton: { position: 'relative', justifyContent: 'center', alignItems: 'center', width: UI.iconButtonSize, height: UI.iconButtonSize, borderRadius: UI.controlRadius },
     notificationDot: { position: 'absolute', width: 6, height: 6, borderRadius: 3, backgroundColor: c.danger, top: Spacing.xs, right: Spacing.xs },
     aiSection: { marginHorizontal: SCREEN_LAYOUT.gutter, paddingBottom: Spacing.lg, borderBottomWidth: 1, borderBottomColor: c.line, marginTop: Spacing.lg },
@@ -22,6 +23,17 @@ export const getHomeScreenStyles = (colorScheme: 'light' | 'dark') => {
     aiTitle: { ...Typography.section, color: c.text, letterSpacing: -0.5 },
     aiSubtitle: { ...Typography.caption, color: c.inkSoft, marginTop: Spacing.xs },
     aiActions: { gap: Spacing.sm },
+    // 데스크탑에서는 버튼을 칸 폭에 맞춰 늘이지 않고 글자에 맞는 폭으로 둔다.
+    aiActionsWide: { alignItems: 'flex-start' },
+    wideAction: { minWidth: 280 },
+    aiSectionWide: { borderBottomWidth: 0 },
+    aiTitleWide: { ...Typography.display, fontSize: 36, lineHeight: 50 },
+    // 가입 전 소개 문장은 첫 화면의 핵심 설명이라 본문 크기로 둔다.
+    aiSubtitleGuest: { ...Typography.body, marginTop: Spacing.sm },
+    wideHero: { flexDirection: 'row', alignItems: 'flex-start', gap: Spacing.lg },
+    wideColumn: { flex: 1, minWidth: 0 },
+    // 오른쪽 예시가 길어도 왼쪽 소개와 체험 버튼이 화면에 남도록 고정한다(웹 전용 값).
+    wideHeroColumn: { flex: 1, minWidth: 0, position: 'sticky' as 'relative', top: 0 },
     aiPromptText: { ...Typography.compactLabel, color: c.inkSoft, height: 24, marginTop: Spacing.sm, marginBottom: Spacing.md },
     recentSection: { paddingVertical: Spacing.lg, borderBottomWidth: 1, borderBottomColor: c.line },
     recentHeading: { flex: 1, gap: Spacing.xxs },

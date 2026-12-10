@@ -1,4 +1,5 @@
 import GalpiAvailability from '@/components/GalpiAvailability';
+import { useWideLayout } from '@/hooks/useWideLayout';
 import AppButton from '@/components/ui/AppButton';
 import AppTextInput from '@/components/ui/AppTextInput';
 import { SCREEN_LAYOUT } from '@/src/styles/screenLayout';
@@ -65,6 +66,7 @@ function BookSelection() {
   const theme = useColorScheme() ?? 'dark';
   const c = Colors[theme];
   const styles = getStyles(theme);
+  const wide = useWideLayout();
   const { isAuthenticated, user } = useSelector((state: RootState) => state.auth);
   const storageKey = user?.id ? `${STORAGE_PREFIX}:${user.id}` : null;
   const scrollRef = useRef<ScrollView>(null);
@@ -336,7 +338,7 @@ function BookSelection() {
         <BookmarkMascot state="idle" size={36} compact />
       </View>
 
-      <ScrollView ref={scrollRef} style={styles.scroll} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+      <ScrollView ref={scrollRef} style={styles.scroll} contentContainerStyle={[styles.content, wide && styles.contentWide]} keyboardShouldPersistTaps="handled">
         {deferredPrompt && job && !restoring ? (
           <View style={styles.fallbackNotice}>
             <Text style={styles.fallbackTitle}>새로 선택한 조건을 기억하고 있어요</Text>
@@ -459,9 +461,13 @@ function BookSelection() {
             <Text style={styles.description}>{hasFallback
               ? '두 권의 제목과 저자를 살펴보고, 책 상세에서 소개를 확인해 보세요. 마음이 가는 한 권을 고를 수 있어요.'
               : '갈피와 함께 추천 이유와 책 소개의 근거를 살펴봐요. 마음이 가는 한 권을 직접 고를 수 있어요.'}</Text>
-            {compareBooks.map((book, index) => (
-              <AiBookChoiceCard key={`${book.isbn}-${index}`} book={book} position={index + 1} showEvidence onDetails={() => openDetail(book.isbn)} onChoose={() => chooseBook(book.isbn)} />
-            ))}
+            <View style={wide ? styles.cardsGrid : undefined}>
+              {compareBooks.map((book, index) => (
+                <View key={`${book.isbn}-${index}`} style={wide ? styles.cardCell : undefined}>
+                  <AiBookChoiceCard book={book} position={index + 1} showEvidence onDetails={() => openDetail(book.isbn)} onChoose={() => chooseBook(book.isbn)} />
+                </View>
+              ))}
+            </View>
             <AppButton title={"다른 후보 비교하기"} variant="ghost" compact style={styles.textButton} onPress={() => setStep('results')} />
           </View>
         ) : (
@@ -497,17 +503,21 @@ function BookSelection() {
                   onPress={() => scrollRef.current?.scrollTo({ y: feedbackOffset.current, animated: true })} />
               ) : null}
             </View>
-            {books.map((book, index) => (
-              <AiBookChoiceCard
-                key={`${book.isbn}-${index}`}
-                book={book}
-                position={index + 1}
-                selected={selectedIsbns.includes(book.isbn)}
-                onToggle={() => toggleCandidate(book.isbn)}
-                onChoose={() => chooseBook(book.isbn)}
-                onDetails={() => openDetail(book.isbn)}
-              />
-            ))}
+            {/* 데스크탑: 후보를 두 권씩 나란히 놓아 비교하기 쉽게 한다. */}
+            <View style={wide ? styles.cardsGrid : undefined}>
+              {books.map((book, index) => (
+                <View key={`${book.isbn}-${index}`} style={wide ? styles.cardCell : undefined}>
+                  <AiBookChoiceCard
+                    book={book}
+                    position={index + 1}
+                    selected={selectedIsbns.includes(book.isbn)}
+                    onToggle={() => toggleCandidate(book.isbn)}
+                    onChoose={() => chooseBook(book.isbn)}
+                    onDetails={() => openDetail(book.isbn)}
+                  />
+                </View>
+              ))}
+            </View>
             {selectionMessage ? <Text style={styles.helperText}>{selectionMessage}</Text> : null}
           </View>
         )}
@@ -547,6 +557,9 @@ const getStyles = (theme: 'light' | 'dark') => {
     headerTitle: { ...Typography.section, color: c.text },
     headerSubtitle: { ...Typography.caption, color: c.inkSoft, marginTop: 2 },
     scroll: { flex: 1 },
+    contentWide: { width: '100%', maxWidth: 960, alignSelf: 'center' },
+    cardsGrid: { flexDirection: 'row', flexWrap: 'wrap', columnGap: Spacing.md },
+    cardCell: { flexGrow: 1, flexBasis: 0, minWidth: 380 },
     content: { flexGrow: 1, paddingHorizontal: SCREEN_LAYOUT.gutter, paddingTop: Spacing.lg, paddingBottom: SCREEN_LAYOUT.bottomPadding },
     centerStage: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingBottom: Spacing.xl },
     startStage: { flex: 1, paddingTop: Spacing.xs },

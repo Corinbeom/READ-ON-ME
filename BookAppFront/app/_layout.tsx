@@ -1,7 +1,7 @@
 import { FontDisplay, useFonts } from 'expo-font';
 import { router, Stack, useGlobalSearchParams, usePathname } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, type ReactNode } from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { AppState, Platform, View } from 'react-native';
 import 'react-native-reanimated';
@@ -19,6 +19,8 @@ import WebAlertHost from '@/components/WebAlertHost';
 import SignupRefTracker from '@/components/SignupRefTracker';
 import GuestTrialClaimer from '@/components/GuestTrialClaimer';
 import { SCREEN_LAYOUT } from '@/src/styles/screenLayout';
+import { useWideLayout } from '@/hooks/useWideLayout';
+import { usesWideFrame } from '@/src/utils/screenFrame';
 import { Typography } from '@/src/styles/designTokens';
 import { getProfile, setToken, logout } from '@/src/store/authSlice';
 
@@ -26,6 +28,19 @@ import { observeSessionExpiry, observeSessionRefresh, refreshSession } from '@/s
 import { authReturnParams } from '@/src/utils/aiSearchEntry';
 import { sessionExpiresAt } from '@/src/utils/sessionExpiry';
 import customAlert from '@/src/utils/alert';
+
+/** 웹에서 앱 폭을 정한다. 데스크탑에서는 가입 전 첫 화면과 체험만 넓게 펼치고, 나머지는 휴대폰 폭 그대로 둔다. */
+function AppFrame({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
+  const wide = useWideLayout() && usesWideFrame(pathname);
+  return (
+    <ThemedView style={[{ flex: 1 }, Platform.OS === 'web' && {
+      width: '100%', maxWidth: wide ? SCREEN_LAYOUT.wideMaxWidth : SCREEN_LAYOUT.maxWidth, alignSelf: 'center',
+    }]}>
+      {children}
+    </ThemedView>
+  );
+}
 
 function HomeHeaderButton() {
   return <AppButton title="홈으로" variant="ghost" onPress={() => router.replace('/')} />;
@@ -155,7 +170,7 @@ export default function RootLayout() {
   return (
     <Provider store={store}>
       <View style={{ flex: 1, backgroundColor: colors.surface2 }}>
-      <ThemedView style={[{ flex: 1 }, Platform.OS === 'web' && { width: '100%', maxWidth: SCREEN_LAYOUT.maxWidth, alignSelf: 'center' }]}>
+      <AppFrame>
         <SessionRestorer />
         <NotificationListener />
         <WebAlertHost />
@@ -232,7 +247,7 @@ export default function RootLayout() {
         </Stack>
         <NotificationToast />
         <StatusBar style={colorScheme === 'dark' ? 'light' : 'dark'} />
-      </ThemedView>
+      </AppFrame>
       </View>
     </Provider>
   );

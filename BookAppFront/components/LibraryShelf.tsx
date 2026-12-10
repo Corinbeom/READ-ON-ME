@@ -66,8 +66,10 @@ export function LibraryBookCard({ book, onPress, onManage, compact = false, show
 
 export const openLibraryImport = () => router.push('/library-import');
 
-export default function LibraryShelf({ title, books, onShowAll, onManage, onImport, watchedIds, availability, note, onNote }: {
+export default function LibraryShelf({ title, books, onShowAll, onManage, onImport, watchedIds, availability, note, onNote, grid = false }: {
   title: string; books: BookDto[]; onShowAll: () => void; onManage?: (book: BookDto) => void; onImport?: () => void;
+  /** 데스크탑: 옆으로 넘기는 한 줄 대신 두 줄까지 격자로 보여 준다. */
+  grid?: boolean;
   watchedIds?: ReadonlySet<number>;
   availability?: AvailabilityByIsbn;
   /** 제목 아래 한 줄 안내. onNote가 있으면 누를 수 있다. */
@@ -83,18 +85,30 @@ export default function LibraryShelf({ title, books, onShowAll, onManage, onImpo
           <Text accessibilityRole="header" style={styles.title}>{title}</Text>
           <Text style={styles.count}>{books.length}권</Text>
         </View>
-        {onImport ? <AppButton title="목록 붙여넣기" compact variant="ghost" onPress={onImport} /> : null}
-        <AppButton title="전체 보기" compact variant="ghost" accessibilityLabel={`${title} 전체 ${books.length}권 보기`} onPress={onShowAll} />
+        <View style={styles.headerActions}>
+          {onImport ? <AppButton title="목록 붙여넣기" compact variant="ghost" style={styles.headerAction} onPress={onImport} /> : null}
+          <AppButton title="전체 보기" compact variant="ghost" style={styles.headerAction}
+            accessibilityLabel={`${title} 전체 ${books.length}권 보기`} onPress={onShowAll} />
+        </View>
       </View>
       {note ? onNote ? (
         <TouchableOpacity style={styles.noteRow} accessibilityRole="link" onPress={onNote}>
           <Text style={styles.noteLink}>{note} →</Text>
         </TouchableOpacity>
       ) : <Text style={styles.note}>{note}</Text> : null}
-      <FlatList horizontal data={books.slice(0, 6)} contentContainerStyle={styles.books} showsHorizontalScrollIndicator={false}
-        keyExtractor={(book) => String(book.id)} extraData={[watchedIds, availability]}
-        renderItem={({ item }) => <LibraryBookCard book={item} watched={!!item.id && !!watchedIds?.has(item.id)}
-          availability={availability?.[getIsbn13(item)]} onManage={onManage ? () => onManage(item) : undefined} />} />
+      {grid ? (
+        <View style={styles.grid}>
+          {books.slice(0, 10).map(item => (
+            <LibraryBookCard key={item.id} book={item} watched={!!item.id && !!watchedIds?.has(item.id)}
+              availability={availability?.[getIsbn13(item)]} onManage={onManage ? () => onManage(item) : undefined} />
+          ))}
+        </View>
+      ) : (
+        <FlatList horizontal data={books.slice(0, 6)} contentContainerStyle={styles.books} showsHorizontalScrollIndicator={false}
+          keyExtractor={(book) => String(book.id)} extraData={[watchedIds, availability]}
+          renderItem={({ item }) => <LibraryBookCard book={item} watched={!!item.id && !!watchedIds?.has(item.id)}
+            availability={availability?.[getIsbn13(item)]} onManage={onManage ? () => onManage(item) : undefined} />} />
+      )}
     </View>
   );
 }
