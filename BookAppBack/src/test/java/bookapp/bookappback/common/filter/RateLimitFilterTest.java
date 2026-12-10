@@ -148,4 +148,28 @@ class RateLimitFilterTest {
         assertEquals(429, response.getStatus());
         verifyNoInteractions(chain);
     }
+
+    @Test
+    void guestTrialIsCountedPerVisitorIpWithATighterBudgetForGalpi() throws Exception {
+        when(values.increment("rate:guest-pick:ip:203.0.113.7")).thenReturn(4L);
+        var pick = new MockHttpServletRequest("POST", "/api/guest/pick");
+        pick.setRemoteAddr("203.0.113.7");
+        var refused = new MockHttpServletResponse();
+        FilterChain blocked = mock(FilterChain.class);
+        filter.doFilter(pick, refused, blocked);
+        assertEquals(429, refused.getStatus());
+        verifyNoInteractions(blocked);
+
+        when(values.increment("rate:guest-borrowable:ip:203.0.113.7")).thenReturn(5L);
+        var borrowable = new MockHttpServletRequest("POST", "/api/guest/borrowable");
+        borrowable.setRemoteAddr("203.0.113.7");
+        FilterChain allowed = mock(FilterChain.class);
+        filter.doFilter(borrowable, new MockHttpServletResponse(), allowed);
+        verify(allowed).doFilter(any(), any());
+
+        var libraries = new MockHttpServletRequest("GET", "/api/libraries");
+        libraries.setRemoteAddr("203.0.113.7");
+        filter.doFilter(libraries, new MockHttpServletResponse(), mock(FilterChain.class));
+        verify(values).increment("rate:library-list:ip:203.0.113.7");
+    }
 }

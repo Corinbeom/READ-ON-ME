@@ -27,6 +27,10 @@ public final class LibraryImportParser {
     public record ParsedImport(List<ParsedLine> lines, int droppedDuplicates, int droppedEmpty) {}
 
     public static ParsedImport parse(String text) {
+        return parse(text, MAX_LINES);
+    }
+
+    public static ParsedImport parse(String text, int maxLines) {
         if (text == null || text.isBlank()) throw new LibraryImportExceptions.EmptyImportException();
         List<ParsedLine> lines = new ArrayList<>();
         Set<String> seen = new HashSet<>();
@@ -49,7 +53,7 @@ public final class LibraryImportParser {
             lines.add(parsed);
         }
         if (lines.isEmpty()) throw new LibraryImportExceptions.EmptyImportException();
-        if (lines.size() > MAX_LINES) throw new LibraryImportExceptions.TooManyLinesException(MAX_LINES);
+        if (lines.size() > maxLines) throw new LibraryImportExceptions.TooManyLinesException(maxLines);
         return new ParsedImport(List.copyOf(lines), duplicates, empty);
     }
 

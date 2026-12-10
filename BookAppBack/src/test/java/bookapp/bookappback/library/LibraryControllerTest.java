@@ -184,9 +184,7 @@ class LibraryControllerTest {
     }
 
     @Test
-    void librariesAreListedForSignedInUsersOnly() throws Exception {
-        mvc.perform(get("/api/libraries").param("region", "11")).andExpect(status().isForbidden());
-
+    void librariesAreListedForSignedInUsers() throws Exception {
         var pending = mvc.perform(get("/api/libraries").param("region", "11").header("Authorization", signIn()))
                 .andExpect(request().asyncStarted()).andReturn();
         mvc.perform(asyncDispatch(pending))

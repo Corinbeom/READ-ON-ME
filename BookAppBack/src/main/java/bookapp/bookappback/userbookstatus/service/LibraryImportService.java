@@ -64,8 +64,15 @@ public class LibraryImportService {
     }
 
     public Mono<PreviewResponse> preview(Long userId, String text) {
-        ParsedImport parsed = LibraryImportParser.parse(text);
-        Set<String> shelf = shelfIsbns(userId);
+        return preview(LibraryImportParser.parse(text), shelfIsbns(userId));
+    }
+
+    /** 가입 전 체험: 서재가 없으니 이미 담은 책 표시 없이 찾기만 한다. */
+    public Mono<PreviewResponse> previewGuest(String text, int maxLines) {
+        return preview(LibraryImportParser.parse(text, maxLines), Set.of());
+    }
+
+    private Mono<PreviewResponse> preview(ParsedImport parsed, Set<String> shelf) {
         List<ParsedLine> lines = parsed.lines();
         PreviewItem[] items = new PreviewItem[lines.size()];
         return Flux.range(0, lines.size())
