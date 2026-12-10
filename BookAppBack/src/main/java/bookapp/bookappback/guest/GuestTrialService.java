@@ -136,6 +136,9 @@ public class GuestTrialService {
                     }
                     return new GuestTrialExceptions.PickFailedException();
                 })
+                // 결과·오류를 내보내기 전에 자리를 돌려준다(doFinally는 구독자가 결과를 받은 뒤에 돈다).
+                .doOnNext(result -> release.run())
+                .doOnError(failure -> release.run())
                 .doFinally(signal -> release.run());
     }
 
