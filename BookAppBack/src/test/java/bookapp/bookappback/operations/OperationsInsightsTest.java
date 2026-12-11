@@ -1,6 +1,7 @@
 package bookapp.bookappback.operations;
 
 import bookapp.bookappback.operations.OperationsInsights.Job;
+import bookapp.bookappback.operations.OperationsInsights.Joiner;
 import bookapp.bookappback.operations.OperationsInsights.Member;
 import org.junit.jupiter.api.Test;
 
@@ -103,6 +104,48 @@ class OperationsInsightsTest {
         assertEquals(3, quality.reasons().size());
         assertEquals(2, quality.misses().size());
         assertEquals("우주 해적 로맨스", quality.misses().get(0).query(), "newest miss first");
+    }
+
+    @Test
+    void overviewSplitsThisWeekFromLastWeekAndCountsReturnOnlyOnceTheWindowHasPassed() {
+        var trial = new java.util.HashMap<java.time.LocalDate, long[]>();
+        trial.put(java.time.LocalDate.parse("2026-12-09"), new long[] {4, 2});   // today
+        trial.put(java.time.LocalDate.parse("2026-12-03"), new long[] {3, 1});   // first day of this 7-day period
+        trial.put(java.time.LocalDate.parse("2026-12-02"), new long[] {5, 0});   // last week
+        trial.put(java.time.LocalDate.parse("2026-11-25"), new long[] {9, 9});   // older than both periods
+        var overview = OperationsInsights.overview(7, trial, List.of(
+                new Joiner(utc("2026-12-08T12:00:00"), true, false, true),
+                new Joiner(utc("2026-12-03T00:10:00"), false, false, false),
+                new Joiner(utc("2026-12-01T09:00:00"), true, true, false),       // last week
+                new Joiner(utc("2026-11-20T09:00:00"), true, true, true)),       // too old
+                List.of(job("2026-12-09T09:00:00", 2_000, "CORPUS", "success", null, "q"),
+                        job("2026-12-05T09:00:00", 4_000, "MY_LIST", "no_match", null, "q"),
+                        job("2026-11-30T09:00:00", 1_000, "CORPUS", "success", null, "q")),
+                NOW, UTC);
+        assertEquals(new OperationsInsights.Pair(7, 5), overview.trialBorrowable());
+        assertEquals(new OperationsInsights.Pair(3, 0), overview.trialPick());
+        assertEquals(new OperationsInsights.Pair(2, 1), overview.signups());
+        assertEquals(1, overview.signupsViaTrial());
+        assertEquals(1, overview.activated());
+        assertEquals(0, overview.returnEligible(), "nobody who joined this week has had 7 full days yet");
+        assertEquals(new OperationsInsights.Pair(2, 1), overview.galpiCompleted());
+        assertEquals(new OperationsInsights.Pair(1, 1), overview.galpiWithResults());
+        assertEquals(1, overview.galpiNoMatch());
+        assertEquals(7, overview.trialDays().size());
+        assertEquals("2026-12-03", overview.galpiDays().get(0).date());
+    }
+
+    @Test
+    void overviewForThirtyDaysCountsReturnForSignupsOlderThanEightDays() {
+        var overview = OperationsInsights.overview(30, java.util.Map.of(), List.of(
+                new Joiner(utc("2026-11-20T09:00:00"), true, true, false),
+                new Joiner(utc("2026-11-25T09:00:00"), false, false, false),
+                new Joiner(utc("2026-12-05T09:00:00"), false, true, false)),
+                List.of(), NOW, UTC);
+        assertEquals(3, overview.signups().now());
+        assertEquals(2, overview.returnEligible());
+        assertEquals(1, overview.returned());
+        assertNull(overview.galpiP95Ms());
     }
 
     @Test

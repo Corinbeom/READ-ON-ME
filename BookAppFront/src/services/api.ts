@@ -11,7 +11,7 @@ import type { BookDto } from '../types/BookDto';
 import type { GuestBorrowable } from '../utils/guestTrial';
 import type { AiSearchTiming } from '../utils/aiSearchTiming';
 import type { AiSearchSource } from '../utils/myListSearch';
-import type { Attention, AttentionItem, GalpiQuality, Growth, GuestTrialInsights } from '../utils/operationsInsights';
+import type { Attention, AttentionItem, GalpiQuality, Growth, GuestTrialInsights, Overview, OverviewDays } from '../utils/operationsInsights';
 import type { KakaoExchange, KakaoStart } from '../utils/kakaoLogin';
 import { createSessionRefresher } from '../utils/sessionRefresh';
 import type { FeedbackCategory, FeedbackStatus, RecommendationRating } from '../utils/feedback';
@@ -358,6 +358,8 @@ export type OperationsRecommendationFeedbackPage = {
 };
 
 export const operationsApi = {
+  overview: (days: OverviewDays, signal: AbortSignal) =>
+    api.get<AiJobResponse<Overview>>(operationsPath + '/overview', { params: { days }, signal }),
   growth: (signal: AbortSignal) => api.get<AiJobResponse<Growth>>(operationsPath + '/growth', { signal }),
   galpiQuality: (signal: AbortSignal) => api.get<AiJobResponse<GalpiQuality>>(operationsPath + '/galpi-quality', { signal }),
   guestTrial: (signal: AbortSignal) => api.get<AiJobResponse<GuestTrialInsights>>(operationsPath + '/guest-trial', { signal }),

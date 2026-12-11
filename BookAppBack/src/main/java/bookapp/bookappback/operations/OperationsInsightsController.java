@@ -4,6 +4,7 @@ import bookapp.bookappback.common.dto.ApiResponse;
 import bookapp.bookappback.operations.OperationsAlerts.Alert;
 import bookapp.bookappback.operations.OperationsInsights.Growth;
 import bookapp.bookappback.operations.OperationsInsights.GuestTrial;
+import bookapp.bookappback.operations.OperationsInsights.Overview;
 import bookapp.bookappback.operations.OperationsInsights.Quality;
 import bookapp.bookappback.operations.OperationsInsightsService.Attention;
 import bookapp.bookappback.push.service.WebPushService;
@@ -13,10 +14,12 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.time.ZonedDateTime;
 import java.util.List;
+import java.util.Set;
 
 @RestController
 @RequiredArgsConstructor
@@ -33,6 +36,14 @@ public class OperationsInsightsController {
     @GetMapping("/galpi-quality")
     public ApiResponse<Quality> galpiQuality() {
         return new ApiResponse<>(true, "갈피 품질 조회 완료", insights.quality(ZonedDateTime.now()));
+    }
+
+    private static final Set<Integer> OVERVIEW_DAYS = Set.of(1, 7, 30);
+
+    @GetMapping("/overview")
+    public ApiResponse<Overview> overview(@RequestParam(defaultValue = "7") int days) {
+        if (!OVERVIEW_DAYS.contains(days)) throw new IllegalArgumentException("기간은 1일, 7일, 30일 중 하나예요.");
+        return new ApiResponse<>(true, "한눈에 보기 조회 완료", insights.overview(ZonedDateTime.now(), days));
     }
 
     @GetMapping("/guest-trial")

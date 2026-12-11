@@ -5,7 +5,9 @@ import bookapp.bookappback.operations.OperationsAlerts.Signals;
 import bookapp.bookappback.operations.OperationsInsights.GuestTrial;
 import bookapp.bookappback.operations.OperationsInsights.Growth;
 import bookapp.bookappback.operations.OperationsInsights.Job;
+import bookapp.bookappback.operations.OperationsInsights.Joiner;
 import bookapp.bookappback.operations.OperationsInsights.Member;
+import bookapp.bookappback.operations.OperationsInsights.Overview;
 import bookapp.bookappback.operations.OperationsInsights.Quality;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.databind.PropertyNamingStrategies;
@@ -118,6 +120,44 @@ public class OperationsInsightsService {
                     return claims;
                 }).list();
         return new GuestTrial(OperationsInsights.trialDays(counts, now, TRIAL_DAYS), claims[0], claims[1]);
+    }
+
+    // One period plus the period before it, so the screen can show ▲▼ without a second request.
+    public Overview overview(ZonedDateTime now, int days) {
+        LocalDate today = now.withZoneSameInstant(OperationsInsights.SEOUL).toLocalDate();
+        LocalDate previous = today.minusDays(2L * days - 1);
+        ZoneId storageZone = ZoneId.systemDefault();
+        Map<LocalDate, long[]> counts = new HashMap<>();
+        jdbc.sql("SELECT trial_date, step, total FROM guest_trial_daily WHERE trial_date >= :since")
+                .param("since", previous)
+                .query((row, index) -> {
+                    long[] day = counts.computeIfAbsent(row.getObject("trial_date", LocalDate.class), key -> new long[2]);
+                    day["pick".equals(row.getString("step")) ? 1 : 0] = row.getLong("total");
+                    return day;
+                }).list();
+        LocalDateTime since = previous.atStartOfDay(OperationsInsights.SEOUL).withZoneSameInstant(storageZone).toLocalDateTime();
+        var joiners = jdbc.sql("""
+                SELECT u.id, u.created_at, c.created_at AS claimed_at,
+                       (SELECT count(*) FROM user_book_status s WHERE s.user_id = u.id) AS shelf_books,
+                       EXISTS (SELECT 1 FROM ai_search_jobs j WHERE j.user_id = u.id) AS used_galpi,
+                       (EXISTS (SELECT 1 FROM refresh_tokens r WHERE r.user_id = u.id
+                                  AND r.created_at >= u.created_at + INTERVAL '1' DAY
+                                  AND r.created_at < u.created_at + INTERVAL '8' DAY)
+                        OR EXISTS (SELECT 1 FROM ai_search_jobs j WHERE j.user_id = u.id
+                                  AND j.created_at >= u.created_at + INTERVAL '1' DAY
+                                  AND j.created_at < u.created_at + INTERVAL '8' DAY)) AS returned
+                FROM users u LEFT JOIN guest_trial_claim c ON c.user_id = u.id
+                WHERE u.created_at >= :since
+                """).param("since", since)
+                .query((row, index) -> {
+                    if (access.adminUserIds().contains(row.getLong("id"))) return null;
+                    LocalDateTime joined = row.getObject("created_at", LocalDateTime.class);
+                    OffsetDateTime claimed = row.getObject("claimed_at", OffsetDateTime.class);
+                    boolean viaTrial = claimed != null && !claimed.isAfter(joined.atZone(storageZone).toOffsetDateTime().plusDays(1));
+                    return new Joiner(joined, row.getLong("shelf_books") >= OperationsInsights.ACTIVATION_SHELF_BOOKS
+                            && row.getBoolean("used_galpi"), row.getBoolean("returned"), viaTrial);
+                }).list().stream().filter(Objects::nonNull).toList();
+        return OperationsInsights.overview(days, counts, joiners, finishedJobs(since), now, storageZone);
     }
 
     public Attention attention(ZonedDateTime now) {

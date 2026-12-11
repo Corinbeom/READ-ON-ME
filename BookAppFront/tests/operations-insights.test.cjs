@@ -11,9 +11,15 @@ const { outputText } = ts.transpileModule(source, {
 });
 const context = { exports: {} };
 vm.runInNewContext(outputText, context);
-const { percent, barWidth, latestCompleteCohort, refLabel, reasonLabel, weekLabel, lastSeenLabel, outcomeLabel, shelfStatusLabel } = context.exports;
+const { percent, barWidth, latestCompleteCohort, refLabel, reasonLabel, weekLabel, lastSeenLabel, outcomeLabel, shelfStatusLabel, delta } = context.exports;
 
 const now = new Date('2026-12-09T10:00:00+09:00');
+
+test('delta compares the period with the one before it', () => {
+  assert.deepEqual({ ...delta({ now: 14, before: 5 }, 7, '회') }, { text: '▲ 9 · 지난주 5회', tone: 'up' });
+  assert.deepEqual({ ...delta({ now: 1, before: 3 }, 1, '명') }, { text: '▼ 2 · 어제 3명', tone: 'down' });
+  assert.deepEqual({ ...delta({ now: 0, before: 0 }, 30, '건') }, { text: '변화 없음 · 지난 30일 0건', tone: 'flat' });
+});
 
 test('formatting helpers', () => {
   assert.equal(percent(1, 3), '33%');

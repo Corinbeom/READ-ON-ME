@@ -66,7 +66,7 @@ class OperationsInsightsIntegrationTest {
     @Test
     void insightsAreForOperatorsOnly() throws Exception {
         for (String path : new String[] {"/api/operations/growth", "/api/operations/galpi-quality", "/api/operations/attention",
-                "/api/operations/alerts", "/api/operations/guest-trial", "/api/operations/users/801"}) {
+                "/api/operations/alerts", "/api/operations/guest-trial", "/api/operations/overview", "/api/operations/users/801"}) {
             mvc.perform(get(path)).andExpect(status().isForbidden());
             mvc.perform(get(path).with(user(principal(7L)))).andExpect(status().isForbidden());
         }
@@ -136,6 +136,38 @@ class OperationsInsightsIntegrationTest {
                 .andExpect(jsonPath("$.data.days[13].pick").value(3))
                 .andExpect(jsonPath("$.data.newSignups").value(1))
                 .andExpect(jsonPath("$.data.existingMembers").value(1));
+    }
+
+    @Test
+    void overviewFollowsTrialIntoSignupAndLeavesOperatorsOut() throws Exception {
+        java.time.LocalDate today = java.time.LocalDate.now(OperationsInsights.SEOUL);
+        jdbc.sql("DELETE FROM guest_trial_daily").update(); // other test classes share the in-memory DB
+        jdbc.sql("INSERT INTO guest_trial_daily (trial_date, step, total) VALUES (:today, 'borrowable', 6), (:today, 'pick', 2), (:last, 'borrowable', 4)")
+                .param("today", today).param("last", today.minusDays(8)).update();
+        LocalDateTime now = LocalDateTime.now();
+        jdbc.sql("""
+                INSERT INTO users (id, email, password, nickname, created_at) VALUES
+                    (821, 'via@example.test', 'x', 'Over01', :fresh),
+                    (822, 'direct@example.test', 'x', 'Over02', :fresh),
+                    (5, 'ops@example.test', 'x', 'Operator', :fresh)
+                """).param("fresh", now.minusHours(2)).update();
+        jdbc.sql("INSERT INTO guest_trial_claim (user_id) VALUES (821), (5)").update();
+        job(822, "SUCCEEDED", "MODEL", "CORPUS", now.minusMinutes(30), "주말에 단숨에");
+
+        mvc.perform(get("/api/operations/overview").param("days", "7").with(user(principal(5L))))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.days").value(7))
+                .andExpect(jsonPath("$.data.trialBorrowable.now").value(6))
+                .andExpect(jsonPath("$.data.trialBorrowable.before").value(4))
+                .andExpect(jsonPath("$.data.trialPick.now").value(2))
+                .andExpect(jsonPath("$.data.signups.now").value(2))
+                .andExpect(jsonPath("$.data.signupsViaTrial").value(1))
+                .andExpect(jsonPath("$.data.galpiCompleted.now").value(1))
+                .andExpect(jsonPath("$.data.galpiWithResults.now").value(1))
+                .andExpect(jsonPath("$.data.trialDays.length()").value(7))
+                .andExpect(jsonPath("$.data.galpiDays.length()").value(7));
+        mvc.perform(get("/api/operations/overview").param("days", "14").with(user(principal(5L))))
+                .andExpect(status().isBadRequest());
     }
 
     @Test
