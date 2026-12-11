@@ -178,6 +178,8 @@ export default function RootLayout() {
         <GuestTrialClaimer />
         <Stack
           screenOptions={{
+            // Without a ThemeProvider the navigator paints its light default behind screens, which shows in dark mode.
+            contentStyle: { backgroundColor: colors.background },
             headerStyle: {
               backgroundColor: colors.background,
             },
