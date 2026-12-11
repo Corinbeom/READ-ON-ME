@@ -60,6 +60,16 @@ export function pickNote(scope: PickScope, count: number) {
     : scopeNote[scope];
 }
 
+/** 갈피가 한 권도 못 골랐을 때: 다시 물어볼 다른 예시 상황과, 이미 찾은 대출 가능 권수로 이어 줄 문구. */
+export function otherSituations(current: string) {
+  return guestSituations.filter(item => item !== current.trim());
+}
+
+export function noPickNote(situation: string, borrowable: number) {
+  const why = `책 소개에서 “${situation.trim()}”에 맞는 근거를 찾은 책이 없어서 고르지 않았어요. 갈피는 근거가 있을 때만 골라요.`;
+  return borrowable > 0 ? `${why} 지금 빌릴 수 있는 ${borrowable}권은 이미 찾았으니, 아래에서 저장하고 대출 알림을 받아 보세요.` : why;
+}
+
 export function countTrialLines(text: string) {
   return text.split(/\r?\n/).filter(line => line.trim()).length;
 }

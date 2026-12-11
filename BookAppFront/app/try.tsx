@@ -18,7 +18,7 @@ import { guestTrialApi, type AiSearchBook } from '@/src/services/api';
 import type { AppDispatch, RootState } from '@/src/store';
 import {
   GUEST_TRIAL_KEY, borrowableHeadline, countTrialLines, guestSituations, guestTrialExample, guestTrialMaxLines,
-  pickCandidates, pickNote, shelve, storedTrial, type GuestBook, type GuestBorrowable, type PickScope,
+  noPickNote, otherSituations, pickCandidates, pickNote, shelve, storedTrial, type GuestBook, type GuestBorrowable, type PickScope,
 } from '@/src/utils/guestTrial';
 import { asOfLabel, naruAttribution, shortLibraryName, type LibraryInfo } from '@/src/utils/libraryAvailability';
 
@@ -42,7 +42,7 @@ export default function TryScreen() {
   const [text, setText] = useState('');
   const [result, setResult] = useState<GuestBorrowable | null>(null);
   const [situation, setSituation] = useState('');
-  const [picks, setPicks] = useState<{ scope: PickScope; books: AiSearchBook[] } | null>(null);
+  const [picks, setPicks] = useState<{ scope: PickScope; situation: string; books: AiSearchBook[] } | null>(null);
   const [busy, setBusy] = useState<'borrowable' | 'pick' | 'save' | null>(null);
   const [error, setError] = useState('');
   const controller = useRef<AbortController | null>(null);
@@ -96,15 +96,15 @@ export default function TryScreen() {
     scroll.current?.scrollTo({ y: 0, animated: false });
   };
 
-  const pick = async () => {
+  const pick = async (query = situation) => {
     if (!candidates) return;
+    setSituation(query);
+    setError('');
     const sent = candidates.books.map(book => ({ isbn13: book.isbn13, title: book.title, authors: book.authors }));
-    const answer = await run('pick', signal => guestTrialApi.pick(situation.trim(), sent, signal),
+    const answer = await run('pick', signal => guestTrialApi.pick(query.trim(), sent, signal),
       '갈피가 이번에는 고르지 못했어요. 잠시 후 다시 시도해주세요.');
     if (!answer) return;
-    const chosen = answer.data.data.books;
-    if (chosen.length === 0) setError('오늘 상황에 꼭 맞는 책을 찾지 못했어요. 상황을 조금 바꿔서 다시 물어봐 주세요.');
-    setPicks({ scope: candidates.scope, books: chosen });
+    setPicks({ scope: candidates.scope, situation: query, books: answer.data.data.books });
   };
 
   const save = async () => {
@@ -184,6 +184,20 @@ export default function TryScreen() {
                     <AiBookChoiceCard key={book.isbn} book={book} position={index + 1} showEvidence
                       onDetails={() => router.push(`/book/${book.isbn}`)} />
                   ))}
+                </View>
+              ) : picks ? (
+                <View style={styles.noPick} testID="try-no-pick">
+                  <Text accessibilityRole="header" style={styles.noPickTitle}>이번 상황에는 고르지 않았어요</Text>
+                  <Text style={styles.note}>{noPickNote(picks.situation, shelf.borrowable.length)}</Text>
+                  <Text style={styles.note}>다른 상황으로 다시 물어볼까요?</Text>
+                  <View style={styles.chips}>
+                    {otherSituations(picks.situation).map(item => (
+                      <Pressable key={item} accessibilityRole="button" accessibilityLabel={`${item}(으)로 다시 묻기`}
+                        disabled={busy !== null} onPress={() => void pick(item)} style={styles.chip}>
+                        <Text style={styles.chipText}>{item}</Text>
+                      </Pressable>
+                    ))}
+                  </View>
                 </View>
               ) : null}
             </View>
