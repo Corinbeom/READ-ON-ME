@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
+import { Badge, Chips } from '@/components/operations/OpsKit';
 import AppButton from '@/components/ui/AppButton';
 import ScreenState from '@/components/ui/ScreenState';
 import { Colors } from '@/constants/Colors';
@@ -43,18 +44,16 @@ export default function OperationsRecommendationFeedback({ revision }: { revisio
   const text = { color: colors.text };
   return (
     <>
-      <View style={styles.filters}>
-        {[undefined, ...recommendationRatings].map(score => (
-          <AppButton key={score ?? 'all'} title={score === undefined ? '전체' : `${score}점`} compact
-            variant={rating === score ? 'primary' : 'ghost'} accessibilityState={{ selected: rating === score }}
-            onPress={() => {
-              if (rating === score) return;
-              clearPage();
-              setRating(score);
-              setCursors([]);
-            }} />
-        ))}
-      </View>
+      <Text style={[Typography.caption, muted]}>회원이 갈피 추천 결과에 남긴 점수와 의견이에요. 낮은 점수부터 보면 고칠 곳이 빨리 보여요.</Text>
+      <Chips label="점수" value={rating ?? 0}
+        options={[{ value: 0, label: '전체' }, ...recommendationRatings.map(score => ({ value: score, label: `${score}점` }))]}
+        onChange={next => {
+          const score = next === 0 ? undefined : next as RecommendationRating;
+          if (rating === score) return;
+          clearPage();
+          setRating(score);
+          setCursors([]);
+        }} />
       {error ? <ScreenState title={error} action="다시 불러오기" onAction={() => {
         clearPage();
         setRetry(value => value + 1);
@@ -64,10 +63,13 @@ export default function OperationsRecommendationFeedback({ revision }: { revisio
         : page.items.map(entry => {
           const open = expanded === entry.id;
           return (
-            <View key={entry.id} style={[styles.card, { borderColor: colors.line, backgroundColor: colors.card }]}>
-              <Text style={[Typography.caption, muted]}>
-                {entry.rating}/5점 · {outcomeLabels[entry.outcome]} · {new Date(entry.submittedAt).toLocaleString('ko-KR')}
-              </Text>
+            <View key={entry.id} style={[styles.card, { borderColor: colors.line, backgroundColor: colors.card },
+              entry.rating <= 2 && { borderLeftWidth: 3, borderLeftColor: colors.danger }]}>
+              <View style={styles.head}>
+                <Text style={[styles.score, { color: entry.rating <= 2 ? colors.danger : colors.text }]}>{entry.rating}<Text style={[Typography.caption, muted]}>/5</Text></Text>
+                <Badge tone={entry.outcome === 'NO_MATCH' ? 'danger' : 'muted'}>{outcomeLabels[entry.outcome]}</Badge>
+                <Text style={[Typography.caption, muted]}>{new Date(entry.submittedAt).toLocaleString('ko-KR')}</Text>
+              </View>
               <Text selectable style={[Typography.label, text]} numberOfLines={open ? undefined : 2}>{entry.query}</Text>
               {entry.comment && !open ? <Text style={[Typography.body, muted]} numberOfLines={2}>{entry.comment}</Text> : null}
               <AppButton title={open ? '접기' : `추천 결과 보기 · ${entry.books.length}권`} compact variant="ghost"
@@ -115,6 +117,8 @@ export default function OperationsRecommendationFeedback({ revision }: { revisio
 const styles = StyleSheet.create({
   filters: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.xxs },
   card: { borderWidth: 1, borderRadius: UI.cardRadius, padding: Spacing.md, gap: Spacing.xs },
+  head: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: Spacing.xs },
+  score: { fontFamily: 'Pretendard-SemiBold', fontSize: 22, lineHeight: 28 },
   detailAction: { alignSelf: 'flex-start', paddingHorizontal: 0 },
   details: { borderTopWidth: 1, paddingTop: Spacing.sm, gap: Spacing.xs },
   book: { paddingVertical: Spacing.xxs, gap: Spacing.xxs },

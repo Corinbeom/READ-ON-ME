@@ -1,6 +1,7 @@
 import { BellRing } from 'lucide-react-native';
 import { useState } from 'react';
 import { Text, View } from 'react-native';
+import { OpsCard } from '@/components/operations/OpsKit';
 import { insightStyles as styles } from '@/components/styles/OperationsInsights.styles';
 import AppButton from '@/components/ui/AppButton';
 import { Colors } from '@/constants/Colors';
@@ -51,23 +52,21 @@ export default function OperationsAlertDevice() {
   };
 
   return (
-    <View testID="operations-alert-device" style={[styles.card, { borderColor: colors.line, backgroundColor: colors.card }]}>
-      <View style={styles.alertRow}>
+    <OpsCard testID="operations-alert-device" title="운영 알림" meta="이 기기로 받기"
+      source={['오늘 확인할 것', '항목이 생긴 날만 아침 9시에 한 번 · 문제가 없는 날은 보내지 않아요']}>
+      <View style={[styles.alertRow, { marginTop: 4 }]}>
         <BellRing size={18} color={colors.text} aria-hidden />
-        <View style={styles.alertText}>
-          <Text accessibilityRole="header" style={[styles.title, { color: colors.text }]}>운영 알림</Text>
-          <Text style={[styles.note, { color: colors.inkSoft }]}>
-            &apos;오늘 확인할 것&apos;에 항목이 생긴 날만 아침 9시에 한 번 알려드려요. 문제가 없는 날은 보내지 않아요.
-          </Text>
-        </View>
+        <Text style={[styles.note, { color: colors.inkSoft, flex: 1 }]}>
+          갈피 오류·느린 응답, 정보나루 한도, 밀린 의견, 활성화·재방문 하락이 있는 날 아침에 알려드려요. 켜면 테스트 알림을 한 번 보내요.
+        </Text>
       </View>
       <AppButton title="이 기기에서 운영 알림 받기" compact variant="secondary" loading={busy} disabled={busy}
-        onPress={() => void enable()} style={styles.inlineAction} />
+        onPress={() => void enable()} style={[styles.inlineAction, { marginTop: 8 }]} />
       {outcome ? (
         <Text accessibilityRole="alert" style={[styles.label, { color: outcome.tone === 'ok' ? colors.success : colors.danger }]}>
           {outcome.message}
         </Text>
       ) : null}
-    </View>
+    </OpsCard>
   );
 }

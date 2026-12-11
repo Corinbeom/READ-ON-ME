@@ -1,13 +1,12 @@
 import { useEffect, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import OperationsUserDetail from '@/components/OperationsUserDetail';
 import OperationsUserList from '@/components/OperationsUserList';
 import AppButton from '@/components/ui/AppButton';
 import ScreenState from '@/components/ui/ScreenState';
-import { Colors } from '@/constants/Colors';
-import { useColorScheme } from '@/hooks/useColorScheme';
+import { Columns, HBar, OpsCard, SplitBar, Stat, StatRow, useOps } from '@/components/operations/OpsKit';
+import { opsStyles } from '@/components/styles/OpsKit.styles';
 import { operationsApi, type OperationsSummary, type OperationsUserOverview as UserOverview } from '@/src/services/api';
-import { Spacing, Typography, UI } from '@/src/styles/designTokens';
 
 const numberFormat = new Intl.NumberFormat('ko-KR');
 const count = (value: number, unit: '명' | '권' | '건') => numberFormat.format(value) + unit;
@@ -48,57 +47,60 @@ export default function OperationsUserOverview({ revision, recommendation }: Pro
 }
 
 function OverviewMetrics({ overview, recommendation }: { overview: UserOverview; recommendation: Props['recommendation'] }) {
-  return (
-    <>
-      <MetricGroup title="활동 회원" note="마지막 접속(로그인·세션 갱신, 하루 한 번 기록) 기준 · 한국 날짜" metrics={[
-        ['오늘', accounts(overview.activeToday, overview.totalUsers)],
-        ['최근 7일', accounts(overview.activeLastSevenDays, overview.totalUsers)],
-        ['최근 30일', accounts(overview.activeLastThirtyDays, overview.totalUsers)],
-      ]} />
-      <MetricGroup title="가입 현황" note="오늘과 최근 7일은 한국 날짜 기준" metrics={[
-        ['전체 가입자', count(overview.totalUsers, '명')],
-        ['오늘 신규 가입', count(overview.joinedToday, '명')],
-        ['최근 7일 신규 가입', count(overview.joinedLastSevenDays, '명')],
-        ['이메일 계정', accounts(overview.emailAccounts, overview.totalUsers)],
-        ['카카오 계정', accounts(overview.kakaoAccounts, overview.totalUsers)],
-      ]} />
-      <MetricGroup title="서재 이용" metrics={[
-        ['책을 담은 회원', count(overview.shelfUsers, '명')],
-        ['읽을 책', count(overview.toReadBooks, '권')],
-        ['읽는 중', count(overview.readingBooks, '권')],
-        ['완독', count(overview.completedBooks, '권')],
-      ]} />
-      <MetricGroup title="갈피 이용 · 최근 24시간" metrics={[
-        ['추천을 요청한 회원', count(overview.galpiUsersLastDay, '명')],
-        ['결과 제공', count(recommendation.withResults, '건')],
-        ['결과 없음', count(recommendation.noMatch, '건')],
-        ['오류', count(recommendation.errors, '건')],
-      ]} />
-    </>
+  const { colors, wide } = useOps();
+  const total = overview.totalUsers;
+  const shelfBooks = overview.toReadBooks + overview.readingBooks + overview.completedBooks;
+  const activity = (
+    <OpsCard title="활동 회원" meta={`전체 ${count(total, '명')} 중`}
+      source={['로그인 유지 기록', '로그인·세션 갱신 때 하루 한 번 마지막 접속을 남겨요 · 한국 날짜 기준']}>
+      <HBar label="오늘" value={overview.activeToday} max={total} shown={accounts(overview.activeToday, total)} valueWidth={84} />
+      <HBar label="최근 7일" value={overview.activeLastSevenDays} max={total} shown={accounts(overview.activeLastSevenDays, total)} valueWidth={84} />
+      <HBar label="최근 30일" value={overview.activeLastThirtyDays} max={total} shown={accounts(overview.activeLastThirtyDays, total)} valueWidth={84} />
+    </OpsCard>
   );
-}
-
-function MetricGroup({ title, note, metrics }: { title: string; note?: string; metrics: [string, string][] }) {
-  const colors = Colors[useColorScheme() ?? 'light'];
+  const signups = (
+    <OpsCard title="가입 방식" meta={`오늘 ${count(overview.joinedToday, '명')} · 최근 7일 ${count(overview.joinedLastSevenDays, '명')}`}
+      source={['회원 테이블', '가입할 때 한 줄 · 운영자 계정 포함']}>
+      <SplitBar values={[overview.emailAccounts, overview.kakaoAccounts]} parts={[
+        { label: '이메일', color: colors.text },
+        { label: '카카오', color: colors.caution },
+      ]} />
+    </OpsCard>
+  );
+  const shelf = (
+    <OpsCard title="서재에 담긴 책" meta={`${count(overview.shelfUsers, '명')}이 ${count(shelfBooks, '권')}`}
+      source={['서재 상태', '책을 담거나 상태를 바꿀 때 한 줄']}>
+      <SplitBar values={[overview.toReadBooks, overview.readingBooks, overview.completedBooks]} parts={[
+        { label: '읽을 책', color: colors.text, opacity: 0.35 },
+        { label: '읽는 중', color: colors.text, opacity: 0.65 },
+        { label: '완독', color: colors.text },
+      ]} />
+    </OpsCard>
+  );
+  const galpi = (
+    <OpsCard title="갈피 이용 · 최근 24시간" meta={`${count(overview.galpiUsersLastDay, '명')}이 요청`}
+      source={['갈피 추천 작업 기록', '회원 추천만 · 체험 고르기는 성장 탭에']}>
+      <SplitBar values={[recommendation.withResults, recommendation.noMatch, recommendation.errors]} parts={[
+        { label: '결과 제공', color: colors.text },
+        { label: '결과 없음', color: colors.inkSoft, opacity: 0.45 },
+        { label: '오류', color: colors.danger },
+      ]} />
+    </OpsCard>
+  );
   return (
-    <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.line }]}>
-      <Text accessibilityRole="header" style={[Typography.section, { color: colors.text }]}>{title}</Text>
-      {note ? <Text style={[Typography.caption, { color: colors.inkSoft }]}>{note}</Text> : null}
-      <View style={styles.metrics}>
-        {metrics.map(([label, value]) => (
-          <View key={label} style={styles.metric}>
-            <Text style={[Typography.caption, { color: colors.inkSoft }]}>{label}</Text>
-            <Text style={[Typography.label, { color: colors.text }]}>{value}</Text>
-          </View>
-        ))}
-      </View>
+    <View style={opsStyles.stack}>
+      <StatRow>
+        <Stat label="전체 가입자" value={total} unit="명" sub={`최근 7일 +${overview.joinedLastSevenDays}명`} />
+        <Stat label="최근 7일 활동" value={overview.activeLastSevenDays} unit="명" sub={total ? `전체의 ${Math.round(overview.activeLastSevenDays / total * 100)}%` : undefined} />
+        <Stat label="책을 담은 회원" value={overview.shelfUsers} unit="명" sub={total ? `전체의 ${Math.round(overview.shelfUsers / total * 100)}%` : undefined} />
+        <Stat label="갈피 요청 · 24시간" value={overview.galpiUsersLastDay} unit="명" />
+      </StatRow>
+      {wide ? <Columns>{[activity, signups]}</Columns> : <>{activity}{signups}</>}
+      {wide ? <Columns>{[shelf, galpi]}</Columns> : <>{shelf}{galpi}</>}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   listAction: { alignSelf: 'flex-end' },
-  card: { borderWidth: 1, borderRadius: UI.cardRadius, padding: Spacing.md, gap: Spacing.xs },
-  metrics: { flexDirection: 'row', flexWrap: 'wrap', columnGap: Spacing.md, rowGap: Spacing.sm, paddingTop: Spacing.xs },
-  metric: { flexBasis: '44%', flexGrow: 1, minWidth: 106, gap: Spacing.xxs },
 });
