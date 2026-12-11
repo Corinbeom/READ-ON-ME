@@ -65,6 +65,70 @@ final class OperationsInsights {
     @JsonNaming(PropertyNamingStrategies.LowerCamelCaseStrategy.class)
     record GuestTrial(List<TrialDay> days, long newSignups, long existingMembers) {}
 
+    /** A signup seen by the overview: viaTrial = moved a guest-trial list within a day of joining. */
+    record Joiner(LocalDateTime createdAt, boolean activated, boolean returned, boolean viaTrial) {}
+
+    /** now = the chosen period, before = the same length just before it, for ▲▼. */
+    @JsonNaming(PropertyNamingStrategies.LowerCamelCaseStrategy.class)
+    record Pair(long now, long before) {}
+
+    /**
+     * The "한눈에" view for one period: guest trial → signup → activation → 7-day return, plus Galpi outcomes.
+     * returnEligible counts the period's signups whose whole day-1..7 window has passed.
+     */
+    @JsonNaming(PropertyNamingStrategies.LowerCamelCaseStrategy.class)
+    record Overview(int days, Pair trialBorrowable, Pair trialPick, Pair signups, long signupsViaTrial, long activated,
+                    long returnEligible, long returned, Pair galpiCompleted, Pair galpiWithResults, long galpiNoMatch,
+                    long galpiErrors, Long galpiP95Ms, List<TrialDay> trialDays, List<Day> galpiDays) {}
+
+    static Overview overview(int days, Map<LocalDate, long[]> trialCounts, List<Joiner> joiners, List<Job> jobs,
+                             ZonedDateTime now, ZoneId storageZone) {
+        LocalDate today = now.withZoneSameInstant(SEOUL).toLocalDate();
+        LocalDate start = today.minusDays(days - 1L);
+        LocalDate previous = start.minusDays(days);
+        long[] trial = new long[4];
+        trialCounts.forEach((day, count) -> {
+            int offset = !day.isBefore(start) && !day.isAfter(today) ? 0 : !day.isBefore(previous) && day.isBefore(start) ? 2 : -1;
+            if (offset < 0) return;
+            trial[offset] += count[0];
+            trial[offset + 1] += count[1];
+        });
+        long signups = 0, before = 0, viaTrial = 0, activated = 0, eligible = 0, returned = 0;
+        for (Joiner joiner : joiners) {
+            LocalDate joined = seoulDate(joiner.createdAt(), storageZone);
+            if (joined.isBefore(previous) || joined.isAfter(today)) continue;
+            if (joined.isBefore(start)) { before++; continue; }
+            signups++;
+            if (joiner.viaTrial()) viaTrial++;
+            if (joiner.activated()) activated++;
+            if (!today.isBefore(joined.plusDays(8))) {
+                eligible++;
+                if (joiner.returned()) returned++;
+            }
+        }
+        List<Job> current = new ArrayList<>();
+        long completedBefore = 0, resultsBefore = 0;
+        for (Job job : jobs) {
+            LocalDate day = seoulDate(job.createdAt(), storageZone);
+            if (day.isAfter(today) || day.isBefore(previous)) continue;
+            if (!day.isBefore(start)) { current.add(job); continue; }
+            completedBefore++;
+            if (withResults(job)) resultsBefore++;
+        }
+        long noMatch = current.stream().filter(job -> "no_match".equals(job.outcome())).count();
+        long errors = current.stream().filter(job -> "error".equals(job.outcome())).count();
+        return new Overview(days, new Pair(trial[0], trial[2]), new Pair(trial[1], trial[3]), new Pair(signups, before),
+                viaTrial, activated, eligible, returned,
+                new Pair(current.size(), completedBefore),
+                new Pair(current.stream().filter(OperationsInsights::withResults).count(), resultsBefore),
+                noMatch, errors, p95(current), trialDays(trialCounts, now, days),
+                quality(current, now, storageZone, days, 0).days());
+    }
+
+    private static boolean withResults(Job job) {
+        return "success".equals(job.outcome()) || "fallback".equals(job.outcome());
+    }
+
     /** Oldest day first, with zero-filled days so quiet days still show. */
     static List<TrialDay> trialDays(Map<LocalDate, long[]> counts, ZonedDateTime now, int days) {
         LocalDate today = now.withZoneSameInstant(SEOUL).toLocalDate();

@@ -1,7 +1,7 @@
 import { isAxiosError } from 'axios';
 import { Link, router } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useSelector } from 'react-redux';
 import AppButton from '@/components/ui/AppButton';
@@ -11,6 +11,7 @@ import OperationsGalpiQuality from '@/components/OperationsGalpiQuality';
 import OperationsGrowth from '@/components/OperationsGrowth';
 import OperationsGuestTrial from '@/components/OperationsGuestTrial';
 import OperationsLimits from '@/components/OperationsLimits';
+import OperationsOverview from '@/components/OperationsOverview';
 import OperationsRecommendationFeedback from '@/components/OperationsRecommendationFeedback';
 import OperationsUserOverview from '@/components/OperationsUserOverview';
 import ScreenState from '@/components/ui/ScreenState';
@@ -21,17 +22,18 @@ import type { RootState } from '@/src/store';
 import { Spacing, Typography, UI } from '@/src/styles/designTokens';
 import { SCREEN_LAYOUT } from '@/src/styles/screenLayout';
 import { feedbackCategories, feedbackStatuses, type FeedbackCategory, type FeedbackStatus } from '@/src/utils/feedback';
-import type { Attention, AttentionItem, Growth } from '@/src/utils/operationsInsights';
+import type { Attention, AttentionItem, Growth, OverviewDays } from '@/src/utils/operationsInsights';
 
-type Section = 'feedback' | 'recommendation-feedback' | 'users' | 'growth' | 'galpi-quality' | 'health';
+type Section = 'overview' | 'feedback' | 'users' | 'growth' | 'galpi-quality' | 'health';
 const sections: { value: Section; label: string }[] = [
+  { value: 'overview', label: '한눈에' },
   { value: 'growth', label: '성장' },
   { value: 'galpi-quality', label: '갈피 품질' },
-  { value: 'feedback', label: '일반 피드백' },
-  { value: 'recommendation-feedback', label: '추천 피드백' },
-  { value: 'users', label: '유저 현황' },
+  { value: 'feedback', label: '피드백' },
+  { value: 'users', label: '유저' },
   { value: 'health', label: '운영 현황' },
 ];
+type FeedbackKind = 'general' | 'recommendation';
 
 const uptimeUrl = 'https://github.com/Corinbeom/READ-ON-ME/actions/workflows/public-uptime.yml';
 const uptimeApi = 'https://api.github.com/repos/Corinbeom/READ-ON-ME/actions/workflows/public-uptime.yml/runs?branch=main&status=completed&per_page=15';
@@ -60,7 +62,9 @@ function OperationsDashboard() {
   const [summaryError, setSummaryError] = useState('');
   const [denied, setDenied] = useState(false);
   const [revision, setRevision] = useState(0);
-  const [section, setSection] = useState<Section>('growth');
+  const [section, setSection] = useState<Section>('overview');
+  const [feedbackKind, setFeedbackKind] = useState<FeedbackKind>('general');
+  const [days, setDays] = useState<OverviewDays>(7);
   const [growth, setGrowth] = useState<Growth | null>(null);
   const [growthFailed, setGrowthFailed] = useState(false);
   const [attention, setAttention] = useState<Attention | null>(null);
@@ -211,18 +215,33 @@ function OperationsDashboard() {
   return (
     <ScrollView style={{ backgroundColor: colors.background }}
       contentContainerStyle={[styles.content, { paddingBottom: Math.max(insets.bottom, Spacing.xl) }]}>
-      <View style={styles.row}>
-        <View style={styles.tabs}>
-          {sections.map(item => (
-            <AppButton key={item.value} title={item.label} compact variant={section === item.value ? 'primary' : 'ghost'}
-              accessibilityState={{ selected: section === item.value }} disabled={!!saving} onPress={() => setSection(item.value)} />
-          ))}
-        </View>
+      <View style={[styles.tabBar, { borderColor: colors.line }]}>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.tabScroll}
+          contentContainerStyle={styles.tabs} accessibilityRole="tablist">
+          {sections.map(item => {
+            const on = section === item.value;
+            return (
+              <Pressable key={item.value} accessibilityRole="tab" accessibilityState={{ selected: on }} disabled={!!saving}
+                onPress={() => setSection(item.value)} style={[styles.tab, { borderColor: on ? colors.text : 'transparent' }]}>
+                <Text style={[Typography.label, on ? text : muted]}>{item.label}</Text>
+              </Pressable>
+            );
+          })}
+        </ScrollView>
         <AppButton title="새로고침" compact variant="ghost" disabled={!!saving} onPress={refresh} />
       </View>
-      <OperationsAttention items={alerts} failed={alertsFailed} onRetry={refresh} />
+      {section === 'overview' ? null : <OperationsAttention items={alerts} failed={alertsFailed} onRetry={refresh} />}
       {summaryError ? <Text accessibilityRole="alert" style={[Typography.label, { color: colors.danger }]}>{summaryError}</Text> : null}
-      {section === 'feedback' ? <>
+      {section === 'overview' ? <OperationsOverview revision={revision} days={days} onDays={setDays} alerts={alerts}
+        alertsFailed={alertsFailed} attention={attention} growth={growth} onOpen={setSection} onRetry={refresh} />
+      : section === 'feedback' ? <>
+        <View style={styles.filters} accessibilityRole="radiogroup" accessibilityLabel="피드백 종류">
+          {([['general', '일반 피드백'], ['recommendation', '추천 피드백']] as const).map(([value, label]) => (
+            <AppButton key={value} title={label} compact variant={feedbackKind === value ? 'primary' : 'ghost'}
+              accessibilityState={{ selected: feedbackKind === value }} disabled={!!saving} onPress={() => setFeedbackKind(value)} />
+          ))}
+        </View>
+        {feedbackKind === 'recommendation' ? <OperationsRecommendationFeedback revision={revision} /> : <>
         <View style={styles.row}>
           {feedbackStatuses.map(item => (
             <View style={[styles.stat, { backgroundColor: colors.card, borderColor: colors.line }]} key={item.value}>
@@ -293,8 +312,8 @@ function OperationsDashboard() {
             }} />
           </View>
         ) : null}
-      </> : section === 'recommendation-feedback' ? <OperationsRecommendationFeedback revision={revision} />
-        : section === 'users' ? <OperationsUserOverview revision={revision} recommendation={summary.recommendation} />
+        </>}
+      </> : section === 'users' ? <OperationsUserOverview revision={revision} recommendation={summary.recommendation} />
         : section === 'growth' ? <>
           <OperationsGrowth growth={growth} failed={growthFailed} onRetry={refresh} />
           <OperationsGuestTrial revision={revision} />
@@ -329,8 +348,11 @@ const styles = StyleSheet.create({
   content: { paddingHorizontal: SCREEN_LAYOUT.gutter, paddingTop: Spacing.md, gap: Spacing.sm },
   row: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: Spacing.xs },
   filters: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.xxs },
-  // Without shrinking, the tab strip keeps its one-line width on a phone and pushes the last tabs off screen.
-  tabs: { flex: 1, minWidth: 0, flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.xxs },
+  // The tab strip scrolls sideways on a phone instead of wrapping onto a second line.
+  tabBar: { flexDirection: 'row', alignItems: 'center', gap: Spacing.xs, borderBottomWidth: 1 },
+  tabScroll: { flex: 1, minWidth: 0 },
+  tabs: { flexDirection: 'row', gap: Spacing.xxs },
+  tab: { paddingHorizontal: Spacing.sm, paddingVertical: Spacing.sm, borderBottomWidth: 2, marginBottom: -1 },
   stat: { flex: 1, minWidth: 80, borderWidth: 1, borderRadius: UI.cardRadius, padding: Spacing.sm },
   card: { borderWidth: 1, borderRadius: UI.cardRadius, padding: Spacing.md, gap: Spacing.xs },
   metrics: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.sm },

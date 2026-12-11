@@ -8,6 +8,28 @@ export type GuestTrialDay = { date: string; borrowable: number; pick: number };
 /** newSignups: 가입한 지 하루 안에 체험 목록을 옮긴 계정, existingMembers: 원래 있던 계정으로 옮긴 계정 */
 export type GuestTrialInsights = { days: GuestTrialDay[]; newSignups: number; existingMembers: number };
 
+/** now = 고른 기간, before = 바로 앞 같은 길이의 기간(▲▼ 비교용). */
+export type OverviewPair = { now: number; before: number };
+export type OverviewDays = 1 | 7 | 30;
+export type Overview = {
+  days: OverviewDays;
+  trialBorrowable: OverviewPair;
+  trialPick: OverviewPair;
+  signups: OverviewPair;
+  signupsViaTrial: number;
+  activated: number;
+  /** 가입 다음 날부터 7일이 다 지난 사람 수: 이들만 재방문을 셀 수 있어요. */
+  returnEligible: number;
+  returned: number;
+  galpiCompleted: OverviewPair;
+  galpiWithResults: OverviewPair;
+  galpiNoMatch: number;
+  galpiErrors: number;
+  galpiP95Ms: number | null;
+  trialDays: GuestTrialDay[];
+  galpiDays: QualityDay[];
+};
+
 export type GalpiQuality = {
   days: QualityDay[];
   sources: QualitySource[];
@@ -63,6 +85,17 @@ export function barWidth(value: number, max: number): `${number}%` {
 export function latestCompleteCohort(cohorts: GrowthCohort[]): GrowthCohort | null {
   for (let i = cohorts.length - 1; i >= 0; i--) if (cohorts[i].complete) return cohorts[i];
   return null;
+}
+
+export const periodLabel: Record<OverviewDays, string> = { 1: '오늘', 7: '최근 7일', 30: '최근 30일' };
+const beforeLabel: Record<OverviewDays, string> = { 1: '어제', 7: '지난주', 30: '지난 30일' };
+
+/** ▲▼ 문구와 색 구분. 늘면 up, 줄면 down, 같으면 flat. */
+export function delta(pair: OverviewPair, days: OverviewDays, unit: string): { text: string; tone: 'up' | 'down' | 'flat' } {
+  const change = pair.now - pair.before;
+  const was = `${beforeLabel[days]} ${pair.before}${unit}`;
+  if (change === 0) return { text: `변화 없음 · ${was}`, tone: 'flat' };
+  return { text: `${change > 0 ? '▲' : '▼'} ${Math.abs(change)} · ${was}`, tone: change > 0 ? 'up' : 'down' };
 }
 
 export function refLabel(ref: string): string {

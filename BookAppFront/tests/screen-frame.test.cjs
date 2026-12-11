@@ -19,6 +19,7 @@ test('screens that lay out many books use the wide frame; forms stay narrow', ()
   assert.equal(usesWideFrame('/search'), true);
   assert.equal(usesWideFrame('/my-library'), true);
   assert.equal(usesWideFrame('/ai-books'), true);
+  assert.equal(usesWideFrame('/operations'), true);
   assert.equal(usesWideFrame('/book/9788936434120'), true);
   assert.equal(usesWideFrame('/auth/register'), false);
   assert.equal(usesWideFrame('/settings/library'), false);
