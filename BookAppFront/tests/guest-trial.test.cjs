@@ -11,7 +11,7 @@ const { outputText } = ts.transpileModule(source, {
 });
 const context = { exports: {}, Date, JSON, Number, Set };
 vm.runInNewContext(outputText, context);
-const { shelve, pickCandidates, readStoredTrial, storedTrial, borrowableHeadline, countTrialLines, guestTrialExample, guestTrialMaxLines, pickNote } = context.exports;
+const { shelve, pickCandidates, readStoredTrial, storedTrial, borrowableHeadline, countTrialLines, guestTrialExample, guestTrialMaxLines, pickNote, noPickNote, otherSituations } = context.exports;
 
 const book = (isbn13, { hasBook = true, loanAvailable = true, status = 'OK' } = {}) =>
   ({ line: isbn13, isbn13, title: isbn13, authors: [], thumbnail: null, exact: true, hasBook, loanAvailable, status });
@@ -49,6 +49,13 @@ test('headline counts borrowable books and the example fits the limit', () => {
   assert.equal(borrowableHeadline([LOAN]), '1권 중 지금 빌릴 수 있는 책은 없어요');
   assert.ok(countTrialLines(guestTrialExample) <= guestTrialMaxLines);
   assert.equal(countTrialLines('a\n\n b \r\nc'), 3);
+});
+
+test('when Galpi picks nothing, the note says why and points to the books already found', () => {
+  assert.match(noPickNote(' 주말에 단숨에 ', 5), /“주말에 단숨에”에 맞는 근거를 찾은 책이 없어서 고르지 않았어요\. .* 5권은 이미 찾았으니/);
+  assert.doesNotMatch(noPickNote('주말에', 0), /이미 찾았으니/);
+  assert.equal(otherSituations('주말에 단숨에').includes('주말에 단숨에'), false);
+  assert.equal(otherSituations('출근길').length, 4);
 });
 
 test('pick note says why only one book came back', () => {

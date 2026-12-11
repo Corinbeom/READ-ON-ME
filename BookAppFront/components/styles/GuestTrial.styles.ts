@@ -47,6 +47,8 @@ export function getGuestTrialStyles(theme: 'light' | 'dark') {
     chipTextOn: { color: c.background },
     note: { ...Typography.caption, color: c.inkSoft },
     picks: { gap: Spacing.md },
+    noPick: { gap: Spacing.xs, padding: Spacing.md, borderWidth: 1, borderColor: c.line },
+    noPickTitle: { ...Typography.label, color: c.text },
     signup: { gap: Spacing.sm, padding: Spacing.md, borderWidth: 1, borderColor: c.text },
     signupTitle: { ...Typography.section, color: c.text },
     signupBody: { ...Typography.body, color: c.inkSoft },
