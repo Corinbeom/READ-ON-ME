@@ -52,7 +52,9 @@ test('headline counts borrowable books and the example fits the limit', () => {
 });
 
 test('when Galpi picks nothing, the note says why and points to the books already found', () => {
-  assert.match(noPickNote(' 주말에 단숨에 ', 5), /“주말에 단숨에”에 맞는 근거를 찾은 책이 없어서 고르지 않았어요\. .* 5권은 이미 찾았으니/);
+  const note = noPickNote(' 주말에 단숨에 ', 5);
+  assert.match(note, /아직 소개를 읽어 보지 못한 책이 많아서, “주말에 단숨에”에 맞는 책을 고르지 못했어요\./);
+  assert.match(note, /상황을 바꿔도 같은 결과가 나올 수 있어요\. .* 5권은 이미 찾았으니/);
   assert.doesNotMatch(noPickNote('주말에', 0), /이미 찾았으니/);
   assert.equal(otherSituations('주말에 단숨에').includes('주말에 단숨에'), false);
   assert.equal(otherSituations('출근길').length, 4);

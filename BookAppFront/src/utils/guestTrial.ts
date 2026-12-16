@@ -66,7 +66,8 @@ export function otherSituations(current: string) {
 }
 
 export function noPickNote(situation: string, borrowable: number) {
-  const why = `책 소개에서 “${situation.trim()}”에 맞는 근거를 찾은 책이 없어서 고르지 않았어요. 갈피는 근거가 있을 때만 골라요.`;
+  // 대부분은 상황 문장이 아니라 아직 검수된 소개가 없는 책이라 못 고른다. 문장만 바꿔 다시 누르게 하지 않는다.
+  const why = `갈피는 책 소개에서 근거를 찾을 수 있을 때만 골라요. 이번 목록에는 갈피가 아직 소개를 읽어 보지 못한 책이 많아서, “${situation.trim()}”에 맞는 책을 고르지 못했어요. 상황을 바꿔도 같은 결과가 나올 수 있어요.`;
   return borrowable > 0 ? `${why} 지금 빌릴 수 있는 ${borrowable}권은 이미 찾았으니, 아래에서 저장하고 대출 알림을 받아 보세요.` : why;
 }
 

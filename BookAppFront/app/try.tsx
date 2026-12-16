@@ -187,9 +187,9 @@ export default function TryScreen() {
                 </View>
               ) : picks ? (
                 <View style={styles.noPick} testID="try-no-pick">
-                  <Text accessibilityRole="header" style={styles.noPickTitle}>이번 상황에는 고르지 않았어요</Text>
+                  <Text accessibilityRole="header" style={styles.noPickTitle}>이번에는 고르지 못했어요</Text>
                   <Text style={styles.note}>{noPickNote(picks.situation, shelf.borrowable.length)}</Text>
-                  <Text style={styles.note}>다른 상황으로 다시 물어볼까요?</Text>
+                  <Text style={styles.note}>다른 상황으로 한 번 더 물어볼 수도 있어요.</Text>
                   <View style={styles.chips}>
                     {otherSituations(picks.situation).map(item => (
                       <Pressable key={item} accessibilityRole="button" accessibilityLabel={`${item}(으)로 다시 묻기`}
