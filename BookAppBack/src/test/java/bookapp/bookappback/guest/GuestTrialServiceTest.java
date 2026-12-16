@@ -34,7 +34,7 @@ class GuestTrialServiceTest {
     static final PickRequest REQUEST = new PickRequest("퇴근길 30분", List.of(
             new PickBook("9788936434120", "소년이 온다", List.of("한강")),
             new PickBook("9788936433598", "채식주의자", List.of("한강")),
-            new PickBook("9788936434120", "소년이 온다", List.of("한강"))));
+            new PickBook("9788936434120", "소년이 온다", List.of("한강"))), null);
 
     @BeforeEach
     void setUp() {

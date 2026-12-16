@@ -93,9 +93,12 @@ export default function OperationsGrowth({ growth, failed, onRetry, revision }: 
     </OpsCard>
   );
 
+  const trialSources = trial?.sources ?? [];
+  const untaggedTrials = Math.max(0, (trialTotal?.b ?? 0) - trialSources.reduce((sum, source) => sum + source.borrowable, 0));
+  const maxTrialSource = Math.max(1, untaggedTrials, ...trialSources.map(source => source.borrowable));
   const trialCard = (
     <OpsCard title="가입 없이 해 보기" meta="최근 14일" testID="operations-guest-trial"
-      source={['가입 없이 해 보기 횟수 · 체험 목록 옮김 기록', '하루 단위 · 12/10부터 · 도서관·목록·상황 문장은 안 남겨요']}>
+      source={['가입 없이 해 보기 횟수 · 체험 목록 옮김 기록', '하루 단위 · 12/10부터 · 링크별은 ?ref= 꼬리표로 온 체험만 · 그 집계를 시작하기 전 체험은 꼬리표 없음에 들어가요 · 도서관·목록·상황 문장은 안 남겨요']}>
       {!trial || !trialTotal ? <Text style={[styles.caption, muted]}>불러오고 있어요</Text> : (
         <>
           <Text style={[styles.caption, muted]}>대출 확인 {trialTotal.b}회 · 갈피 고르기 {trialTotal.p}회</Text>
@@ -103,6 +106,12 @@ export default function OperationsGrowth({ growth, failed, onRetry, revision }: 
             { label: '갈피까지 해 봄', color: colors.text },
             { label: '대출 확인만', color: colors.inkSoft, opacity: 0.45 },
           ]} days={trial.days.map(day => ({ date: day.date, values: [Math.min(day.pick, day.borrowable), Math.max(0, day.borrowable - day.pick)] }))} />
+          <Text style={[styles.caption, muted]}>링크별 대출 확인</Text>
+          {trialSources.map(source => (
+            <HBar key={source.ref} label={source.ref} value={source.borrowable} max={maxTrialSource}
+              shown={`${source.borrowable}회 · 갈피 ${source.pick}회`} />
+          ))}
+          <HBar label="꼬리표 없음" value={untaggedTrials} max={maxTrialSource} shown={`${untaggedTrials}회`} />
         </>
       )}
     </OpsCard>

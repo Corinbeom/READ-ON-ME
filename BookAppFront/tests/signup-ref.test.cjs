@@ -11,7 +11,7 @@ const { outputText } = ts.transpileModule(source, {
 });
 const context = { exports: {} };
 vm.runInNewContext(outputText, context);
-const { parseSignupRef, nextStoredRef, shouldForgetRef } = context.exports;
+const { parseSignupRef, nextStoredRef, shouldForgetRef, validRef } = context.exports;
 
 test('reads a clean ref from the query string', () => {
   assert.equal(parseSignupRef('?ref=threads'), 'threads');
@@ -38,4 +38,12 @@ test('forgets the ref once the server has answered', () => {
   assert.equal(shouldForgetRef(401), false);
   assert.equal(shouldForgetRef(503), false);
   assert.equal(shouldForgetRef(undefined), false);
+});
+
+test('only a stored value that still looks like a link tag goes out with guest-trial requests', () => {
+  assert.equal(validRef('naverblog'), 'naverblog');
+  assert.equal(validRef(null), null);
+  assert.equal(validRef(''), null);
+  assert.equal(validRef('Bad Ref!'), null);
+  assert.equal(validRef('x'.repeat(33)), null);
 });

@@ -6,7 +6,7 @@ const vm = require('node:vm');
 const ts = require('typescript');
 const axios = require('axios');
 
-function loadApi() {
+function loadApi(stored = {}) {
   const alerts = [];
   const source = readFileSync(path.join(__dirname, '../src/services/api.ts'), 'utf8');
   const { outputText } = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS } });
@@ -14,13 +14,14 @@ function loadApi() {
     exports: {}, __DEV__: true, process: { env: {} }, URL,
     require(name) {
       if (name === 'axios') return axios;
-      if (name === '@react-native-async-storage/async-storage') return { default: { getItem: async () => null } };
+      if (name === '@react-native-async-storage/async-storage') return { default: { getItem: async key => stored[key] ?? null } };
       if (name === 'react-native') return { Platform: { OS: 'web' } };
       if (name === 'expo-constants') return { default: { expoConfig: { hostUri: 'localhost:8081' } } };
       if (name.endsWith('readingStatus')) return { ReadingStatus: {} };
       if (name.endsWith('/alert')) return { default: (...args) => alerts.push(args) };
       if (name.endsWith('apiErrorHandler')) return { handleApiError: () => 'API failure' };
       if (name.endsWith('sessionRefresh')) return { createSessionRefresher: () => async () => ({ status: 'invalid' }) };
+      if (name.endsWith('signupRef')) return { SIGNUP_REF_KEY: 'signup-ref:v1', validRef: value => (value && /^[a-z0-9_-]{1,32}$/.test(value) ? value : null) };
       throw new Error(`Unexpected import ${name}`);
     },
   };
@@ -150,4 +151,23 @@ test('job submission names the source and defaults to the reviewed list', async 
   await aiJobApi.submit('책 추천', 'list-key', 'MY_LIST');
 
   assert.deepEqual(bodies, [{ query: '책 추천', source: 'CORPUS' }, { query: '책 추천', source: 'MY_LIST' }]);
+});
+
+test('guest-trial requests carry the link tag that brought the visitor, and nothing when there is none', async () => {
+  const bodies = [];
+  const capture = async (config) => {
+    bodies.push(JSON.parse(config.data));
+    return { status: 200, statusText: 'OK', data: {}, headers: {}, config };
+  };
+  const tagged = loadApi({ 'signup-ref:v1': 'naverblog' });
+  tagged.api.defaults.adapter = capture;
+  await tagged.guestTrialApi.borrowable({ libCode: '111020', libName: '정독도서관', text: '소년이 온다' });
+  await tagged.guestTrialApi.pick('퇴근길', []);
+  const untagged = loadApi({ 'signup-ref:v1': 'Bad Ref!' });
+  untagged.api.defaults.adapter = capture;
+  await untagged.guestTrialApi.borrowable({ libCode: '111020', libName: '정독도서관', text: '소년이 온다' });
+
+  assert.equal(bodies[0].ref, 'naverblog');
+  assert.equal(bodies[1].ref, 'naverblog');
+  assert.equal('ref' in bodies[2], false);
 });

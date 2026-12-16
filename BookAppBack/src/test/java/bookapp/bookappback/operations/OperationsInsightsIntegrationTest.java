@@ -48,6 +48,7 @@ class OperationsInsightsIntegrationTest {
                     created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP)
                 """).update();
         jdbc.sql("CREATE TABLE IF NOT EXISTS guest_trial_daily (trial_date DATE NOT NULL, step VARCHAR(16) NOT NULL, total BIGINT NOT NULL DEFAULT 0, PRIMARY KEY (trial_date, step))").update();
+        jdbc.sql("CREATE TABLE IF NOT EXISTS guest_trial_ref_daily (trial_date DATE NOT NULL, step VARCHAR(16) NOT NULL, ref VARCHAR(32) NOT NULL, total BIGINT NOT NULL DEFAULT 0, PRIMARY KEY (trial_date, step, ref))").update();
         jdbc.sql("CREATE TABLE IF NOT EXISTS guest_trial_claim (user_id BIGINT PRIMARY KEY, created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP)").update();
         jdbc.sql("""
                 CREATE TABLE IF NOT EXISTS signup_attribution (
@@ -118,6 +119,9 @@ class OperationsInsightsIntegrationTest {
         jdbc.sql("DELETE FROM guest_trial_daily").update(); // other test classes share the in-memory DB
         jdbc.sql("INSERT INTO guest_trial_daily (trial_date, step, total) VALUES (:today, 'borrowable', 7), (:today, 'pick', 3), (:old, 'pick', 9)")
                 .param("today", today).param("old", today.minusDays(OperationsInsightsService.TRIAL_DAYS)).update();
+        jdbc.sql("DELETE FROM guest_trial_ref_daily").update();
+        jdbc.sql("INSERT INTO guest_trial_ref_daily (trial_date, step, ref, total) VALUES (:today, 'borrowable', 'naverblog', 2), (:today, 'pick', 'naverblog', 1), (:today, 'borrowable', 'danggeun', 3), (:old, 'borrowable', 'threads', 9)")
+                .param("today", today).param("old", today.minusDays(OperationsInsightsService.TRIAL_DAYS)).update();
         LocalDateTime now = LocalDateTime.now();
         jdbc.sql("""
                 INSERT INTO users (id, email, password, nickname, created_at) VALUES
@@ -135,7 +139,12 @@ class OperationsInsightsIntegrationTest {
                 .andExpect(jsonPath("$.data.days[13].borrowable").value(7))
                 .andExpect(jsonPath("$.data.days[13].pick").value(3))
                 .andExpect(jsonPath("$.data.newSignups").value(1))
-                .andExpect(jsonPath("$.data.existingMembers").value(1));
+                .andExpect(jsonPath("$.data.existingMembers").value(1))
+                .andExpect(jsonPath("$.data.sources.length()").value(2))
+                .andExpect(jsonPath("$.data.sources[0].ref").value("danggeun"))
+                .andExpect(jsonPath("$.data.sources[0].borrowable").value(3))
+                .andExpect(jsonPath("$.data.sources[1].ref").value("naverblog"))
+                .andExpect(jsonPath("$.data.sources[1].pick").value(1));
     }
 
     @Test

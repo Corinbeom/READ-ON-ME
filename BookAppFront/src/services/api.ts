@@ -14,6 +14,7 @@ import type { AiSearchSource } from '../utils/myListSearch';
 import type { Attention, AttentionItem, GalpiQuality, Growth, GuestTrialInsights, Overview, OverviewDays } from '../utils/operationsInsights';
 import type { KakaoExchange, KakaoStart } from '../utils/kakaoLogin';
 import { createSessionRefresher } from '../utils/sessionRefresh';
+import { SIGNUP_REF_KEY, validRef } from '../utils/signupRef';
 import type { FeedbackCategory, FeedbackStatus, RecommendationRating } from '../utils/feedback';
 import customAlert from '../utils/alert'; // 이미 있는 Alert 유틸
 import { handleApiError } from '../utils/apiErrorHandler'; // 아래에 따로 만들 파일
@@ -490,12 +491,23 @@ export const libraryLookupApi = {
 
 // 🧪 가입 전 체험(로그인 없이): 목록의 대출 여부 → 갈피 두 권
 const handledHere: LocalRequestOptions = { handleErrorLocally: true };
+// 방문자를 데려온 링크 꼬리표를 체험 요청에 실어, 체험 횟수도 경로별로 센다(가입 전이라 꼬리표만 보낸다).
+const linkRef = async () => {
+  try {
+    const ref = validRef(await AsyncStorage.getItem(SIGNUP_REF_KEY));
+    return ref ? { ref } : {};
+  } catch {
+    return {};
+  }
+};
+
 export const guestTrialApi = {
-  borrowable: (body: { libCode: string; libName: string; text: string }, signal?: AbortSignal) =>
-    api.post<{ data: GuestBorrowable }>('/api/guest/borrowable', body, { signal, timeout: libraryImportTimeoutMs, ...handledHere }),
-  pick: (query: string, books: { isbn13: string; title: string; authors: string[] }[], signal?: AbortSignal) =>
-    api.post<{ data: { books: AiSearchBook[]; status: string; reasonCode: string | null } }>('/api/guest/pick', { query, books },
-      { signal, timeout: 70000, ...handledHere }),
+  borrowable: async (body: { libCode: string; libName: string; text: string }, signal?: AbortSignal) =>
+    api.post<{ data: GuestBorrowable }>('/api/guest/borrowable', { ...body, ...await linkRef() },
+      { signal, timeout: libraryImportTimeoutMs, ...handledHere }),
+  pick: async (query: string, books: { isbn13: string; title: string; authors: string[] }[], signal?: AbortSignal) =>
+    api.post<{ data: { books: AiSearchBook[]; status: string; reasonCode: string | null } }>('/api/guest/pick',
+      { query, books, ...await linkRef() }, { signal, timeout: 70000, ...handledHere }),
   // 체험 목록을 서재로 옮긴 계정을 남긴다(운영 화면의 체험 → 가입 집계용).
   claimed: () => api.post('/api/guest/claimed', null, handledHere),
 };

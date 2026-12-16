@@ -14,6 +14,11 @@ export function parseSignupRef(search: string): string | null {
   return REF_PATTERN.test(value) ? value : null;
 }
 
+// A stored ref only travels with requests when it still looks like a link tag.
+export function validRef(value: string | null | undefined): string | null {
+  return value && REF_PATTERN.test(value) ? value : null;
+}
+
 // First touch wins: a later ?ref visit never replaces the source that brought the reader in.
 export function nextStoredRef(stored: string | null, incoming: string | null): string | null {
   if (stored && REF_PATTERN.test(stored)) return stored;
