@@ -9,6 +9,7 @@ import bookapp.bookappback.operations.OperationsInsights.Joiner;
 import bookapp.bookappback.operations.OperationsInsights.Member;
 import bookapp.bookappback.operations.OperationsInsights.Overview;
 import bookapp.bookappback.operations.OperationsInsights.Quality;
+import bookapp.bookappback.operations.OperationsInsights.TrialSource;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.databind.PropertyNamingStrategies;
 import com.fasterxml.jackson.databind.annotation.JsonNaming;
@@ -119,7 +120,16 @@ public class OperationsInsightsService {
                     claims[claimed.isAfter(joined.plusDays(1)) ? 1 : 0]++;
                     return claims;
                 }).list();
-        return new GuestTrial(OperationsInsights.trialDays(counts, now, TRIAL_DAYS), claims[0], claims[1]);
+        List<TrialSource> sources = jdbc.sql("""
+                SELECT ref,
+                       SUM(CASE WHEN step = 'borrowable' THEN total ELSE 0 END) AS borrowable,
+                       SUM(CASE WHEN step = 'pick' THEN total ELSE 0 END) AS pick
+                FROM guest_trial_ref_daily WHERE trial_date >= :since
+                GROUP BY ref ORDER BY borrowable DESC, pick DESC, ref
+                """).param("since", today.minusDays(TRIAL_DAYS - 1))
+                .query((row, index) -> new TrialSource(row.getString("ref"), row.getLong("borrowable"), row.getLong("pick")))
+                .list();
+        return new GuestTrial(OperationsInsights.trialDays(counts, now, TRIAL_DAYS), claims[0], claims[1], sources);
     }
 
     // One period plus the period before it, so the screen can show ▲▼ without a second request.

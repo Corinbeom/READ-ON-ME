@@ -6,7 +6,8 @@ export type QualityDay = { date: string; completed: number; withResults: number;
 export type QualitySource = { source: string; completed: number; withResults: number; fallback: number; noMatch: number; errors: number };
 export type GuestTrialDay = { date: string; borrowable: number; pick: number };
 /** newSignups: 가입한 지 하루 안에 체험 목록을 옮긴 계정, existingMembers: 원래 있던 계정으로 옮긴 계정 */
-export type GuestTrialInsights = { days: GuestTrialDay[]; newSignups: number; existingMembers: number };
+export type GuestTrialSource = { ref: string; borrowable: number; pick: number };
+export type GuestTrialInsights = { days: GuestTrialDay[]; newSignups: number; existingMembers: number; sources?: GuestTrialSource[] };
 
 /** now = 고른 기간, before = 바로 앞 같은 길이의 기간(▲▼ 비교용). */
 export type OverviewPair = { now: number; before: number };

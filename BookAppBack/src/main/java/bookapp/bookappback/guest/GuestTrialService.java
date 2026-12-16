@@ -93,7 +93,7 @@ public class GuestTrialService {
                     .flatMap(books -> {
                         long borrowable = books.stream().filter(book -> Boolean.TRUE.equals(book.loanAvailable())).count();
                         log.info("guest_trial_borrowable lines={} found={} borrowable={}", preview.items().size(), books.size(), borrowable);
-                        return counted("borrowable", new BorrowableResponse(request.libName(), asOf, books, missing));
+                        return counted("borrowable", request.ref(), new BorrowableResponse(request.libName(), asOf, books, missing));
                     });
         });
     }
@@ -127,7 +127,7 @@ public class GuestTrialService {
                     List<Object> mine = picked.books().stream().map(GuestTrialService::fromList).toList();
                     log.info("guest_trial_pick request_id={} books_in={} picked={} status={}", requestId, books.size(),
                             mine.size(), picked.status());
-                    return counted("pick", new PickResponse(mine, picked.status(), picked.reasonCode()));
+                    return counted("pick", request.ref(), new PickResponse(mine, picked.status(), picked.reasonCode()));
                 })
                 .onErrorMap(failure -> !(failure instanceof AppException), failure -> {
                     log.warn("guest_trial_pick_failed request_id={} error={}", requestId, failure.getClass().getSimpleName());
@@ -161,9 +161,9 @@ public class GuestTrialService {
     }
 
     /** 체험 단계별 하루 횟수를 DB에 남긴다(블로킹이라 응답 스레드에서 비켜 둔다). 실패해도 체험은 막지 않는다. */
-    private <T> Mono<T> counted(String step, T value) {
+    private <T> Mono<T> counted(String step, String ref, T value) {
         return Mono.fromCallable(() -> {
-                    trialLog.count(LocalDate.now(clock), step);
+                    trialLog.count(LocalDate.now(clock), step, ref);
                     return value;
                 })
                 .subscribeOn(Schedulers.boundedElastic())

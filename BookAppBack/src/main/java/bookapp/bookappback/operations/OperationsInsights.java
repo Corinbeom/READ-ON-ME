@@ -63,7 +63,11 @@ final class OperationsInsights {
 
     /** newSignups: 가입한 지 하루 안에 체험 목록을 옮긴 계정, existingMembers: 원래 있던 계정으로 로그인해 옮긴 계정. */
     @JsonNaming(PropertyNamingStrategies.LowerCamelCaseStrategy.class)
-    record GuestTrial(List<TrialDay> days, long newSignups, long existingMembers) {}
+    record GuestTrial(List<TrialDay> days, long newSignups, long existingMembers, List<TrialSource> sources) {}
+
+    /** 같은 기간 체험 횟수를 가져온 링크 꼬리표별로. 꼬리표 없이 온 체험은 들어가지 않는다. */
+    @JsonNaming(PropertyNamingStrategies.LowerCamelCaseStrategy.class)
+    record TrialSource(String ref, long borrowable, long pick) {}
 
     /** A signup seen by the overview: viaTrial = moved a guest-trial list within a day of joining. */
     record Joiner(LocalDateTime createdAt, boolean activated, boolean returned, boolean viaTrial) {}

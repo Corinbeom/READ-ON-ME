@@ -57,6 +57,7 @@ class GuestTrialControllerTest {
     void setUp() {
         // Flyway is off in tests; these tables have no JPA entity, so create them as the migration does.
         jdbc.sql("CREATE TABLE IF NOT EXISTS guest_trial_daily (trial_date DATE NOT NULL, step VARCHAR(16) NOT NULL, total BIGINT NOT NULL DEFAULT 0, PRIMARY KEY (trial_date, step))").update();
+        jdbc.sql("CREATE TABLE IF NOT EXISTS guest_trial_ref_daily (trial_date DATE NOT NULL, step VARCHAR(16) NOT NULL, ref VARCHAR(32) NOT NULL, total BIGINT NOT NULL DEFAULT 0, PRIMARY KEY (trial_date, step, ref))").update();
         jdbc.sql("CREATE TABLE IF NOT EXISTS guest_trial_claim (user_id BIGINT PRIMARY KEY, created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP)").update();
         store = new FakeRedis();
         store.attach(redis);
@@ -92,7 +93,7 @@ class GuestTrialControllerTest {
         NARU.existBody.put(CHAEKSIK, "{\"response\":{\"result\":{\"hasBook\":\"Y\",\"loanAvailable\":\"N\"}}}");
         try {
             var pending = mvc.perform(post("/api/guest/borrowable").contentType(MediaType.APPLICATION_JSON)
-                            .content("{\"libCode\":\"111020\",\"libName\":\"정독도서관\",\"text\":\"소년이 온다\\n채식주의자\\n없는 책 제목\"}"))
+                            .content("{\"libCode\":\"111020\",\"libName\":\"정독도서관\",\"text\":\"소년이 온다\\n채식주의자\\n없는 책 제목\",\"ref\":\"naverblog\"}"))
                     .andExpect(request().asyncStarted()).andReturn();
             mvc.perform(asyncDispatch(pending))
                     .andExpect(status().isOk())
@@ -111,6 +112,16 @@ class GuestTrialControllerTest {
         long counted = jdbc.sql("SELECT total FROM guest_trial_daily WHERE trial_date = :day AND step = 'borrowable'")
                 .param("day", LocalDate.now(ZoneId.of("Asia/Seoul"))).query(Long.class).single();
         org.junit.jupiter.api.Assertions.assertTrue(counted >= 1);
+        long fromBlog = jdbc.sql("SELECT total FROM guest_trial_ref_daily WHERE trial_date = :day AND step = 'borrowable' AND ref = 'naverblog'")
+                .param("day", LocalDate.now(ZoneId.of("Asia/Seoul"))).query(Long.class).single();
+        org.junit.jupiter.api.Assertions.assertTrue(fromBlog >= 1);
+    }
+
+    @Test
+    void aRefThatIsNotALinkTagIsRejected() throws Exception {
+        mvc.perform(post("/api/guest/borrowable").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"libCode\":\"111020\",\"libName\":\"정독도서관\",\"text\":\"소년이 온다\",\"ref\":\"Bad Ref!\"}"))
+                .andExpect(status().isBadRequest());
     }
 
     @Test
