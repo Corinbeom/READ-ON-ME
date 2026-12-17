@@ -63,7 +63,13 @@ final class OperationsInsights {
 
     /** newSignups: 가입한 지 하루 안에 체험 목록을 옮긴 계정, existingMembers: 원래 있던 계정으로 로그인해 옮긴 계정. */
     @JsonNaming(PropertyNamingStrategies.LowerCamelCaseStrategy.class)
-    record GuestTrial(List<TrialDay> days, long newSignups, long existingMembers, List<TrialSource> sources) {}
+    record GuestTrial(List<TrialDay> days, long newSignups, long existingMembers, List<TrialSource> sources,
+                      List<TrialEvent> events) {}
+
+    /** 체험 한 번의 단계별 숫자, 최근 것부터. 대출 확인이면 lines·found·borrowable, 갈피 고르기면 lines(넘긴 책 수)·picked·status. */
+    @JsonNaming(PropertyNamingStrategies.LowerCamelCaseStrategy.class)
+    record TrialEvent(@JsonFormat(shape = JsonFormat.Shape.STRING) OffsetDateTime createdAt, String step, String ref,
+                      int lines, Integer found, Integer borrowable, Integer picked, String status) {}
 
     /** 같은 기간 체험 횟수를 가져온 링크 꼬리표별로. 꼬리표 없이 온 체험은 들어가지 않는다. */
     @JsonNaming(PropertyNamingStrategies.LowerCamelCaseStrategy.class)

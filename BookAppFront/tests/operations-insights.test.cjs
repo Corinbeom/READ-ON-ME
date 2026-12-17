@@ -11,7 +11,7 @@ const { outputText } = ts.transpileModule(source, {
 });
 const context = { exports: {} };
 vm.runInNewContext(outputText, context);
-const { percent, barWidth, latestCompleteCohort, refLabel, reasonLabel, weekLabel, lastSeenLabel, outcomeLabel, shelfStatusLabel, delta } = context.exports;
+const { percent, barWidth, latestCompleteCohort, refLabel, reasonLabel, weekLabel, lastSeenLabel, outcomeLabel, shelfStatusLabel, delta, trialEventTime, trialEventSummary } = context.exports;
 
 const now = new Date('2026-12-09T10:00:00+09:00');
 
@@ -49,4 +49,14 @@ test('detail labels', () => {
   assert.equal(outcomeLabel('no_match'), '결과 없음');
   assert.equal(outcomeLabel('weird'), 'weird');
   assert.equal(shelfStatusLabel('READING'), '읽는 중');
+});
+
+test('guest trial events read as one line each, in Seoul time from the server', () => {
+  assert.equal(trialEventTime('2026-12-16T15:27:03.123+09:00'), '12/16 15:27');
+  assert.equal(trialEventTime('oops'), 'oops');
+  assert.equal(trialEventSummary({ createdAt: '', step: 'borrowable', lines: 8, found: 7, borrowable: 4 }),
+    '대출 확인 · 8줄 붙여넣음 → 7권 찾음 → 4권 대출 가능');
+  assert.equal(trialEventSummary({ createdAt: '', step: 'pick', lines: 7, picked: 2, status: 'MODEL' }), '갈피 고르기 · 7권 중 2권 고름');
+  assert.equal(trialEventSummary({ createdAt: '', step: 'pick', lines: 6, picked: 0, status: 'NO_MATCH' }),
+    '갈피 고르기 · 6권 중 0권 (근거 있는 책 없음)');
 });

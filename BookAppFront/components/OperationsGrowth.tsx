@@ -5,7 +5,7 @@ import { opsStyles as styles } from '@/components/styles/OpsKit.styles';
 import ScreenState from '@/components/ui/ScreenState';
 import { operationsApi } from '@/src/services/api';
 import {
-  latestCompleteCohort, percent, rate, refLabel, THRESHOLDS, weekLabel,
+  latestCompleteCohort, percent, rate, refLabel, THRESHOLDS, trialEventSummary, trialEventTime, weekLabel,
   type Growth, type GuestTrialInsights,
 } from '@/src/utils/operationsInsights';
 
@@ -117,6 +117,27 @@ export default function OperationsGrowth({ growth, failed, onRetry, revision }: 
     </OpsCard>
   );
 
+  const events = trial?.events ?? [];
+  const recentTrials = (
+    <OpsCard title="최근 체험" meta="최근 것부터 · 최대 50건" testID="operations-guest-trial-events"
+      source={['체험 한 번마다 남긴 단계별 숫자', '12/17부터 · 30일 지나면 지워요 · 도서관·목록·책 제목·상황 문장·IP는 안 남겨요 · 운영자가 직접 해 본 체험도 섞여 있어요']}>
+      {!trial ? <Text style={[styles.caption, muted]}>불러오고 있어요</Text>
+        : events.length === 0 ? <Text style={[styles.caption, muted]}>아직 기록된 체험이 없어요</Text>
+          : events.map((event, index) => (
+            <View key={`${event.createdAt}-${index}`} style={[styles.rowStart, wide
+              ? { flexWrap: 'nowrap', minHeight: 28, gap: 8 }
+              : { flexWrap: 'wrap', columnGap: 8, rowGap: 2, paddingVertical: 8,
+                borderTopWidth: index ? 1 : 0, borderColor: colors.line }]}
+              accessibilityLabel={`${trialEventTime(event.createdAt)} ${event.ref ?? '꼬리표 없음'} ${trialEventSummary(event)}`}>
+              <Text style={[styles.label, text, { width: 84 }]}>{trialEventTime(event.createdAt)}</Text>
+              <Text style={[styles.caption, event.ref ? text : muted, { width: 84 }]} numberOfLines={1}>{event.ref ?? '꼬리표 없음'}</Text>
+              <Text style={[styles.caption, { flex: 1, minWidth: 200,
+                color: event.step === 'pick' && !event.picked ? colors.danger : colors.text }]}>{trialEventSummary(event)}</Text>
+            </View>
+          ))}
+    </OpsCard>
+  );
+
   return (
     <View style={styles.stack}>
       <StatRow>
@@ -131,6 +152,7 @@ export default function OperationsGrowth({ growth, failed, onRetry, revision }: 
       </StatRow>
       {cohorts}
       {wide ? <Columns>{[sources, trialCard]}</Columns> : <>{sources}{trialCard}</>}
+      {recentTrials}
     </View>
   );
 }

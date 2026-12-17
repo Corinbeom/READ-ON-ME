@@ -9,6 +9,7 @@ import bookapp.bookappback.operations.OperationsInsights.Joiner;
 import bookapp.bookappback.operations.OperationsInsights.Member;
 import bookapp.bookappback.operations.OperationsInsights.Overview;
 import bookapp.bookappback.operations.OperationsInsights.Quality;
+import bookapp.bookappback.operations.OperationsInsights.TrialEvent;
 import bookapp.bookappback.operations.OperationsInsights.TrialSource;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.databind.PropertyNamingStrategies;
@@ -39,6 +40,7 @@ public class OperationsInsightsService {
     static final int MISS_LIMIT = 15;
     static final int TRIAL_DAYS = 14;
     static final int TRIAL_CLAIM_DAYS = 30;
+    static final int TRIAL_EVENT_LIMIT = 50;
     private static final String OUTCOME = """
             CASE
                 WHEN status = 'FAILED' OR result_outcome = 'DEGRADED_EMPTY' THEN 'error'
@@ -129,7 +131,17 @@ public class OperationsInsightsService {
                 """).param("since", today.minusDays(TRIAL_DAYS - 1))
                 .query((row, index) -> new TrialSource(row.getString("ref"), row.getLong("borrowable"), row.getLong("pick")))
                 .list();
-        return new GuestTrial(OperationsInsights.trialDays(counts, now, TRIAL_DAYS), claims[0], claims[1], sources);
+        List<TrialEvent> events = jdbc.sql("""
+                SELECT created_at, step, ref, line_count, found_count, borrowable_count, picked_count, pick_status
+                FROM guest_trial_event ORDER BY created_at DESC, id DESC LIMIT :limit
+                """).param("limit", TRIAL_EVENT_LIMIT)
+                .query((row, index) -> new TrialEvent(
+                        row.getObject("created_at", OffsetDateTime.class).atZoneSameInstant(OperationsInsights.SEOUL).toOffsetDateTime(),
+                        row.getString("step"), row.getString("ref"), row.getInt("line_count"),
+                        row.getObject("found_count", Integer.class), row.getObject("borrowable_count", Integer.class),
+                        row.getObject("picked_count", Integer.class), row.getString("pick_status")))
+                .list();
+        return new GuestTrial(OperationsInsights.trialDays(counts, now, TRIAL_DAYS), claims[0], claims[1], sources, events);
     }
 
     // One period plus the period before it, so the screen can show ▲▼ without a second request.

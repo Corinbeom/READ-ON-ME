@@ -7,7 +7,20 @@ export type QualitySource = { source: string; completed: number; withResults: nu
 export type GuestTrialDay = { date: string; borrowable: number; pick: number };
 /** newSignups: 가입한 지 하루 안에 체험 목록을 옮긴 계정, existingMembers: 원래 있던 계정으로 옮긴 계정 */
 export type GuestTrialSource = { ref: string; borrowable: number; pick: number };
-export type GuestTrialInsights = { days: GuestTrialDay[]; newSignups: number; existingMembers: number; sources?: GuestTrialSource[] };
+/** 체험 한 번. 대출 확인이면 lines(붙여넣은 줄)·found·borrowable, 갈피 고르기면 lines(넘긴 책 수)·picked·status. */
+export type GuestTrialEvent = {
+  createdAt: string;
+  step: 'borrowable' | 'pick';
+  ref?: string | null;
+  lines: number;
+  found?: number | null;
+  borrowable?: number | null;
+  picked?: number | null;
+  status?: string | null;
+};
+export type GuestTrialInsights = {
+  days: GuestTrialDay[]; newSignups: number; existingMembers: number; sources?: GuestTrialSource[]; events?: GuestTrialEvent[];
+};
 
 /** now = 고른 기간, before = 바로 앞 같은 길이의 기간(▲▼ 비교용). */
 export type OverviewPair = { now: number; before: number };
@@ -124,6 +137,22 @@ export function reasonLabel(code: string): string {
 
 export function sourceLabel(source: string): string {
   return source === 'MY_LIST' ? '내 목록에서 고르기' : source === 'CORPUS' ? '검수 목록에서 고르기' : source;
+}
+
+/** 서버가 서울 시각(+09:00)으로 보내므로 문자열에서 바로 읽는다. "2026-12-16T15:27:03+09:00" → "12/16 15:27". */
+export function trialEventTime(createdAt: string): string {
+  const match = /^\d{4}-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(createdAt);
+  return match ? `${Number(match[1])}/${Number(match[2])} ${match[3]}:${match[4]}` : createdAt;
+}
+
+export function trialEventSummary(event: GuestTrialEvent): string {
+  if (event.step === 'borrowable') {
+    return `대출 확인 · ${event.lines}줄 붙여넣음 → ${event.found ?? 0}권 찾음 → ${event.borrowable ?? 0}권 대출 가능`;
+  }
+  const picked = event.picked ?? 0;
+  if (picked > 0) return `갈피 고르기 · ${event.lines}권 중 ${picked}권 고름`;
+  const why = event.status === 'NO_MATCH' ? '근거 있는 책 없음' : event.status || '이유 모름';
+  return `갈피 고르기 · ${event.lines}권 중 0권 (${why})`;
 }
 
 export function weekLabel(weekStart: string): string {
