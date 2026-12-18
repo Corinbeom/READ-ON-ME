@@ -1,5 +1,6 @@
 // A fixed sample of how Galpi answers, shown to visitors before they sign up. Books and evidence come
 // from the reviewed corpus (BookAppAI/evaluation/reviewed/seed.json); evidence must stay a verbatim quote.
+// availableNow is illustrative, not a real library's state; picks must come from available books.
 export type GalpiExamplePick = {
   isbn: string;
   title: string;
@@ -11,11 +12,11 @@ export type GalpiExamplePick = {
 export const GALPI_EXAMPLE = {
   situation: '퇴근길 30분, 가볍게 읽고 싶어',
   list: [
-    { isbn: '9788936434120', title: '소년이 온다' },
-    { isbn: '9788956609959', title: '종의 기원' },
-    { isbn: '9791165341909', title: '달러구트 꿈 백화점' },
-    { isbn: '9788932039114', title: '브로콜리 펀치' },
-    { isbn: '9791130690940', title: '레슨 인 케미스트리' },
+    { isbn: '9788936434120', title: '소년이 온다', availableNow: false },
+    { isbn: '9788956609959', title: '종의 기원', availableNow: true },
+    { isbn: '9791165341909', title: '달러구트 꿈 백화점', availableNow: true },
+    { isbn: '9788932039114', title: '브로콜리 펀치', availableNow: true },
+    { isbn: '9791130690940', title: '레슨 인 케미스트리', availableNow: false },
   ],
   picks: [
     {

@@ -27,6 +27,12 @@ test('Galpi picks two books from the visitor-visible list', () => {
   for (const pick of GALPI_EXAMPLE.picks) assert.ok(listed.has(pick.isbn), pick.title);
 });
 
+test('Galpi only picks books the example shows as available now, and some are on loan', () => {
+  const available = new Set(GALPI_EXAMPLE.list.filter(book => book.availableNow).map(book => book.isbn));
+  for (const pick of GALPI_EXAMPLE.picks) assert.ok(available.has(pick.isbn), pick.title);
+  assert.ok(available.size < GALPI_EXAMPLE.list.length);
+});
+
 test('each reason quotes evidence that really appears in the reviewed description', () => {
   for (const pick of GALPI_EXAMPLE.picks) {
     assert.ok(byIsbn.get(pick.isbn).contents.includes(pick.evidence), pick.title);

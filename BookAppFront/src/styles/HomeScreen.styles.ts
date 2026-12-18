@@ -1,5 +1,5 @@
 import { Spacing, Typography, UI } from '@/src/styles/designTokens';
-import { StyleSheet } from 'react-native';
+import { StyleSheet, type TextStyle } from 'react-native';
 import { Colors } from '@/constants/Colors';
 import { SCREEN_LAYOUT } from './screenLayout';
 
@@ -27,13 +27,16 @@ export const getHomeScreenStyles = (colorScheme: 'light' | 'dark') => {
     aiActionsWide: { alignItems: 'flex-start' },
     wideAction: { minWidth: 280 },
     aiSectionWide: { borderBottomWidth: 0 },
-    aiTitleWide: { ...Typography.display, fontSize: 36, lineHeight: 50 },
+    // 좁은 칸에서 한글 제목이 '책으/로'처럼 글자 중간에서 끊기지 않게 낱말 단위로 줄을 바꾼다(웹 전용 값).
+    aiTitleWide: { ...Typography.display, fontSize: 36, lineHeight: 50, wordBreak: 'keep-all' } as TextStyle,
     // 가입 전 소개 문장은 첫 화면의 핵심 설명이라 본문 크기로 둔다.
     aiSubtitleGuest: { ...Typography.body, marginTop: Spacing.sm },
     wideHero: { flexDirection: 'row', alignItems: 'flex-start', gap: Spacing.lg },
     wideColumn: { flex: 1, minWidth: 0 },
     // 오른쪽 예시가 길어도 왼쪽 소개와 체험 버튼이 화면에 남도록 고정한다(웹 전용 값).
     wideHeroColumn: { flex: 1, minWidth: 0, position: 'sticky' as 'relative', top: 0 },
+    aiGuestGap: { height: Spacing.lg },
+    aiTrustNote: { ...Typography.caption, color: c.inkSoft, marginTop: Spacing.sm },
     aiPromptText: { ...Typography.compactLabel, color: c.inkSoft, height: 24, marginTop: Spacing.sm, marginBottom: Spacing.md },
     recentSection: { paddingVertical: Spacing.lg, borderBottomWidth: 1, borderBottomColor: c.line },
     recentHeading: { flex: 1, gap: Spacing.xxs },
