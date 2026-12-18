@@ -13,6 +13,8 @@ export function getHomeGalpiExampleStyles(theme: 'light' | 'dark') {
     list: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.xs },
     listItem: { ...Typography.caption, color: c.text, borderWidth: 1, borderColor: c.line, borderRadius: UI.controlRadius,
       paddingHorizontal: Spacing.xs, paddingVertical: Spacing.xxs },
+    listItemAvailable: { color: c.text },
+    listItemOnLoan: { color: c.inkSoft, borderStyle: 'dashed' },
     listItemPicked: { borderColor: c.text },
     situation: { ...Typography.body, color: c.text, backgroundColor: c.surface2, borderRadius: UI.cardRadius,
       paddingHorizontal: Spacing.md, paddingVertical: Spacing.sm, alignSelf: 'flex-start' },

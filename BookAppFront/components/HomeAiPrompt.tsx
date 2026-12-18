@@ -32,7 +32,7 @@ export default function HomeAiPrompt({ wide = false }: { wide?: boolean }) {
 
   // Keep animation updates inside this component, away from the book lists.
   useEffect(() => {
-    if (!focused) return;
+    if (!focused || !isAuthenticated) return;
     const current = PROMPTS[promptIdx];
     const timer = setTimeout(() => {
       if (isTyping && typedText.length < current.length) {
@@ -47,13 +47,13 @@ export default function HomeAiPrompt({ wide = false }: { wide?: boolean }) {
       }
     }, isTyping ? (typedText.length < current.length ? 75 : 2000) : 35);
     return () => clearTimeout(timer);
-  }, [focused, typedText, isTyping, promptIdx]);
+  }, [focused, isAuthenticated, typedText, isTyping, promptIdx]);
 
   useEffect(() => {
-    if (!focused) return;
+    if (!focused || !isAuthenticated) return;
     const timer = setInterval(() => setCursorOn((value) => !value), 530);
     return () => clearInterval(timer);
-  }, [focused]);
+  }, [focused, isAuthenticated]);
 
   return (
     <View style={[styles.aiSection, wide && styles.aiSectionWide]} testID="home-ai-discovery">
@@ -66,16 +66,19 @@ export default function HomeAiPrompt({ wide = false }: { wide?: boolean }) {
           </View>
         ) : (
           <View style={styles.aiCopy}>
-            <Text style={styles.aiLabel}>내 목록 × 동네 도서관 × AI 사서 갈피</Text>
+            <Text style={styles.aiLabel}>무료 · 가입 없이 · 동네 공공도서관</Text>
             <Text accessibilityRole="header" style={[styles.aiTitle, wide && styles.aiTitleWide]}>읽고 싶은 책 중에서,{`\n`}오늘 빌릴 수 있는 책으로{`\n`}골라 드려요</Text>
-            <Text style={[styles.aiSubtitle, styles.aiSubtitleGuest]}>도서관을 고르고 목록을 붙여넣으면, 지금 대출 가능한 책을 찾아 갈피가 오늘 상황에 맞는 책을 두 권까지 골라요. 가입 없이 해 볼 수 있어요.</Text>
+            <Text style={[styles.aiSubtitle, styles.aiSubtitleGuest]}>목록을 붙여넣으면 다니는 도서관에서 지금 빌릴 수 있는 책만 추려요. 그중 오늘 읽을 두 권은 AI 사서 갈피가 골라 줘요.</Text>
           </View>
         )}
         <BookmarkMascot state="idle" size={wide ? 84 : 60} compact />
       </View>
-      <Text testID="home-typing-prompt" aria-hidden style={styles.aiPromptText} numberOfLines={1}>
-        예: {typedText}<Text style={{ opacity: cursorOn ? 1 : 0 }}>|</Text>
-      </Text>
+      {/* 비회원 화면은 목록을 붙여넣는 체험이 먼저라, 갈피에게 묻는 예시 문장은 회원에게만 보인다. */}
+      {isAuthenticated ? (
+        <Text testID="home-typing-prompt" aria-hidden style={styles.aiPromptText} numberOfLines={1}>
+          예: {typedText}<Text style={{ opacity: cursorOn ? 1 : 0 }}>|</Text>
+        </Text>
+      ) : <View style={styles.aiGuestGap} />}
       <View style={[styles.aiActions, wide && styles.aiActionsWide]}>
         {isAuthenticated ? (
           <>
@@ -86,6 +89,11 @@ export default function HomeAiPrompt({ wide = false }: { wide?: boolean }) {
           <AppButton title="가입 없이 해 보기" style={wide ? styles.wideAction : undefined} onPress={() => router.push('/try')} accessibilityHint="도서관을 고르고 목록을 붙여넣는 화면으로 이동해요." />
         )}
       </View>
+      {!isAuthenticated && (
+        <Text style={styles.aiTrustNote} testID="home-trust-note">
+          국립중앙도서관 도서관 정보나루 공개 데이터 · 하루 전 대출 상태 기준 · 붙여넣은 목록은 저장하지 않아요
+        </Text>
+      )}
     </View>
   );
 }

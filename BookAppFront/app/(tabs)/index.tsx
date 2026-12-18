@@ -153,21 +153,18 @@ export default function HomeScreen() {
               {hasUnreadNotifications && <View style={styles.notificationDot} />}
             </TouchableOpacity>
           ) : (
-            <View style={styles.authButtons}>
-              {/* 360px 폭 휴대폰에서도 로고와 한 줄에 들어가도록 좌우 여백을 줄인다. */}
-              <AppButton title="로그인" variant="secondary" compact style={styles.authButton} onPress={() => router.push('/auth/login')} />
-              {/* 첫 화면의 검정 주 버튼은 소개의 체험 버튼 하나만 둔다. */}
-              <AppButton title="회원가입" compact style={styles.authButton} variant="secondary" onPress={() => router.push('/auth/register')} />
-            </View>
+            // 처음 온 사람에게는 체험 버튼 하나만 눈에 띄게 둔다. 회원가입은 로그인 화면에서 이어진다.
+            <AppButton title="로그인" variant="ghost" compact style={styles.authButton} onPress={() => router.push('/auth/login')} />
           )}
         </View>
       </TabHeader>
 
-      {/* ── Issue Bar ── */}
-      <View style={styles.issueBar}>
-        <Text style={styles.issueBarText}>{issueLabel} · Read On Me</Text>
-        <Text style={styles.issueBarText}>다음에 읽을 한 권</Text>
-      </View>
+      {isAuthenticated && (
+        <View style={styles.issueBar}>
+          <Text style={styles.issueBarText}>{issueLabel} · Read On Me</Text>
+          <Text style={styles.issueBarText}>다음에 읽을 한 권</Text>
+        </View>
+      )}
 
       {/* 가입 전 체험의 대출 확인은 갈피 없이도 되므로, 비로그인 첫 화면은 갈피 상태와 상관없이 보인다. */}
       {wideGuest ? (
