@@ -1,0 +1,4781 @@
+[
+ {
+  "isbn": "9788936439743",
+  "field": "title",
+  "value": "혼모노",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000402283",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788936439743",
+  "field": "authors",
+  "value": "성해나 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000402283",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788936439743",
+  "field": "contents",
+  "value": "성해나의 두 번째 소설집으로, 진짜와 가짜의 경계를 묻는 단편들을 묶었다. 표제작 「혼모노」는 모시던 신령이 떠난 30년 차 박수무당 문수가 앞집에 이사 온 젊은 무당과 맞서는 이야기이며, 「길티 클럽: 호랑이 만지기」 「스무드」 등에서 지역·정치·세대로 갈라진 한국 사회의 풍경을 그린다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9788936439743",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791141602376",
+  "field": "title",
+  "value": "안녕이라 그랬어",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000105964",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791141602376",
+  "field": "authors",
+  "value": "김애란 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000105964",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791141602376",
+  "field": "contents",
+  "value": "김애란이 『바깥은 여름』 이후 8년 만에 낸 소설집으로 단편 일곱 편이 실렸다. 「홈 파티」 「좋은 이웃」 「숲속 작은 집」 「레몬케이크」 등에서 인물들이 남의 집, 전셋집, 해외 숙소, 책방 같은 공간에 들어서며 서로 다른 삶의 기준이 부딪히는 순간을 그린다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791141602376",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788998441012",
+  "field": "title",
+  "value": "모순: 양귀자 장편소설",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000105566",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788998441012",
+  "field": "authors",
+  "value": "양귀자 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000105566",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788998441012",
+  "field": "contents",
+  "value": "양귀자의 장편소설로, 스물다섯 살 미혼 여성 안진진이 주인공이다. 시장에서 내복을 파는 억척스러운 어머니와 그 일란성 쌍둥이지만 부유하게 사는 이모의 엇갈린 삶을 지켜보며, 안진진이 모순으로 가득한 인생과 사랑, 자신의 선택을 어떻게 받아들일지 고민하는 이야기다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9788998441012",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791141602451",
+  "field": "title",
+  "value": "절창",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000403304",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791141602451",
+  "field": "authors",
+  "value": "구병모 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000403304",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791141602451",
+  "field": "contents",
+  "value": "구병모의 장편소설로, 보육원에서 자란 한 여성이 타인의 상처에 손을 대면 그 사람의 생각을 읽을 수 있는 능력을 지녔다는 설정이다. 그 능력을 이용하려는 사업가 문오언과 그녀의 기묘한 관계를, 저택에 들어온 입주 독서 교사가 화자가 되어 지켜보며 타인을 읽는다는 일의 의미를 묻는다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791141602451",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788954681155",
+  "field": "title",
+  "value": "홍학의 자리",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000105571",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788954681155",
+  "field": "authors",
+  "value": "정해연 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000105571",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788954681155",
+  "field": "contents",
+  "value": "정해연의 장편 미스터리 스릴러다. 한 남자가 다현이라는 인물의 시신을 호수에 버리는 장면으로 시작해, 그렇다면 다현을 죽인 사람은 누구인가라는 물음을 따라 사건의 진상을 추적해 간다. 프롤로그와 21개 장으로 짜인 반전 중심의 이야기다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9788954681155",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791161571188",
+  "field": "title",
+  "value": "불편한 편의점",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000105705",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791161571188",
+  "field": "authors",
+  "value": "김호연 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000105705",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791161571188",
+  "field": "contents",
+  "value": "김호연의 장편소설로, 서울 청파동 골목의 작은 편의점이 무대다. 기억을 잃은 서울역 노숙인 독고가 편의점 주인 염 여사의 지갑을 찾아준 인연으로 야간 아르바이트를 맡게 되고, 알바생과 손님, 사장의 아들 등 각자 사연을 지닌 동네 사람들과 부대끼는 일상을 유머와 온기로 그린다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791161571188",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788925588735",
+  "field": "title",
+  "value": "프로젝트 헤일메리",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000105948",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788925588735",
+  "field": "authors",
+  "value": "앤디 위어 지음;강동혁 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000105948",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788925588735",
+  "field": "contents",
+  "value": "『마션』의 작가 앤디 위어의 SF 장편소설이다. 긴 잠에서 깨어난 주인공은 자기 이름조차 기억하지 못한 채 우주 한복판의 헤일메리호에 홀로 있고, 멸망 위기에 놓인 지구를 구하는 임무를 떠맡았음을 알게 된다. 과학 지식을 바탕으로 문제를 풀어 가는 우주 생존·모험담이다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9788925588735",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788937473401",
+  "field": "title",
+  "value": "급류: 정대건 장편소설",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000106029",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788937473401",
+  "field": "authors",
+  "value": "정대건 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000106029",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788937473401",
+  "field": "contents",
+  "value": "정대건의 장편소설로, 저수지와 계곡으로 이름난 지방 도시 진평에서 만난 열일곱 살 동갑내기 도담과 해솔의 이야기다. 부모들을 둘러싼 한밤의 사고로 헤어진 두 사람이 몇 년 뒤 다시 만나 같은 상처를 서로 다르게 견디며 사랑을 선택해 가는 과정을 그린 성장 연애소설이다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9788937473401",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788954682152",
+  "field": "title",
+  "value": "작별하지 않는다",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000105738",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788954682152",
+  "field": "authors",
+  "value": "한강 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000105738",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788954682152",
+  "field": "contents",
+  "value": "한강의 장편소설로, 소설가 경하가 제주에서 목공 일을 하는 친구 인선의 부탁을 받고 폭설 속에 그녀의 빈집으로 향하며 시작된다. 사고로 손가락을 다쳐 입원한 인선을 대신해 홀로 남은 새를 구하러 간 경하가 그곳에서 오래된 비극의 역사와 지극한 사랑의 기억에 닿아 가는 이야기다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9788954682152",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791191824001",
+  "field": "title",
+  "value": "지구 끝의 온실",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000102152",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791191824001",
+  "field": "authors",
+  "value": "김초엽 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000102152",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791191824001",
+  "field": "contents",
+  "value": "김초엽의 첫 장편 SF소설로, 더스트라는 재난으로 멸망했다 재건된 세계가 배경이다. 2129년 식물생태학자 아영이 폐허 도시에서 이상 증식하는 덩굴식물 모스바나의 비밀을 쫓고, 2058년 더스트 시대에 피난처 프림 빌리지를 찾아간 자매 아마라와 나오미의 이야기가 교차한다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791191824001",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791194654063",
+  "field": "title",
+  "value": "긴키 지방의 어느 장소에 대하여",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000852358",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791194654063",
+  "field": "authors",
+  "value": "세스지 지음;전선영 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000852358",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791194654063",
+  "field": "contents",
+  "value": "일본 작가 세스지의 데뷔작인 모큐멘터리 호러 소설이다. 실종자 정보를 찾는다는 호소로 시작해, 긴키 지방의 한 장소와 얽힌 실종·투신 사건, 학교와 도시 괴담, 심령 현상 기록들을 옴니버스처럼 엮어 마치 실제 조사 자료를 읽는 듯한 방식으로 공포를 쌓아 간다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791194654063",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791194413394",
+  "field": "title",
+  "value": "궤도",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000105961",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791194413394",
+  "field": "authors",
+  "value": "서맨사 하비 지음;송예슬 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000105961",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791194413394",
+  "field": "contents",
+  "value": "영국 작가 서맨사 하비의 장편소설로, 지구 궤도를 도는 우주정거장에 머무는 여섯 우주비행사의 하루를 그린다. 하루 열여섯 번의 일출과 일몰 속에서 실험과 일상을 이어 가는 그들의 시선을 따라 지구의 풍경과 인간 삶의 연약함, 고독 속 유대를 서정적으로 비춘다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791194413394",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791171713929",
+  "field": "title",
+  "value": "여름은 고작 계절",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000105952",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791171713929",
+  "field": "authors",
+  "value": "김서해 [지음]",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000105952",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791171713929",
+  "field": "contents",
+  "value": "김서해의 장편소설로, 2000년대에 부모를 따라 미국으로 이민 간 열 살 제니가 주인공이다. 백인 아이들 사이에서 살아남으려 애써 적응하던 제니 앞에 한국에서 온 한나가 나타나면서, 두 소녀가 끌림과 질투, 외면을 오가며 보내는 세 번의 여름과 우정, 이민자의 외로움을 그린다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791171713929",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788954681179",
+  "field": "title",
+  "value": "밝은 밤",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000904988",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788954681179",
+  "field": "authors",
+  "value": "최은영 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000904988",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788954681179",
+  "field": "contents",
+  "value": "최은영의 첫 장편소설이다. 이혼 뒤 바닷가 도시 희령의 천문대에 취직해 내려간 서른두 살 지연이 오래 연락이 끊겼던 외할머니를 다시 만나고, 할머니가 들려주는 증조모 시절부터의 이야기를 통해 증조모·할머니·엄마·나로 이어지는 네 여성의 백 년 삶을 비추는 이야기다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9788954681179",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788936439651",
+  "field": "title",
+  "value": "대온실 수리 보고서",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000401568",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788936439651",
+  "field": "authors",
+  "value": "김금희 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000401568",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788936439651",
+  "field": "contents",
+  "value": "김금희의 장편소설로, 30대 여성 영두가 창경궁 대온실 보수공사의 기록을 맡으며 시작된다. 중학생 시절 원서동 '낙원하숙'에서 주인 할머니 문자, 손녀 리사와 함께 지낸 아픈 기억을 떠올리는 현재의 이야기와, 일제강점기에 대온실을 지은 일본인 후쿠다의 이야기가 교차하는 역사소설이다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9788936439651",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791141602567",
+  "field": "title",
+  "value": "치즈 이야기",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000402995",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791141602567",
+  "field": "authors",
+  "value": "조예은 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000402995",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791141602567",
+  "field": "contents",
+  "value": "조예은의 세 번째 소설집으로, 2022년부터 3년간 발표한 단편 일곱 편을 묶었다. 표제작 「치즈 이야기」는 어린 시절 부모에게 방치됐던 화자가 병든 엄마의 방에서 치즈가 된 부모를 맛보던 악몽을 떠올리는 이야기로, 괴이한 존재와 일상의 공포가 뒤섞이는 기묘하고 잔혹한 환상 소설들이다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791141602567",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791170612759",
+  "field": "title",
+  "value": "가공범",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000105967",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791170612759",
+  "field": "authors",
+  "value": "히가시노 게이고 지음;김선영 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000105967",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791170612759",
+  "field": "contents",
+  "value": "히가시노 게이고의 장편 추리소설이다. 유명 정치인 도도와 전직 배우 에리코 부부의 집이 불타고 두 사람이 숨진 채 발견되는데, 부검 결과 사인이 교살로 드러난다. 수사본부가 꾸려진 가운데 범인을 자처하는 협박 편지가 도착하고, 고다이 형사가 사건 뒤의 큰 비밀을 쫓는다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791170612759",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791190090018",
+  "field": "title",
+  "value": "우리가 빛의 속도로 갈 수 없다면",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000101242",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791190090018",
+  "field": "authors",
+  "value": "김초엽 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000101242",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791190090018",
+  "field": "contents",
+  "value": "김초엽의 첫 SF 소설집으로, 한국과학문학상을 받은 「관내분실」과 표제작을 비롯해 「순례자들은 왜 돌아오지 않는가」 「스펙트럼」 「공생가설」 등이 실렸다. 유전자 편집이 가능해진 근미래, 외계 행성에 홀로 남은 과학자 등 낯선 세계에서 타자를 이해하려 애쓰는 인물들을 그린다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791190090018",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791168343108",
+  "field": "title",
+  "value": "양면의 조개껍데기",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000403175",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791168343108",
+  "field": "authors",
+  "value": "김초엽 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000403175",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791168343108",
+  "field": "contents",
+  "value": "김초엽의 세 번째 소설집으로, 인간성이란 무엇인지를 여러 방향에서 묻는 중단편 일곱 편이 실렸다. 한 몸 안의 두 인격이 한 사람을 사랑하게 되는 표제작 「양면의 조개껍데기」, 「수브다니의 여름휴가」 「진동새와 손편지」 등에서 정상성 밖의 존재와 소통의 한계를 그린다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791168343108",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791167370280",
+  "field": "title",
+  "value": "완전한 행복",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000102358",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791167370280",
+  "field": "authors",
+  "value": "정유정 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000102358",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791167370280",
+  "field": "contents",
+  "value": "정유정의 장편소설로, 버스도 닿지 않는 시골집에서 늪의 오리들에게 먹이를 주는 한 여자와 그녀의 딸, 그리고 그 집을 찾아온 한 남자의 이야기다. 저마다 바라는 행복이 어긋나며 가족에게 불안이 드리우고, 자기애에 빠진 인물이 제 행복을 위해 타인의 삶을 휘두를 때 생기는 일상의 악을 파고드는 서스펜스 소설이다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791167370280",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791141601300",
+  "field": "title",
+  "value": "이중 하나는 거짓말",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000401269",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791141601300",
+  "field": "authors",
+  "value": "김애란 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000401269",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791141601300",
+  "field": "contents",
+  "value": "김애란의 장편소설로, 고등학교 2학년인 지우와 소리를 비롯한 세 아이가 우연히 서로의 비밀을 알게 되면서 가까워지는 이야기다. 제목은 담임이 만든 '다섯 문장 중 하나는 거짓' 자기소개 게임에서 왔고, 두 달 남짓한 겨울방학 동안 세 인물의 시점을 오가며 각자의 지난 사연이 차츰 드러난다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791141601300",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791194930136",
+  "field": "title",
+  "value": "장미와 나이프",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000105958",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791194930136",
+  "field": "authors",
+  "value": "히가시노 게이고 지음;김윤경 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000105958",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791194930136",
+  "field": "contents",
+  "value": "히가시노 게이고의 초기작 『탐정 클럽』을 새 제목으로 다시 펴낸 추리 단편집이다. 정재계 부유층만 회원으로 받는 비밀 조사기관 '탐정 클럽'이 살인과 실종 등 의뢰받은 사건을 풀어 가며, 표제작을 포함한 다섯 편이 사랑과 질투, 복수 같은 욕망이 부른 범죄를 다룬다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791194930136",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791197221989",
+  "field": "title",
+  "value": "첫 여름, 완주",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000852631",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791197221989",
+  "field": "authors",
+  "value": "김금희 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000852631",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791197221989",
+  "field": "contents",
+  "value": "김금희의 장편소설로, 돈을 갚지 않고 사라진 선배 수미를 찾아 그의 고향 완주에 간 성우 손열매가 수미 어머니의 매점에 머물며 여름을 보내는 이야기다. 목소리에 이상이 생긴 열매는 수수께끼 같은 청년 어저귀, 옆집 중학생 양미 등 동네 사람들과 어울린다. 출판사 무제의 '듣는 소설' 첫 권으로 오디오북을 염두에 두고 쓰였다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791197221989",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788990982704",
+  "field": "title",
+  "value": "용의자 X의 헌신",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000094103",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788990982704",
+  "field": "authors",
+  "value": "히가시노 게이고 지음;양억관 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000094103",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788990982704",
+  "field": "contents",
+  "value": "히가시노 게이고의 장편 추리소설로 탐정 갈릴레오 시리즈의 하나다. 도쿄의 연립주택에서 하나오카 야스코 모녀가 돈을 뜯으러 온 전남편을 우발적으로 죽이자, 그녀를 남몰래 사모하던 옆집 고등학교 수학교사 이시가미가 완전범죄를 설계해 경찰 수사를 혼란에 빠뜨린다. 양억관이 다시 손본 번역판이다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9788990982704",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791130646381",
+  "field": "title",
+  "value": "이처럼 사소한 것들",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000104702",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791130646381",
+  "field": "authors",
+  "value": "클레어 키건 지음;홍한별 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000104702",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791130646381",
+  "field": "contents",
+  "value": "클레어 키건의 소설로, 1985년 실업과 빈곤에 시달리던 아일랜드 소도시 뉴로스가 배경이다. 다섯 딸을 둔 석탄 상인 빌 펄롱이 자신이 속한 공동체가 은밀히 눈감아 온 일을 알게 된 뒤, 모든 것을 잃을 수도 있는 선택 앞에서 흔들리는 내면을 따라가는 짧은 분량의 작품이다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791130646381",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788954672214",
+  "field": "title",
+  "value": "시선으로부터",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000904972",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788954672214",
+  "field": "authors",
+  "value": "정세랑 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000904972",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788954672214",
+  "field": "contents",
+  "value": "정세랑의 장편소설로, 한국과 미국에 흩어져 사는 한 가족이 단 한 번뿐인 제사를 지내려 하와이로 떠나는 이야기다. 미술가이자 작가였던 심시선이 두 번의 결혼으로 이룬 독특한 가계의 구성원들이 하와이에서 각자의 방식으로 그녀를 기리며, 현대사의 비극과 여성에게 가해진 폭력 같은 문제도 함께 비춘다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9788954672214",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788936439002",
+  "field": "title",
+  "value": "두고 온 여름",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000103930",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788936439002",
+  "field": "authors",
+  "value": "성해나 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000103930",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788936439002",
+  "field": "contents",
+  "value": "성해나의 경장편소설로 창비 '소설Q' 시리즈의 한 권이다. 부모의 재혼으로 잠시 형제가 되었지만 끝내 마음을 나누지 못하고 남남이 된 기하와 재하가 과거와 현재를 오가며 번갈아 들려주는 이야기로, 어긋난 관계와 전하지 못한 진심, 그리고 작별 이후에 남는 기억을 다룬다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9788936439002",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788956604992",
+  "field": "title",
+  "value": "7년의 밤 : 정유정 장편소설",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000092456",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788956604992",
+  "field": "authors",
+  "value": "정유정 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000092456",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788956604992",
+  "field": "contents",
+  "value": "정유정의 장편소설로, '세령호의 재앙'이라 불린 사건에서 살아남은 열두 살 서원이 살인마의 아들이라는 낙인을 안고 자라는 이야기다. 아버지의 부하 직원이던 소설가 승환과 함께 세상의 눈을 피해 떠돌던 서원은 7년 뒤 그날의 일을 기록한 원고를 받게 되고, 아버지와 아들에게 일어난 일이 드러나기 시작한다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9788956604992",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788954616515",
+  "field": "title",
+  "value": "희랍어 시간 : 한강 장편소설",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000105376",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788954616515",
+  "field": "authors",
+  "value": "한강 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000105376",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788954616515",
+  "field": "contents",
+  "value": "한강의 장편소설로, 이혼 뒤 아이의 양육권마저 잃고 다시 말을 잃어버린 여자와 시력을 점점 잃어 가는 희랍어 강사인 남자의 만남을 그린다. 여자는 이미 죽은 언어인 희랍어를 배우러 아카데미에 나오고, 독일에 가족을 두고 홀로 귀국한 남자는 침묵하는 그녀를 지켜보며 두 사람은 더듬더듬 대화를 이어 간다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9788954616515",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788982819278",
+  "field": "title",
+  "value": "고래: 천명관 장편소설",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000103423",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788982819278",
+  "field": "authors",
+  "value": "천명관 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000103423",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788982819278",
+  "field": "contents",
+  "value": "천명관의 장편소설로, 산골 소녀 금복이 소도시의 사업가로 성공하기까지의 일대기와 주변 인물들의 이야기, 그리고 감옥에서 나와 폐허가 된 벽돌공장으로 돌아온 딸 춘희의 삶을 세 부에 걸쳐 그린다. 옛이야기와 설화, 연속극 같은 수많은 일화가 꼬리를 물고 이어지는 한 편의 복수극이다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9788982819278",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791190157551",
+  "field": "title",
+  "value": "하우스메이드",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000401181",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791190157551",
+  "field": "authors",
+  "value": "프리다 맥파든 지음;김은영 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000401181",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791190157551",
+  "field": "contents",
+  "value": "프리다 맥파든의 스릴러 소설이다. 출소 후 차에서 지내던 밀리가 새 삶을 시작할 마지막 기회를 잡으려 전과를 숨긴 채 부유한 윈체스터 집안에 입주 가정부로 들어간다. 바깥에서만 잠기는 다락방에 머물며 기억이 오락가락하는 안주인 니나의 까다로운 요구를 견디던 밀리는, 이 가족에게도 숨겨진 비밀이 있음을 느끼게 된다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791190157551",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788954697941",
+  "field": "title",
+  "value": "두 사람의 인터내셔널",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000849288",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788954697941",
+  "field": "authors",
+  "value": "김기태 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000849288",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788954697941",
+  "field": "contents",
+  "value": "김기태의 첫 소설집으로, 표제작과 「세상 모든 바다」 「롤링 선더 러브」 「보편 교양」 등 아홉 편이 실렸다. 아이돌 산업, 일반인 연애 예능, 인터넷 밈으로 가까워지는 남녀, 학생 주도 교육정책 아래의 학교 등 2020년대 한국의 세태 속에서 애쓰는 보통 사람들을 그린다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9788954697941",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791191056556",
+  "field": "title",
+  "value": "미드나잇 라이브러리",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000904863",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791191056556",
+  "field": "authors",
+  "value": "매트 헤이그 지음 ; 노진선 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000904863",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791191056556",
+  "field": "contents",
+  "value": "매트 헤이그의 장편소설로, 자기 삶을 더는 견딜 수 없어 죽기로 한 노라 시드가 삶과 죽음 사이의 공간인 '미드나잇 라이브러리'에서 눈을 뜨며 시작된다. 시간이 자정에 멈춘 그 도서관에서 사서 엘름 부인의 안내를 받아, 노라는 과거에 다른 선택을 했다면 살았을 또 다른 삶들을 하나씩 살아 본다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791191056556",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791191043297",
+  "field": "title",
+  "value": "오늘 밤, 세계에서 이 사랑이 사라진다 해도",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000904999",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791191043297",
+  "field": "authors",
+  "value": "이치조 미사키 지음 ; 권영주 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000904999",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791191043297",
+  "field": "contents",
+  "value": "이치조 미사키의 청춘 연애소설이다. 밤에 잠들면 그날의 기억이 사라지는 선행성 기억상실증을 앓는 소녀 히노 마오리와 무미건조하게 지내던 고등학생 가미야 도루가, 마지못해 한 거짓 고백과 '진심으로 좋아하지 말 것'이라는 조건 아래 시작한 연애를 이어 가는 이야기다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791191043297",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791172133061",
+  "field": "title",
+  "value": "말뚝들",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000403144",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791172133061",
+  "field": "authors",
+  "value": "김홍 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000403144",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791172133061",
+  "field": "contents",
+  "value": "김홍의 장편소설로, 억울하고 쓸쓸하게 이름 없이 죽은 이들이 '시랍화'된 채 도심 곳곳에 말뚝처럼 출몰한다는 기이한 설정에서 출발한다. 말뚝들이 나타났다 사라지는 수수께끼를 축으로, 타락한 정치와 자본, 그 안에서 버티는 소시민의 삶과 연대를 계엄 사태가 반영된 지금의 한국을 배경으로 그린다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791172133061",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788937477317",
+  "field": "title",
+  "value": "꽤 낙천적인 아이",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000106111",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788937477317",
+  "field": "authors",
+  "value": "원소윤 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000106111",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788937477317",
+  "field": "contents",
+  "value": "원소윤의 장편소설로 민음사 '오늘의 젊은 작가' 시리즈의 한 권이다. 막 무대에 서기 시작한 신인 스탠드업 코미디언의 자전적 성장소설로, 독실한 가톨릭 신자인 할아버지 치릴로와 재소자 상담 봉사를 하는 엄마 등 가톨릭 집안 3대의 가족을 탐정처럼 관찰하며 자라는 주인공의 이야기를 담았다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9788937477317",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791161571768",
+  "field": "title",
+  "value": "나의 돈키호테",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000849126",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791161571768",
+  "field": "authors",
+  "value": "김호연 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000849126",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791161571768",
+  "field": "contents",
+  "value": "김호연의 장편소설로, 중학생 시절 대전 구도심의 비디오 대여점 '돈키호테 비디오'에서 꿈을 키운 솔이 어른이 되어 그곳을 다시 찾으며 시작된다. 영화감독을 꿈꾸던 주인아저씨와 라만차 클럽 친구들의 흔적을 좇아, 대전에서 스페인까지 15년에 걸친 꿈과 모험의 이야기가 펼쳐진다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791161571768",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791167374561",
+  "field": "title",
+  "value": "영원한 천국",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000401318",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791167374561",
+  "field": "authors",
+  "value": "정유정 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000401318",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791167374561",
+  "field": "contents",
+  "value": "정유정이 『완전한 행복』에 이어 내놓은 욕망 3부작의 두 번째 장편소설이다. 가상세계 '롤라'에서 기억으로 개인 극장을 설계하는 해상과, 동생의 죽음에 의문을 품고 서해 외딴 곶의 노숙인 재활시설 '삼애원'에서 보안요원으로 일하는 경주의 이야기가 번갈아 펼쳐진다. 죽지 않는 방법을 둘러싼 소문과 연쇄 살인이 얽히는 스릴러다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791167374561",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788954651134",
+  "field": "title",
+  "value": "흰 : 한강 소설",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000105370",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788954651134",
+  "field": "authors",
+  "value": "한강 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000105370",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788954651134",
+  "field": "contents",
+  "value": "한강이 강보, 눈, 소금, 재처럼 흰 것들의 목록에서 출발해 쓴 짧은 글 65편을 '나', '그녀', '모든 흰'의 세 장으로 엮은 소설이다. 화자는 태어난 지 두 시간 만에 세상을 떠난 언니를 떠올리며, 전쟁으로 파괴되었다가 재건된 낯선 도시에서 죽음과 애도를 사유한다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9788954651134",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791197377143",
+  "field": "title",
+  "value": "어서 오세요, 휴남동 서점입니다",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000904969",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791197377143",
+  "field": "authors",
+  "value": "황보름 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000904969",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791197377143",
+  "field": "contents",
+  "value": "황보름의 장편소설로, 주택가 골목에 문을 연 동네 책방 '휴남동 서점'이 무대다. 서점 주인 영주가 지친 몸과 마음을 추스르며 책방을 꾸려 가고, 바리스타 민준과 단골손님, 고등학생, 작가 등이 이곳에 모여든다. 일과 쉼, 실패 이후의 삶과 사람 사이의 관계를 차분히 그린다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791197377143",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788925554990",
+  "field": "title",
+  "value": "스토너",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000904938",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788925554990",
+  "field": "authors",
+  "value": "존 윌리엄스 지음 ;김승욱 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000904938",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788925554990",
+  "field": "contents",
+  "value": "1965년 미국에서 처음 나온 존 윌리엄스의 장편소설이다. 농부의 아들 윌리엄 스토너가 농업을 배우러 대학에 갔다가 영문학 수업을 계기로 문학을 택해 교수로 살아가는 일생을 따라간다. 세계대전과 대공황의 시대 속에서 대학 내 갈등, 결혼과 가족 문제를 겪는 한 사람의 삶을 태어남부터 죽음까지 그린다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9788925554990",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791167903068",
+  "field": "title",
+  "value": "매듭의 끝",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000402937",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791167903068",
+  "field": "authors",
+  "value": "정해연 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000402937",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791167903068",
+  "field": "contents",
+  "value": "정해연의 미스터리 스릴러 장편소설이다. 지방 도시 재선시의 아파트 화재 현장에서 시신이 나오고, 어린 시절 아버지의 석연찮은 죽음을 두고 어머니를 의심해 온 형사 이인우가 사건을 맡는다. 아들의 살인 고백을 들은 사업가 박희숙과 아들 최진하의 이야기가 인우의 수사와 교차한다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791167903068",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788936438838",
+  "field": "title",
+  "value": "아버지의 해방일지 : 정지아 장편소설",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000103194",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788936438838",
+  "field": "authors",
+  "value": "정지아 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000103194",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788936438838",
+  "field": "contents",
+  "value": "정지아의 장편소설로, 전직 빨치산이자 평생 사회주의자로 산 아버지가 갑작스레 세상을 떠난 뒤 전남 구례에서 치르는 사흘간의 장례가 배경이다. 빨치산의 딸인 화자 '나'가 조문객들의 사연을 통해 몰랐던 아버지의 모습을 알아 가며, 해방 이후 현대사가 남도 입말 속에 드러난다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9788936438838",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791191043754",
+  "field": "title",
+  "value": "세상의 마지막 기차역",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000843580",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791191043754",
+  "field": "authors",
+  "value": "무라세 다케시 지음;김지연 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000843580",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791191043754",
+  "field": "contents",
+  "value": "무라세 다케시의 일본 판타지 소설로, 네 편의 이야기가 이어지는 연작 구성이다. 급행열차 탈선 사고로 많은 사람이 숨진 뒤, 사고 현장 근처 역에 나타나는 유령이 정해진 규칙을 지키면 사고 당일의 열차에 태워 준다는 소문이 돈다. 약혼자, 아버지, 짝사랑 상대, 남편을 잃은 이들이 그 열차에 오른다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791191043754",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791169813839",
+  "field": "title",
+  "value": "슬픔의 틈새",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000403170",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791169813839",
+  "field": "authors",
+  "value": "이금이 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000403170",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791169813839",
+  "field": "contents",
+  "value": "이금이의 일제강점기 여성 디아스포라 3부작 마지막 권인 장편 역사소설이다. 1943년 충남 공주를 떠나 아버지가 일하는 사할린 탄광으로 간 소녀 단옥이 해방 뒤에도 귀국하지 못한 채 소련 치하에서 살아가는 이야기다. 일본인 친구 유키에와의 우정과 두 가족의 삶이 1940년부터 2025년까지 이어진다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791169813839",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791193790083",
+  "field": "title",
+  "value": "히든 픽처스",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000105672",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791193790083",
+  "field": "authors",
+  "value": "제이슨 르쿨락 지음;유소영 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000105672",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791193790083",
+  "field": "contents",
+  "value": "제이슨 르쿨락의 초자연 미스터리 스릴러 장편이다. 약물 중독 재활을 마친 맬러리가 뉴저지 교외 부유한 집에서 다섯 살 테디의 보모로 일하게 된다. 테디가 상상 속 친구의 그림이라며 점점 섬뜩한 그림을 그리자, 맬러리는 그 그림이 집 뒤 숲과 얽힌 오래된 미제 살인사건의 단서일지 모른다고 의심한다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791193790083",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788959133918",
+  "field": "title",
+  "value": "죽은 왕녀를 위한 파반느 :박민규 장편소설 /",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000800214",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788959133918",
+  "field": "authors",
+  "value": "박민규 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000800214",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788959133918",
+  "field": "contents",
+  "value": "박민규의 장편소설로, 1999년 겨울 소설가가 된 '나'가 1980년대 중반 서울 백화점에서 아르바이트하던 스무 살 시절을 돌아보는 연애소설이다. 외모 때문에 소외되어 온 그녀와 정신적 스승 같은 선배 요한과의 관계를 통해 외모와 사회의 시선 문제를 다룬다. 라벨의 동명 곡과 벨라스케스의 그림이 모티프다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9788959133918",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788952240569",
+  "field": "title",
+  "value": "가재가 노래하는 곳",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000904872",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788952240569",
+  "field": "authors",
+  "value": "델리아 오언스 지음 ; 김선형 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000904872",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788952240569",
+  "field": "contents",
+  "value": "델리아 오언스의 장편소설로, 미국 노스캐롤라이나 해안 습지가 무대다. 가족이 모두 떠난 뒤 어린 나이에 홀로 습지에서 살아온 카야가, 마을 청년 체이스가 주검으로 발견되자 용의자로 지목된다. 카야의 성장과 두 청년과의 관계, 재판 과정이 한 줄기로 엮인 미스터리다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9788952240569",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791192579504",
+  "field": "title",
+  "value": "바다가 들리는 편의점",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000846115",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791192579504",
+  "field": "authors",
+  "value": "마치다 소노코 지음 ; 황국영 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000846115",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791192579504",
+  "field": "contents",
+  "value": "마치다 소노코의 일본 소설로, 기타큐슈 모지항의 한적한 항구에 있는 24시간 편의점 '텐더니스'가 배경이다. 점장 시바 미쓰히코와 그의 형 쓰기, 직원들과 저마다 사연을 지닌 손님들이 얽히는 일상을 그린다. 장마다 중심인물이 바뀌고 인물들이 서로 이어지는 연작 형식이다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791192579504",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791191891287",
+  "field": "title",
+  "value": "메리골드 마음 세탁소",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000845746",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791191891287",
+  "field": "authors",
+  "value": "윤정은 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000845746",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791191891287",
+  "field": "contents",
+  "value": "윤정은의 힐링 판타지 장편소설이다. 조용한 마을 언덕 위에 어느 밤 나타난 신비한 세탁소에서 주인 지은이 차를 내어 주면, 손님들은 아팠던 기억을 지워 달라며 저마다의 이야기를 꺼낸다. 가난, 배신, 학교폭력 같은 상처를 지닌 이들을 만나며 지은 자신도 달라져 간다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791191891287",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788984374973",
+  "field": "title",
+  "value": "네버 라이",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000852390",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788984374973",
+  "field": "authors",
+  "value": "프리다 맥파든 지음;이민희 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000852390",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788984374973",
+  "field": "contents",
+  "value": "프리다 맥파든의 심리 스릴러 장편이다. 집을 보러 나선 신혼부부 트리샤와 이선이 폭설로 웨스트체스터의 외딴 저택에 갇히는데, 그곳은 3년 전 사라진 정신과 의사 에이드리엔 헤일의 집이다. 트리샤가 숨은 공간에서 헤일 박사의 상담 녹음테이프를 찾아내며 현재와 박사의 과거 이야기가 교차한다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9788984374973",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791170611028",
+  "field": "title",
+  "value": "누굴 죽였을까",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000400614",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791170611028",
+  "field": "authors",
+  "value": "정해연 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000400614",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791170611028",
+  "field": "contents",
+  "value": "정해연의 미스터리 스릴러 장편소설이다. 고교 시절 어느 여름밤 야영 온 타교 학생을 겁주다 죽게 하고 그 일을 묻어 둔 세 친구 가운데, 9년 뒤 원택이 살해되고 그의 입에서 과거를 갚으라는 쪽지가 나온다. 고향에 내려온 선혁과 필진이 서로를 의심하는 사이 또 다른 죽음이 이어진다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791170611028",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788932043500",
+  "field": "title",
+  "value": "봄밤의 모든 것: 백수린 소설집",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000402030",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788932043500",
+  "field": "authors",
+  "value": "백수린 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000402030",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788932043500",
+  "field": "contents",
+  "value": "백수린의 네 번째 소설집으로 단편 7편이 실렸고, 그중 「호우」, 「눈이 내리네」, 「그것은 무엇이었을까?」는 연작으로 묶였다. 가족과 이웃의 죽음, 딸과의 갈등, 멀어진 친구와 헤어진 연인처럼 무언가를 잃은 사람들이 그 뒤의 시간을 살아가는 모습을 그리며, 눈 내리는 겨울 풍경이 자주 등장한다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9788932043500",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791130698199",
+  "field": "title",
+  "value": "맡겨진 소녀",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000846110",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791130698199",
+  "field": "authors",
+  "value": "클레어 키건 지음 ; 허진 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000846110",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791130698199",
+  "field": "contents",
+  "value": "아일랜드 작가 클레어 키건의 중편소설이다. 아이가 많고 가난한 집에서 제대로 돌봄받지 못하던 어린 소녀가 엄마의 출산을 앞두고 아일랜드 시골의 먼 친척 킨셀라 부부에게 한여름 동안 맡겨진다. 소녀의 시선으로 그 집에서 겪는 보살핌을 친아버지의 집과 대비하며 그린다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791130698199",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788954652841",
+  "field": "title",
+  "value": "귀신나방  = Ghost moth  : 장용민 장편소설",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000826796",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788954652841",
+  "field": "authors",
+  "value": "장용민 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000826796",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788954652841",
+  "field": "contents",
+  "value": "장용민의 스릴러 장편소설로, 2차 세계대전 직후 독일에서 출발해 1960년대 뉴욕을 주무대로 펼쳐진다. 브로드웨이 극장에서 아무 관계 없는 소년을 죽인 사형수 오토 바우만이 집행 사흘 전 은둔한 전직 기자 크리스틴에게 '아디'라는 인물을 수십 년간 쫓아 온 이야기를 들려준다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9788954652841",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791165347734",
+  "field": "title",
+  "value": "연남동 빙굴빙굴 빨래방",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000104411",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791165347734",
+  "field": "authors",
+  "value": "김지윤 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000104411",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791165347734",
+  "field": "contents",
+  "value": "김지윤의 장편소설로, 서울 연남동 골목에 있는 '빙굴빙굴 빨래방'이 무대다. 빨래를 기다리던 손님이 빨래방 다이어리에 고민을 적으면 다른 손님이 손글씨로 답을 남기고, 이렇게 이어진 이웃들의 사연이 다섯 편의 이야기로 펼쳐진다. 밀리의 서재 신진 작가 플랫폼 '밀리로드'에 먼저 연재된 작품이다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791165347734",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791141610869",
+  "field": "title",
+  "value": "명랑한 이시봉의 짧고 투쟁 없는 삶",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000853468",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791141610869",
+  "field": "authors",
+  "value": "이기호 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000853468",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791141610869",
+  "field": "contents",
+  "value": "이기호의 장편소설로, 비숑 프리제 '이시봉'이 한 가족의 반려견이 되기까지의 내력을 거슬러 올라간다. 개 농장으로 팔려 간 일족부터 유럽 왕실에서 길러졌던 선조까지 여러 대에 걸친 개들의 삶을 인간의 역사와 엇갈려 놓으며, 인간과 동물이 맺는 관계를 되묻는다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791141610869",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791196222628",
+  "field": "title",
+  "value": "회색 인간  : 김동식 소설집",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000092066",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791196222628",
+  "field": "authors",
+  "value": "김동식 지음;,",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000092066",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791196222628",
+  "field": "contents",
+  "value": "김동식의 첫 소설집으로, 온라인 커뮤니티 '오늘의 유머' 공포게시판에 올린 짧은 소설 300여 편 가운데 66편을 골라 엮었다. 표제작 「회색 인간」을 비롯해 무인도, 외계인의 공격, 좀비 바이러스처럼 극단적이고 비일상적인 상황에 놓인 인간이 어떻게 행동하는지를 보여 주는 짧은 이야기들이 실렸다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791196222628",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788998441074",
+  "field": "title",
+  "value": "나는 소망한다 내게 금지된 것을 : 양귀자 장편소설",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000831416",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788998441074",
+  "field": "authors",
+  "value": "양귀자 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000831416",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788998441074",
+  "field": "contents",
+  "value": "양귀자의 두 번째 장편소설로, 1992년 처음 출간된 작품을 쓰다에서 다시 펴냈다. 젊은 여성 강민주가 인기 남자 배우를 납치해 감금하고 조종하는 과정을 따라가며 여성 억압에 대한 질문을 정면으로 던진다. 출간 당시 페미니즘 논란과 함께 화제가 된 소설이다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9788998441074",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791188862290",
+  "field": "title",
+  "value": "지구에서 한아뿐",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000101233",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791188862290",
+  "field": "authors",
+  "value": "정세랑 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000101233",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791188862290",
+  "field": "contents",
+  "value": "정세랑의 장편소설로, 옷 수선집 '환생'을 운영하며 저탄소 생활을 실천하는 리폼 디자이너 한아가 주인공이다. 11년을 사귄 남자친구 경민이 유성우를 보러 캐나다에 다녀온 뒤 흉터가 사라지고 입맛까지 바뀌는 등 낯설어지자 한아는 그를 의심하기 시작한다. 2만 광년을 건너온 존재가 얽힌 SF 로맨스다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791188862290",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791191824216",
+  "field": "title",
+  "value": "이끼숲",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000845059",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791191824216",
+  "field": "authors",
+  "value": "천선란 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000845059",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791191824216",
+  "field": "contents",
+  "value": "천선란의 연작소설로, 지상이 멸망한 뒤 인류가 지하 도시로 쫓겨난 미래가 배경이다. 그곳에서 자란 여섯 친구의 사랑과 우정, 모험을 「바다눈」「우주늪」「이끼숲」 세 편에 나누어 담았으며, 첫사랑을 잃는 소년, 쌍둥이 자매에게 보내는 편지, 상실을 안고 살아가는 이들의 이야기가 이어진다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791191824216",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791190174756",
+  "field": "title",
+  "value": "칵테일, 러브, 좀비",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000102114",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791190174756",
+  "field": "authors",
+  "value": "조예은 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000102114",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791190174756",
+  "field": "contents",
+  "value": "조예은의 첫 소설집으로, 안전가옥 '쇼-트' 시리즈의 두 번째 책이다. 여성 빌런의 탄생을 그린 「초대」, 물귀신과 숲귀신의 사랑을 담은 「습지의 사랑」, 좀비가 된 남편을 둘러싼 오컬트 좀비물인 표제작, 「오버랩 나이프, 나이프」까지 호러와 판타지 색채의 단편 네 편이 실렸다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791190174756",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791141609962",
+  "field": "title",
+  "value": "연매장",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000852651",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791141609962",
+  "field": "authors",
+  "value": "팡팡 지음;문현선 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000852651",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791141609962",
+  "field": "contents",
+  "value": "중국 작가 팡팡의 장편소설로, 기억을 잃은 채 살아온 어머니 딩쯔타오의 과거를 아들 칭린이 뒤쫓는 이야기다. 어머니가 남긴 뜻 모를 단어 '연매장'을 실마리 삼아, 1950년대 토지개혁 시기에 희생된 개인들의 역사를 마주하게 된다. 중국에서 금서로 지정된 작품으로, 문현선이 우리말로 옮겼다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791141609962",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791189015381",
+  "field": "title",
+  "value": "돌이킬 수 있는 : 문목하 장편소설",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000827921",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791189015381",
+  "field": "authors",
+  "value": "문목하 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000827921",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791189015381",
+  "field": "contents",
+  "value": "문목하의 데뷔 장편소설로, 초능력물과 누아르를 결합한 장르소설이다. 신입 수사관 윤서리는 부패 경찰을 돕다 비공식 암살 작전에 투입되고, 대형 싱크홀 참사로 폐쇄된 유령도시에서 있을 리 없는 수백 명의 사람들과 그들의 초능력을 마주하며 첩보와 배신의 한가운데로 들어선다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791189015381",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791160405750",
+  "field": "title",
+  "value": "단 한 사람",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000847183",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791160405750",
+  "field": "authors",
+  "value": "최진영 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000847183",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791160405750",
+  "field": "contents",
+  "value": "최진영의 장편소설로, 열여섯 살 목화가 수천 년을 살아온 나무와 인간 사이를 잇는 일을 이어받으면서 시작된다. 꿈처럼 생생하게 보이는 수많은 죽음 가운데 단 한 사람에게만 나무의 수명을 이파리 한 장만큼 빌려줄 수 있는 목화와, 같은 일을 먼저 겪은 할머니와 엄마 등 가족의 이야기를 담았다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791160405750",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791160408331",
+  "field": "title",
+  "value": "트로피컬 나이트",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000841593",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791160408331",
+  "field": "authors",
+  "value": "조예은 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000841593",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791160408331",
+  "field": "contents",
+  "value": "조예은의 두 번째 소설집으로, 호러·스릴러에 판타지를 섞은 괴담풍 단편 여덟 편이 실렸다. 남편을 잃고 아들마저 떠나 혼자 사는 노인이 아이 얼굴을 한 괴물을 집에 들이는 「고기와 석류」를 비롯해 「할로우 키즈」「유니버설 캣숍의 비밀」 등을 수록했으며, 공포스러운 설정에 유머와 온기를 섞었다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791160408331",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791162203392",
+  "field": "title",
+  "value": "아가미 : 구병모 장편소설",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000829682",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791162203392",
+  "field": "authors",
+  "value": "구병모 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000829682",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791162203392",
+  "field": "contents",
+  "value": "구병모의 장편소설로, 아버지와 함께 호수에 뛰어들었다가 홀로 살아남으며 목에 아가미가 생긴 소년 곤의 이야기다. 호숫가에 사는 노인과 손자 강하에게 거두어진 곤은 정체를 숨긴 채 자라고, 그의 비밀을 둘러싸고 강하와 곤에게 구조된 여자 해류 등의 삶이 얽혀 든다. 환상적 설정의 어두운 성장담이다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791162203392",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788937434488",
+  "field": "title",
+  "value": "노르웨이의 숲",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000105711",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788937434488",
+  "field": "authors",
+  "value": "무라카미 하루키 지음;양억관 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000105711",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788937434488",
+  "field": "contents",
+  "value": "무라카미 하루키의 장편소설로, 국내에서는 『상실의 시대』라는 제목으로 처음 소개되었다. 고도성장과 저항 문화가 공존하던 1960년대 말 일본을 배경으로, 젊은 와타나베의 시선을 통해 청춘의 고독과 사랑, 상실과 죽음을 그린다. 양억관이 옮긴 민음사 단행본이다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9788937434488",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791141601447",
+  "field": "title",
+  "value": "모우어",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000105454",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791141601447",
+  "field": "authors",
+  "value": "천선란 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000105454",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791141601447",
+  "field": "contents",
+  "value": "천선란의 세 번째 소설집으로, 2020년부터 2024년까지 쓴 단편 여덟 편을 묶었다. 외계 존재 진압에 투입된 아이들, 비범한 능력을 지닌 십대, 장의사 안드로이드, 포스트 아포칼립스를 살아가는 인간과 동물 등이 등장하며, 사라진 존재를 구하려 애쓰는 인물들을 그린 SF 소설집이다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791141601447",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788937454820",
+  "field": "title",
+  "value": "귀신들의 땅",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000400489",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788937454820",
+  "field": "authors",
+  "value": "천쓰홍 지음;김태성 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000400489",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788937454820",
+  "field": "contents",
+  "value": "타이완 작가 천쓰홍의 장편소설로, 독일에서 동성 연인을 죽이고 복역한 뒤 고향 마을 용징으로 돌아온 천씨 집안 막내아들 톈홍과 다섯 누나 등 가족의 삶을 그린다. 미신과 귀신 이야기가 살아 있는 시골 마을을 무대로, 계엄과 백색 테러로 얼룩진 타이완 현대사가 한 집안의 내력에 겹쳐진다. 김태성이 옮겼다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9788937454820",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791168127012",
+  "field": "title",
+  "value": "파쇄",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000844349",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791168127012",
+  "field": "authors",
+  "value": "구병모 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000844349",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791168127012",
+  "field": "contents",
+  "value": "구병모의 단편소설로, 위즈덤하우스 단편 시리즈 '위픽'의 첫 권이다. 60대 여성 킬러를 그린 장편 『파과』의 외전으로, 주인공 조각이 10대 시절 혹독한 훈련을 거치며 타인을 부수는 법을 익히고 킬러가 되어 가는 시작을 다룬다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791168127012",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788937428234",
+  "field": "title",
+  "value": "비눗방울 퐁",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000402226",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788937428234",
+  "field": "authors",
+  "value": "이유리 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000402226",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788937428234",
+  "field": "contents",
+  "value": "이유리의 소설집으로, 「크로노스」「담금주의 맛」「비눗방울 퐁」 등 단편 여덟 편이 실렸다. 사랑하는 사람과 헤어지거나 죽음으로 떠나보낸 인물들이 함께한 기억을 팔아 버리거나 감정을 우려 술을 담그는 등 기발한 상상 속에서 저마다의 방식으로 이별을 견뎌 내는 이야기들이다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9788937428234",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788954695053",
+  "field": "title",
+  "value": "아주 희미한 빛으로도",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000104408",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788954695053",
+  "field": "authors",
+  "value": "최은영 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000104408",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788954695053",
+  "field": "contents",
+  "value": "최은영의 세 번째 소설집으로, 표제작 「아주 희미한 빛으로도」를 포함한 중단편 일곱 편이 실렸다. 직장을 다니다 다시 대학에 들어간 인물의 강의실, 동갑내기 인턴과 카풀하는 차 안처럼 일상적인 자리에서 인물들이 맺는 관계와 미묘한 감정, 그 관계가 놓인 사회적 맥락을 들여다본다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9788954695053",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788986836240",
+  "field": "title",
+  "value": "왜 나는 너를 사랑하는가",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000094109",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788986836240",
+  "field": "authors",
+  "value": "알랭 드 보통 지음;정영목 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000094109",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788986836240",
+  "field": "contents",
+  "value": "알랭 드 보통의 소설로, 1인칭 화자 '나'와 연인 클로이가 만나 사랑에 빠지고 다투고 화해하는 과정을 따라간다. 연애의 국면마다 아리스토텔레스, 비트겐슈타인, 마르크스 등 철학과 역사를 끌어와 분석하는 독특한 형식의 연애소설로, 작가가 2006년 손본 판본을 정영목이 다시 옮긴 개정판이다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9788986836240",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791141601102",
+  "field": "title",
+  "value": "사랑과 결함",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000401245",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791141601102",
+  "field": "authors",
+  "value": "예소연 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000401245",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791141601102",
+  "field": "contents",
+  "value": "예소연의 첫 소설집으로, 표제작 「사랑과 결함」과 「우리는 계절마다」 「그 개와 혁명」 등 열 편의 단편을 묶었다. 사랑한다는 이유로 서로에게 상처를 주고 갉아먹다가도 다시 사랑을 다짐하는 가족, 친구, 연인들의 망가진 관계를 그린다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791141601102",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788954641630",
+  "field": "title",
+  "value": "쇼코의 미소",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000821347",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788954641630",
+  "field": "authors",
+  "value": "최은영 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000821347",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788954641630",
+  "field": "contents",
+  "value": "최은영의 첫 소설집으로 일곱 편의 단편이 실렸다. 표제작은 지방 소읍 고등학생 소유가 교환학생으로 온 일본인 쇼코를 만나 오랜 시간 오해와 거리를 겪는 이야기이며, 「씬짜오, 씬짜오」 「한지와 영주」 등 국적과 처지가 다른 타인을 이해하려는 마음을 그린 작품들이 이어진다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9788954641630",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788936437978",
+  "field": "title",
+  "value": "대도시의 사랑법: 박상영 연작소설",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000400225",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788936437978",
+  "field": "authors",
+  "value": "박상영 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000400225",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788936437978",
+  "field": "contents",
+  "value": "박상영의 연작소설로, 30대 초반의 게이 작가 '영'이 서울에서 사랑하고 이별하며 삶을 배워 가는 과정을 네 편의 중단편으로 엮었다. 대학 동기 재희와의 동거, 말기 암에 걸린 엄마를 간병하며 떠올리는 옛 연인, 바텐더 규호와의 긴 연애 등이 이어지는 퀴어 소설이다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9788936437978",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788998441081",
+  "field": "title",
+  "value": "희망 : 양귀자 장편소설",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#CEM000291201",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788998441081",
+  "field": "authors",
+  "value": "양귀자 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#CEM000291201",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788998441081",
+  "field": "contents",
+  "value": "양귀자의 첫 장편소설로, 서울의 허름한 '나성여관' 집 아들인 스무 살 삼수생 우연의 눈으로 격변하는 시대를 그린다. 상처 입은 노동자, 실향민 노인, 운동권 출신 청년 등 여관에 깃든 사람들과 돈만 아는 어머니, 무능한 아버지 같은 가족의 모습을 통해 시대의 고통을 묻는다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9788998441081",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788932023151",
+  "field": "title",
+  "value": "비행운",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000100823",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788932023151",
+  "field": "authors",
+  "value": "김애란 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000100823",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788932023151",
+  "field": "contents",
+  "value": "김애란의 세 번째 소설집으로 「물속 골리앗」 「그곳에 밤 여기에 노래」 「서른」 등 여덟 편의 단편을 담았다. 비행기구름처럼 다른 삶을 꿈꾸지만 이어지는 불운에 발목 잡힌 사람들의 이야기를 통해, 고시원 생활을 거친 청춘부터 여러 세대와 공간으로 시선을 넓힌다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9788932023151",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791190492430",
+  "field": "title",
+  "value": "GV 빌런 고태경 : 정대건 장편소설",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#CEM000279478",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791190492430",
+  "field": "authors",
+  "value": "정대건 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#CEM000279478",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791190492430",
+  "field": "contents",
+  "value": "정대건의 장편소설로, 흥행에 실패한 독립영화 감독 조혜나가 관객과의 대화에서 무례한 질문을 던지는 이른바 'GV 빌런' 고태경을 만나 그를 주인공으로 다큐멘터리를 찍기 시작하며 벌어지는 이야기다. 영화를 꿈꿨지만 실패를 거듭한 두 사람의 삶을 통해 영화 공동체와 실패한 청춘을 그린다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791190492430",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788954622035",
+  "field": "title",
+  "value": "살인자의 기억법",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000100822",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788954622035",
+  "field": "authors",
+  "value": "김영하 [지음]",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000100822",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788954622035",
+  "field": "contents",
+  "value": "김영하의 장편소설로, 알츠하이머에 걸린 은퇴한 연쇄살인범이 점점 사라지는 기억과 싸우면서 딸을 지키기 위한 마지막 살인을 계획하는 이야기다. 짧은 단상처럼 이어지는 살인자의 독백을 통해 시간과 기억, 악에 대해 묻는 소설이다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9788954622035",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791169084819",
+  "field": "title",
+  "value": "J가 죽었대",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000403011",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791169084819",
+  "field": "authors",
+  "value": "리안 장 지음;김영옥 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000403011",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791169084819",
+  "field": "contents",
+  "value": "리안 장의 데뷔 장편 스릴러로, 부모를 잃고 어린 시절 헤어진 쌍둥이 자매 줄리와 클로이의 이야기다. 마트 캐셔로 힘겹게 살던 줄리는 유명 인플루언서가 된 클로이의 집에서 그녀의 시신을 발견하고, 경찰의 착각을 계기로 언니의 삶을 대신 살기로 한다. 인플루언서 문화와 정체성, 계급을 풍자한다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791169084819",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788936438036",
+  "field": "title",
+  "value": "일의 기쁨과 슬픔  : 장류진 장편소설",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000100986",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788936438036",
+  "field": "authors",
+  "value": "장류진 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000100986",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788936438036",
+  "field": "contents",
+  "value": "장류진의 첫 소설집으로, 판교 IT기업 막내 직원이 중고거래 앱의 수상한 이용자를 만나는 표제작 「일의 기쁨과 슬픔」을 비롯해 여덟 편의 단편을 담았다. 주로 이삼십대 직장인들이 회사 생활과 일상의 무게를 버티며 살아가는 모습을 생생하게 그린다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9788936438036",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791168342569",
+  "field": "title",
+  "value": "너의 유토피아",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000851356",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791168342569",
+  "field": "authors",
+  "value": "정보라 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000851356",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791168342569",
+  "field": "contents",
+  "value": "정보라의 두 번째 소설집으로, 2021년 『그녀를 만나다』의 개정판이다. 전염병으로 인류가 떠난 행성에서 고장 난 의료용 휴머노이드를 태우고 떠도는 스마트카를 그린 표제작 「너의 유토피아」 등 여덟 편이 실렸다. 망가진 세계에서도 서로를 돌보며 더 나은 곳을 묻는 존재들을 그린 SF 소설집이다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791168342569",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788992036962",
+  "field": "title",
+  "value": "고백  : 미나토 가나에 장편소설",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000027841",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788992036962",
+  "field": "authors",
+  "value": "미나토 가나에 지음;김선영 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000027841",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788992036962",
+  "field": "contents",
+  "value": "미나토 가나에의 데뷔작인 장편 미스터리로, 근무하던 학교에서 어린 딸 마나미를 잃은 중학교 교사 유코가 종업식 날 딸이 사고가 아니라 반 학생에게 살해당했다고 고백하며 시작된다. 여섯 장마다 화자가 바뀌는 일인칭 고백체로 피해자 가족과 가해 학생들의 이야기를 따라간다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9788992036962",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788954699372",
+  "field": "title",
+  "value": "눈부신 안부",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000846100",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788954699372",
+  "field": "authors",
+  "value": "백수린 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000846100",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788954699372",
+  "field": "contents",
+  "value": "백수린의 첫 장편소설로, 어린 시절 비극적인 사건을 외면했던 기억 때문에 스스로를 용서하지 못하던 인물이 어른이 된 뒤 서툴렀던 자신을 받아들여 가는 과정을 그린다. 계간 『문학동네』에 '이토록 아름다운'이라는 제목으로 연재했던 작품이다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9788954699372",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788936434243",
+  "field": "title",
+  "value": "피프티 피플 : 정세랑 장편소설",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000088059",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788936434243",
+  "field": "authors",
+  "value": "정세랑 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000088059",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788936434243",
+  "field": "contents",
+  "value": "정세랑의 장편소설로, 수도권의 한 대학병원을 중심으로 느슨하게 이어진 쉰 명의 인물이 각 장의 주인공이 된다. 의사와 환자, 가족과 이웃 등 병원 안팎 사람들이 겪는 사고와 고민을 통해 가습기 살균제, 싱크홀, 층간소음 같은 2016년 한국 사회의 문제를 비춘다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9788936434243",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791171713608",
+  "field": "title",
+  "value": "고독한 용의자",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000852425",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791171713608",
+  "field": "authors",
+  "value": "찬호께이 지음;허유영 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000852425",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791171713608",
+  "field": "contents",
+  "value": "찬호께이의 장편 범죄추리소설로, 코로나 이후 홍콩이 배경이다. 낡은 아파트에서 숯을 피워 자살한 41세 남성 셰바이천의 옷장에서 시신 조각이 든 표본병 스물다섯 개가 발견되고, 강력반 쉬유이 경위가 20년 동안 방 밖으로 나가지 않았다는 은둔형 외톨이의 사건을 추적한다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791171713608",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791189571894",
+  "field": "title",
+  "value": "방주",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000843948",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791189571894",
+  "field": "authors",
+  "value": "유키 하루오 지음;김은모 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000843948",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791189571894",
+  "field": "contents",
+  "value": "유키 하루오의 장편 미스터리로, 슈이치가 대학 친구들과 사촌 형, 길 잃은 가족 세 명과 함께 산속 지하 건축물에서 밤을 보내다 지진으로 출입구가 막히며 시작된다. 물이 차올라 건물이 잠기기 전, 누군가 한 명이 희생해야만 탈출할 수 있는 상황에서 연쇄 살인이 벌어지는 클로즈드 서클 추리소설이다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791189571894",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788937417566",
+  "field": "title",
+  "value": "클라라와 태양",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000844187",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788937417566",
+  "field": "authors",
+  "value": "가즈오 이시구로 지음;홍한별 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000844187",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788937417566",
+  "field": "contents",
+  "value": "가즈오 이시구로의 장편소설로, 아이들의 친구가 되도록 만들어진 인공지능 로봇 클라라가 주인공이다. 매장 진열창에서 바깥 세상을 호기심 있게 지켜보던 클라라는 걸음이 불편한 소녀 조시를 만나 자신이 그 아이에게 필요하다는 것을 알아차린다. 인공지능도 마음을 가질 수 있는지를 묻는 소설이다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9788937417566",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788960174191",
+  "field": "title",
+  "value": "제노사이드  : 다카노 가즈아키 장편소설",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#CEM000342464",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788960174191",
+  "field": "authors",
+  "value": "다카노 가즈아키 지음;김수영 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#CEM000342464",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788960174191",
+  "field": "contents",
+  "value": "다카노 가즈아키의 장편소설로, 인류보다 진화한 새로운 생물의 출현과 그를 둘러싼 음모를 다룬 SF 스릴러다. 아버지가 남긴 수수께끼를 좇아 신약 개발에 나선 약학 대학원생 고가 겐토와, 불치병에 걸린 아들을 위해 위험한 임무를 맡은 용병 조너선 예거의 이야기가 일본, 미국, 콩고를 오가며 펼쳐진다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9788960174191",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788954688796",
+  "field": "title",
+  "value": "가녀장의 시대: 이슬아 장편소설",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000104349",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788954688796",
+  "field": "authors",
+  "value": "이슬아 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000104349",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788954688796",
+  "field": "contents",
+  "value": "이슬아의 첫 장편소설로, 글을 써서 집안의 생계를 책임지게 된 딸 슬아가 출판사를 차리고 부모 복희와 웅이를 직원으로 고용하는 이야기다. 가사 노동에 월급과 보너스를 매기는 등 가부장제와는 다른 가족의 질서를 만들어 가는 과정과 그 안에서 벌어지는 갈등을 그린다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9788954688796",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791191043723",
+  "field": "title",
+  "value": "어느 날, 내 죽음에 네가 들어왔다",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000840393",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791191043723",
+  "field": "authors",
+  "value": "세이카 료겐 지음;김윤경 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000840393",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791191043723",
+  "field": "contents",
+  "value": "세이카 료겐의 장편소설로, 사신에게 수명을 넘기고 시간을 되돌리는 은시계를 얻어 3년의 시한부 삶을 사는 청년 아이바 준이 주인공이다. 그는 자살을 거듭 시도하는 소녀 이치노세 쓰키미를 구하려고 시간을 되돌리며 그녀와 함께 시간을 보낸다. 판타지 요소가 섞인 일본 청춘 로맨스다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791191043723",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788936434496",
+  "field": "title",
+  "value": "달까지 가자",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000835687",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788936434496",
+  "field": "authors",
+  "value": "장류진 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000835687",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788936434496",
+  "field": "contents",
+  "value": "장류진의 장편소설로, 마론 제과에 다니는 세 여성 다해, 은상, 지송이 회사에서 겉돌다 서로를 알아보고 친구가 되는 이야기다. 2017년 코인 열풍 속에서 은상이 이더리움에 투자하면서 세 사람의 우정과 일상도 시세처럼 크게 오르내리게 된다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9788936434496",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791191043976",
+  "field": "title",
+  "value": "오늘 밤, 세계에서 이 눈물이 사라진다 해도",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000103410",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791191043976",
+  "field": "authors",
+  "value": "이치조 미사키 지음;김윤경 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000103410",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791191043976",
+  "field": "contents",
+  "value": "이치조 미사키의 장편소설로, 『오늘 밤, 세계에서 이 사랑이 사라진다 해도』의 후속작이다. 가미야 도루가 떠나고 1년 뒤, 그를 잊지 못한 대학생 와타야 이즈미는 고백해 온 후배 나루세에게 진짜로 좋아하지는 말라는 조건을 건 연애 놀이를 제안한다. 친구 히노 마오리와 얽힌 이즈미의 숨은 사연을 따라가는 일본 연애소설이다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791191043976",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791167375803",
+  "field": "title",
+  "value": "숲의 신",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000854058",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791167375803",
+  "field": "authors",
+  "value": "리즈 무어 지음;소슬기 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000854058",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791167375803",
+  "field": "contents",
+  "value": "리즈 무어의 장편소설로, 1975년 8월 올버니의 은행가 집안 반라 가문이 소유한 숲속 캠프에서 그 집안의 딸 바버라가 사라지는 사건에서 시작한다. 그 숲은 14년 전 바버라의 오빠가 자취를 감춘 곳이기도 하며, 사람들이 바버라를 찾아 나서는 과정에서 숲에 묻힌 진실이 드러나는 스릴러다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791167375803",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791198809940",
+  "field": "title",
+  "value": "탕비실",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000105384",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791198809940",
+  "field": "authors",
+  "value": "이미예 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000105384",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791198809940",
+  "field": "contents",
+  "value": "이미예의 소설로, 각자의 회사에서 가장 미움받은 '빌런' 일곱 명과 가짜 빌런인 '술래' 한 명이 합숙하는 리얼리티 예능 '탕비실'이 무대다. '얼음'이라는 별명으로 출연한 화자 '나'가 공용 물건을 제멋대로 쓰는 출연자들을 지켜보며, 자신도 그들과 다르지 않은지 흔들리는 이야기다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791198809940",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791141602628",
+  "field": "title",
+  "value": "오직 그녀의 것",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#CEM000401891",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791141602628",
+  "field": "authors",
+  "value": "김혜진 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#CEM000401891",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791141602628",
+  "field": "contents",
+  "value": "김혜진의 장편소설로, 교정교열 일로 출발해 문학출판사의 편집주간이 된 홍석주의 삶을 따라간다. 교정 업무가 줄고 서점 MD와의 미팅이 일이 되는 등 출판 현장이 달라지는 가운데, 일과 삶이 뒤섞인 한 사람의 시간을 변명 없이 그려 낸다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791141602628",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791156756552",
+  "field": "title",
+  "value": "죽여 마땅한 사람들",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000819778",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791156756552",
+  "field": "authors",
+  "value": "피터 스완슨 지음 ;노진선 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000819778",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791156756552",
+  "field": "contents",
+  "value": "피터 스완슨의 스릴러 장편소설로, 영국 히스로 공항 라운지 바에서 연착된 비행기를 기다리던 사업가 테드가 낯선 여성 릴리를 만나며 시작된다. 아내 미란다의 외도를 알게 된 테드가 아내를 죽이고 싶다고 농담처럼 털어놓자, 릴리는 그 말을 진지하게 받아들인다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791156756552",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791193235607",
+  "field": "title",
+  "value": "강하고 아름다운 할머니가 되고 싶어",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000403014",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791193235607",
+  "field": "authors",
+  "value": "김슬기 [지음]",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000403014",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791193235607",
+  "field": "contents",
+  "value": "김슬기의 장편소설로, 삶의 의욕을 잃은 서른세 살 배달 기사 강하고가 근육질 할머니들에게 납치되어 바닷가 마을 구절초리로 옮겨지는 이야기다. 목수 왕영춘, 물회 식당 주인 오길자, 양장점 주인 신원주 같은 마을 할머니들 곁에서 지내게 되는 과정을 그린 휴먼드라마다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791193235607",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791141609696",
+  "field": "title",
+  "value": "첫번째 거짓말이 중요하다",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000852549",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791141609696",
+  "field": "authors",
+  "value": "애슐리 엘스턴 지음;엄일녀 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000852549",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791141609696",
+  "field": "contents",
+  "value": "애슐리 엘스턴의 스릴러 장편소설로, 정체불명의 보스 스미스 씨가 맡긴 임무에 따라 가짜 신분으로 살아가는 에비 포터가 주인공이다. 남자친구 라이언의 사업 정보를 빼내려고 접근한 그녀 앞에 자신의 신원을 사칭하는 인물이 나타나면서 일상이 흔들리기 시작한다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791141609696",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788937473166",
+  "field": "title",
+  "value": "해가 지는 곳으로",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000822670",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788937473166",
+  "field": "authors",
+  "value": "최진영 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000822670",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788937473166",
+  "field": "contents",
+  "value": "최진영의 장편소설로, 정체불명의 바이러스가 세계를 뒤덮은 뒤 안전한 곳을 찾아 길을 떠나는 사람들을 그린 아포칼립스 소설이다. 듣지도 말하지도 못하는 동생 미소를 지키며 나아가는 도리와, 가족과 함께 탑차를 타고 떠돌던 지나가 만나 사랑하게 되는 이야기가 중심에 있다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9788937473166",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791190885621",
+  "field": "title",
+  "value": "내가 되는 꿈  : 최진영 장편소설",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000836085",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791190885621",
+  "field": "authors",
+  "value": "최진영 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000836085",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791190885621",
+  "field": "contents",
+  "value": "최진영의 장편소설로, 어린 시절 부모와 떨어져 외가에서 자란 태희가 외할머니의 죽음을 계기로 그 시절을 되돌아보는 이야기다. 무심했던 부모, 친구 순지와의 갈등, 담임의 폭언 같은 기억을 마주하며 어른이 된 태희가 외면해 온 자신과 관계들을 다시 들여다본다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791190885621",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791191193138",
+  "field": "title",
+  "value": "밤에 찾아오는 구원자 : 천선란 장편소설",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000836490",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791191193138",
+  "field": "authors",
+  "value": "천선란 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000836490",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791191193138",
+  "field": "contents",
+  "value": "천선란의 장편소설로, 인천 구도심의 한 재활병원에서 환자들이 잇달아 스스로 목숨을 끊은 사건을 형사 수연이 조사하며 시작된다. 먼저 병원에 와 있던 완다는 그 죽음들이 자살이 아니며 범인은 뱀파이어라고 말한다. 외로움을 안고 사는 세 여성, 수연과 완다, 간호사 난주가 여름밤의 사건에 얽히는 미스터리 장르소설이다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791191193138",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788952791160",
+  "field": "title",
+  "value": "날씨가 좋으면 찾아가겠어요  : 이도우 장편소설",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000094397",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788952791160",
+  "field": "authors",
+  "value": "이도우 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000094397",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788952791160",
+  "field": "contents",
+  "value": "이도우의 장편소설이다. 은섭은 노부부가 살던 낡은 기와집에서 작은 서점 '굿나잇책방'을 운영하는데, 겨울 동안 마을에 내려온 동창 해원이 그곳에서 아르바이트를 하게 된다. 서점을 드나드는 이웃들과 함께 겨울을 보내며 두 사람이 서로에 대한 마음과 관계를 다시 마주하는 이야기를 그린다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9788952791160",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791165345839",
+  "field": "title",
+  "value": "악마의 계약서는 만기 되지 않는다  : 리러하 장편소설",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000841461",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791165345839",
+  "field": "authors",
+  "value": "리러하 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000841461",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791165345839",
+  "field": "contents",
+  "value": "리러하의 장편소설로, 지옥이 시설 공사 기간 동안 죄수들을 둘 공간을 구하려 한 할머니의 낡은 단독주택과 임대차 계약을 맺으면서 벌어지는 일을 다룬다. 빈방들이 갖가지 지옥으로 변하고 지옥 한 구역을 관리하는 악마가 이사 오며, 휴학생 서주는 할머니와 함께 악마와의 기묘한 동거를 시작한다. 판타지에 미스터리와 로맨스가 섞인 이야기다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791165345839",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788937473852",
+  "field": "title",
+  "value": "치치새가 사는 숲",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000847592",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788937473852",
+  "field": "authors",
+  "value": "장진영 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000847592",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788937473852",
+  "field": "contents",
+  "value": "장진영의 장편소설로, 민음사 '오늘의 젊은 작가' 시리즈로 나왔다. 2003년 평준화 추첨으로 가난한 동네 중학교에 배정된 열네 살 '나'(치치림)가 학교와 집에서 인정받지 못하다 '차장님'이라 불리는 남자를 만나 그 관계를 사랑이라 믿게 되는 과정을 그린다. 그 시절의 목소리와 20년 뒤 이를 돌아보는 어른의 목소리가 교차한다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9788937473852",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791191193114",
+  "field": "title",
+  "value": "재와 물거품",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000839130",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791191193114",
+  "field": "authors",
+  "value": "김청귤 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000839130",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791191193114",
+  "field": "contents",
+  "value": "김청귤의 경장편 소설로, 안데르센의 『인어공주』를 다시 쓴 판타지 로맨스다. 바다의 신에게 섬사람들의 안녕을 비는 무녀 마리와 섬사람들을 지켜 온 인어 수아가 사랑에 빠지지만, 사랑할 때마다 재나 물거품이 될 위험을 안고 함께하기 위해 애쓴다. 바닷가 섬마을을 배경으로 두 여성의 사랑과 소수자에 대한 차별을 다룬다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791191193114",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791197671708",
+  "field": "title",
+  "value": "사서함 110호의 우편물",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000851843",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791197671708",
+  "field": "authors",
+  "value": "이도우 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000851843",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791197671708",
+  "field": "contents",
+  "value": "이도우의 장편소설로, 2004년 처음 출간된 작품을 작가가 손봐 다시 펴낸 개정판이다. 감정에 휘둘리지 않는 삶을 바라는 라디오 작가 공진솔이 프로그램 개편으로 새 PD 이건과 함께 일하게 되면서 그 계획이 흔들리기 시작한다. 라디오 방송 현장을 배경으로 30대의 두 사람이 다시 사랑에 다가가는 연애소설이다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791197671708",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788936431525",
+  "field": "title",
+  "value": "허밍: 최정원 장편소설",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#CEM000298893",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788936431525",
+  "field": "authors",
+  "value": "최정원 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#CEM000298893",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788936431525",
+  "field": "contents",
+  "value": "최정원의 장편소설로, 창비 '소설Y' 시리즈의 에코 스릴러다. 정체불명의 바이러스로 수백만 명이 나무로 변한 뒤 벽으로 봉쇄된 서울에, 9년 후 재난 대응 연구원 여운이 도시 소독 장치 '우산'을 고칠 메모리칩을 전하러 들어간다. 바이러스에 면역인 열여덟 살 정인, AI 로봇 R과 얽히며 재난 이후의 기억과 애도를 묻는 이야기다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9788936431525",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788970123691",
+  "field": "title",
+  "value": "상실의 시대: 무라카미 하루키 장편소설",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000105718",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788970123691",
+  "field": "authors",
+  "value": "무라카미 하루키 지음;유유정 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000105718",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788970123691",
+  "field": "contents",
+  "value": "무라카미 하루키의 장편소설로, 원제는 『노르웨이의 숲』이며 유유정이 옮겼다. 대학생인 화자 '나'가 친구 기즈키의 죽음과 어수선한 대학가의 분위기 속에서 나오코, 미도리, 레이코라는 성격이 전혀 다른 세 여성과 관계를 맺어 가는 과정을 그린다. 젊은이들의 방황과 상실감을 다룬 성장소설이다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9788970123691",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791171717071",
+  "field": "title",
+  "value": "0000",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000851609",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791171717071",
+  "field": "authors",
+  "value": "임선우 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000851609",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791171717071",
+  "field": "contents",
+  "value": "임선우의 단편소설로, 한 편의 이야기를 한 권으로 내는 위즈덤하우스 '위픽' 시리즈의 하나다. 저축도 관계도 없이 텅 빈 삶을 살던 '나'는 조용히 죽음을 맞은 뒤 삶과 죽음 사이의 회색 지하실에서 깨어난다. 길고양이들의 안전을 지키는 특수요원인 검은 고양이 오후가 그에게 투명해지는 법을 가르쳐 달라고 하면서 둘의 연습이 시작된다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791171717071",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791167375735",
+  "field": "title",
+  "value": "외계인 자서전",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000403290",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791167375735",
+  "field": "authors",
+  "value": "마리-헐린 버티노 지음;김지원 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000403290",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791167375735",
+  "field": "contents",
+  "value": "마리-헐린 버티노의 장편소설로, 원제는 『Beautyland』이며 김지원이 옮겼다. 필라델피아에서 인간 소녀의 모습으로 태어난 아디나는 어린 시절의 사고 이후 자신이 외계인임을 깨닫고 고향 행성에 팩스로 지구 관찰 보고서를 보낸다. 그 보고서가 1970년대 이후 미국에서 살아가는 한 사람의 정체성과 우정, 외로움에 관한 기록이 되어 가는 SF 소설이다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791167375735",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788956608846",
+  "field": "title",
+  "value": "낭만적 연애와 그 후의 일상",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000820059",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788956608846",
+  "field": "authors",
+  "value": "알랭 드 보통 지음 ;김한영 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000820059",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788956608846",
+  "field": "contents",
+  "value": "알랭 드 보통의 장편소설로, 김한영이 옮겼다. 에든버러에 사는 평범한 부부 라비와 커스틴을 따라가며 연애의 시작이 아니라 결혼을 약속한 뒤의 사랑이 어떻게 이어지는지를 다룬다. 말다툼, 시들해진 성생활, 아이 양육, 외도 같은 수십 년의 결혼 생활을 그리며 소설에 철학적 에세이를 섞은 형식이다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9788956608846",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791196074470",
+  "field": "title",
+  "value": "공룡의 이동 경로",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000846310",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791196074470",
+  "field": "authors",
+  "value": "김화진 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000846310",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791196074470",
+  "field": "contents",
+  "value": "김화진의 연작소설집으로, 다섯 편의 이야기가 이어진다. 아직 무엇이 되지 못한 사람들이 모인 '되기 전 모임'에서 가까워진 네 친구 주희, 솔아, 지원, 현우가 각 편의 중심이 된다. 이유도 모른 채 가까워졌다가 한순간 멀어지기도 하는 친구 사이의 마음이 어떻게 움직이는지를 따라가는 이야기다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791196074470",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791197708572",
+  "field": "title",
+  "value": "이상한 집",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000851367",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791197708572",
+  "field": "authors",
+  "value": "우케쓰 지음;김은모 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000851367",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791197708572",
+  "field": "contents",
+  "value": "일본 작가 우케쓰의 장편소설로, 김은모가 옮겼다. 오컬트 작가인 '나'는 지인이 사려는 집의 평면도에서 이상한 공간을 발견했다는 연락을 받고, 그 평면도를 설계사에게 보여 준 뒤 섬뜩한 가설을 듣게 된다. 평면도를 따라 집에 숨은 비밀을 추적하는 '부동산 미스터리'로, 미스터리와 호러가 섞인 작품이다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791197708572",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791173323188",
+  "field": "title",
+  "value": "멜론은 어쩌다",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#CEM000401655",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791173323188",
+  "field": "authors",
+  "value": "아밀 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#CEM000401655",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791173323188",
+  "field": "contents",
+  "value": "아밀(김지현)의 소설집으로, 여덟 편의 단편이 실려 있다. 레즈비언 뱀파이어와 친구가 된 여성, 섹스 로봇을 빌려 연애를 연습하는 부치, 유전자 편집으로 만들어진 아이돌, 아이들만 들어갈 수 있는 천국 같은 SF와 판타지 설정을 유머와 함께 다룬다. 기발한 설정을 통해 현실의 차별과 소외를 비추는 이야기들이다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791173323188",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788937442698",
+  "field": "title",
+  "value": "유령의 마음으로",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000102681",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788937442698",
+  "field": "authors",
+  "value": "임선우 소설집",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000102681",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788937442698",
+  "field": "contents",
+  "value": "임선우의 첫 소설집으로, 여덟 편의 단편이 실려 있다. 일하는 빵집에 나타나 내 감정을 모두 함께 느끼는 나와 닮은 유령, 만지면 해파리로 변하게 하는 빛나는 해파리, 내 방에 뿌리내린 나무가 되어 가는 남자처럼 일상에 스며든 환상적 존재들이 등장한다. 인물들이 그 일을 받아들이며 자신의 삶과 관계를 돌아보는 이야기들이다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9788937442698",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788986836837",
+  "field": "title",
+  "value": "왜 나는 너를 사랑하는가",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000849740",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788986836837",
+  "field": "authors",
+  "value": "알랭 드 보통 지음;정영목 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000849740",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788986836837",
+  "field": "contents",
+  "value": "알랭 드 보통의 장편소설로, 원제는 『Essays in Love』이며 정영목이 옮겼다. 파리에서 런던으로 가는 비행기에서 만난 화자 '나'와 클로이가 순식간에 사랑에 빠진 뒤, 첫 만남부터 다툼과 화해에 이르는 연애의 과정을 따라간다. 사랑의 감정을 철학적 사유로 분석하는 형식의 연애소설이다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9788986836837",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788982816635",
+  "field": "title",
+  "value": "자기 앞의 生: 에밀 아자르 장편소설",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#CEM000900930",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788982816635",
+  "field": "authors",
+  "value": "에밀 아자르 지음;용경식 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#CEM000900930",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788982816635",
+  "field": "contents",
+  "value": "로맹 가리가 에밀 아자르라는 필명으로 쓴 장편소설로, 용경식이 옮겼다. 열네 살 소년 모모가 화자가 되어, 자신을 맡아 키우는 유대인 로자 아줌마를 비롯해 사회 변두리로 밀려난 사람들과 함께 살아가는 삶을 아이의 눈으로 이야기한다. 상실과 고통 속에서 사람을 사랑하는 법을 배워 가는 소년의 이야기다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9788982816635",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788998274795",
+  "field": "title",
+  "value": "돌이킬 수 없는 약속",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000094679",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788998274795",
+  "field": "authors",
+  "value": "야쿠마루 가쿠 지음;김성미 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000094679",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788998274795",
+  "field": "contents",
+  "value": "야쿠마루 가쿠의 장편 추리소설로, 김성미가 옮겼다. 과거를 묻고 가족과 평온하게 살며 옛 손님 오치아이와 함께 바 레스토랑을 운영하던 무카이에게, 그들이 교도소에서 나왔다는 한 줄짜리 편지가 도착하며 봉인했던 기억이 되살아난다. 죄를 지은 사람이 새 삶을 꿈꿀 수 있는지, 응보와 용서를 묻는 미스터리다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9788998274795",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791171717316",
+  "field": "title",
+  "value": "소란한 속삭임",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000402141",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791171717316",
+  "field": "authors",
+  "value": "예소연 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000402141",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791171717316",
+  "field": "contents",
+  "value": "예소연의 단편소설로, 위즈덤하우스 '위픽' 시리즈의 하나다. 퇴근길이 두려운 모아는 지하철에서 시끄러운 남자에게 맞선 시내를 만나 비밀 아닌 것을 귓속말로 나누는 '속삭이는 모임'에 들어간다. 이튿날 명동역 출구에서 소리치던 50대 여성 수자가 조건부로 합류하면서 세 사람의 기묘한 모임이 이어진다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791171717316",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788998274931",
+  "field": "title",
+  "value": "봉제인형 살인사건: 다니엘 콜 장편소설",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000095498",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788998274931",
+  "field": "authors",
+  "value": "다니엘 콜 지음 ; 유혜인 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000095498",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788998274931",
+  "field": "contents",
+  "value": "영국 작가 다니엘 콜의 장편 스릴러로, 유혜인이 옮겼다. 런던의 허름한 아파트에서 서로 다른 여섯 사람의 신체 부위를 이어 붙인 시신이 발견되고, 이어 울프 형사 앞으로 여섯 명의 이름과 날짜가 적힌 편지가 도착한다. 경찰이 피해자들의 연결고리를 쫓는 추리스릴러다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9788998274931",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791171717064",
+  "field": "title",
+  "value": "라비우와 링과",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000854118",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791171717064",
+  "field": "authors",
+  "value": "김서해 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000854118",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791171717064",
+  "field": "contents",
+  "value": "김서해의 소설로, 계절학기와 편의점 야간 근무, 주말 카페 청소 일에 지쳐 메마른 여름을 보내는 대학교 3학년 주영이 주인공이다. 기숙사 새 룸메이트로 브라질에서 온 교환학생 이네스가 들어오면서, 서로의 모국어가 아닌 말로 대화를 나누며 두 사람 사이에 온기가 생겨나는 과정을 그린다. 위즈덤하우스 위픽 시리즈의 한 권이다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791171717064",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788937454677",
+  "field": "title",
+  "value": "광인",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000403340",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788937454677",
+  "field": "authors",
+  "value": "이혁진 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000403340",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788937454677",
+  "field": "contents",
+  "value": "이혁진의 장편소설로, 플루트 교습소를 하는 음악가 준연, 아버지의 양조장을 물려받아 한국만의 위스키를 만들려는 하진, 그리고 하진을 사랑하게 된 해원 세 사람의 이야기다. 해원은 하진의 위스키 사업을 돕지만 하진과 준연의 관계를 둘러싼 불안이 커져 간다. 위스키와 음악, 돈을 배경으로 사랑과 질투, 욕망을 다룬다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9788937454677",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791166687204",
+  "field": "title",
+  "value": "종의 기원담",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000401110",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791166687204",
+  "field": "authors",
+  "value": "김보영 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000401110",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791166687204",
+  "field": "contents",
+  "value": "김보영의 SF 연작소설로, 로봇이 진화해 생명의 기원을 공장으로 여기는 세계를 배경으로 한다. 로봇들은 자신들이 창조되었다는 창세 이야기를 품고 살며, 열등한 네 자리 숫자 로봇 K가 종의 기원을 찾아 나선다. 기존에 발표한 두 편에 새 중편을 더해 세 편으로 엮었다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791166687204",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788934975137",
+  "field": "title",
+  "value": "지구별 인간 : 무라타 사야카 장편소설",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000842119",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788934975137",
+  "field": "authors",
+  "value": "무라타 사야카 지음;최고은 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000842119",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788934975137",
+  "field": "contents",
+  "value": "무라타 사야카의 장편소설로, 가족과 학원 선생에게 학대받으며 자신을 포하피핀포보피아별에서 온 마법소녀라 믿고 버티는 나쓰키의 이야기다. 사촌 유우, 그리고 폭력적인 부모에게서 벗어나려 계약 결혼한 남편 도모오미와 함께 그녀는 지구의 방식이 아닌 자신들만의 방식으로 살려 한다. 노동과 번식을 강요하는 사회를 '공장'에 빗대어 그린 일본 소설이다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9788934975137",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788959134823",
+  "field": "title",
+  "value": "사랑의 생애 : 이승우 장편소설",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000088953",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788959134823",
+  "field": "authors",
+  "value": "이승우 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000088953",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788959134823",
+  "field": "contents",
+  "value": "이승우의 장편소설로, 사랑이 사람 안에 들어와 스스로의 생애를 살아간다는 관점에서 평범한 이들의 사랑이 시작되고 엇갈리고 끝나는 과정을 따라간다. 후배 선희의 고백을 거절했다가 뒤늦게 사랑을 깨닫는 형배, 우연히 선희를 만나 사랑에 빠진 영석, 연애와 결혼을 두고 맞서는 준호와 민영이 등장한다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9788959134823",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788954673105",
+  "field": "title",
+  "value": "여름의 빌라",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000401010",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788954673105",
+  "field": "authors",
+  "value": "백수린 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000401010",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788954673105",
+  "field": "contents",
+  "value": "백수린의 세 번째 소설집으로, 표제작 「여름의 빌라」와 「시간의 궤적」, 「고요한 사건」, 「아카시아 숲, 첫 입맞춤」 등 여덟 편의 단편이 실려 있다. 자기만의 작은 세계를 벗어나 타인에게 다가가는 인물들을 통해, 이해와 사랑이 훼손되는 순간과 그럼에도 사랑 쪽으로 나아가려는 선택을 그린다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9788954673105",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791191043419",
+  "field": "title",
+  "value": "소문  : 오기와라 히로시 장편소설",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000837840",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791191043419",
+  "field": "authors",
+  "value": "오기와라 히로시 지음;권일영 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000837840",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791191043419",
+  "field": "contents",
+  "value": "오기와라 히로시의 서스펜스 미스터리 장편소설이다. 새 향수를 홍보하려고 밤의 시부야에 소녀의 발목을 자르는 살인마 레인맨이 나타나며 그 향수를 뿌리면 안전하다는 거짓 소문을 퍼뜨렸는데, 실제로 발목이 잘린 소녀들의 시신이 발견되기 시작한다. 형사 고구레와 나지마가 사건을 쫓는다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791191043419",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791191071030",
+  "field": "title",
+  "value": "프리즘",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000904856",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791191071030",
+  "field": "authors",
+  "value": "손원평 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000904856",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791191071030",
+  "field": "contents",
+  "value": "손원평의 장편소설로, 네 남녀의 만남과 사랑, 이별을 여러 빛깔로 비춘다. 같은 건물에서 일하며 점심마다 커피를 마시는 예진과 거리를 두려는 도원, 이혼 뒤에도 관계를 끊지 못하는 베이커리 주인 재인, 그곳에서 아르바이트하는 호계가 불면증 모임 등을 계기로 얽혀 간다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791191071030",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791193024713",
+  "field": "title",
+  "value": "첫사랑의 침공",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000849937",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791193024713",
+  "field": "authors",
+  "value": "권혁일 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000849937",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791193024713",
+  "field": "contents",
+  "value": "권혁일의 로맨스 단편집으로 네 편이 실려 있다. 외계인이라며 지구 침공을 고백하는 첫사랑, 노란색을 보지 못하는 미대생 앞에 나타난 노랑의 신, 중고 컴퓨터로 받은 외계의 메시지, 남편에게 자신이 북한 공작원이라고 털어놓는 아내 등 평범한 연애에 특별한 정체의 상대를 맞붙인 이야기들이다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791193024713",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791189356934",
+  "field": "title",
+  "value": "자살",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000402535",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791189356934",
+  "field": "authors",
+  "value": "에두아르 르베 지음;한국화 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000402535",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791189356934",
+  "field": "contents",
+  "value": "프랑스 작가이자 사진가 에두아르 르베가 세상을 떠나기 며칠 전 출판사에 넘긴 마지막 글이다. 화자 '나'가 '너'에게 말을 거는 형식으로, 서사를 이루는 구성 대신 문장들을 나란히 늘어놓는 방식으로 쓰였다. 워크룸 프레스 '제안들' 시리즈로 나온 프랑스 소설이다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791189356934",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788954688994",
+  "field": "title",
+  "value": "나주에 대하여 : 김화진 소설",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000842983",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788954688994",
+  "field": "authors",
+  "value": "김화진 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000842983",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788954688994",
+  "field": "contents",
+  "value": "김화진의 첫 소설집으로, 표제작 「나주에 대하여」를 비롯해 여덟 편이 실려 있다. 죽은 연인의 전 여자친구 나주를 지켜보는 김단, 대학 시절 경쟁하던 두 친구의 재회 등 타인을 짝사랑하거나 오해하며 그 마음을 이해하려는 인물들을 통해 질투와 원망, 슬픔과 다정함이 뒤섞인 관계를 그린다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9788954688994",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788954699075",
+  "field": "title",
+  "value": "도시와 그 불확실한 벽",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000104374",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788954699075",
+  "field": "authors",
+  "value": "무라카미 하루키 지음 ; 홍은주 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000104374",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788954699075",
+  "field": "contents",
+  "value": "무라카미 하루키의 3부 구성 장편소설이다. 열일곱 살 '나'는 높은 벽에 둘러싸인 도시에 진짜 자신이 산다고 말한 소녀가 사라지자, 그림자를 버리고 그 도시에 들어가 꿈 읽는 이로 일한다. 이후 중년이 된 '나'는 산간 지방의 작은 도서관 관장이 되어 현실과 비현실의 경계에 선다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9788954699075",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788936434366",
+  "field": "title",
+  "value": "레몬 : 권여선 장편소설",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000828711",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788936434366",
+  "field": "authors",
+  "value": "권여선",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000828711",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788936434366",
+  "field": "contents",
+  "value": "권여선의 장편소설로, 2002년 여름 열아홉 살 해언이 공원에서 시신으로 발견되었으나 범인이 잡히지 않은 사건에서 출발한다. 용의자 한만우와 신정준을 둘러싼 사건이 미제로 남은 뒤 얽힌 이들의 삶이 달라지고, 동생 다언은 몇 년 뒤 한만우를 찾아가기로 한다. 여러 여성 화자가 번갈아 이야기하는 미스터리 형식이다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9788936434366",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788997381678",
+  "field": "title",
+  "value": "소년과 두더지와 여우와 말",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000832485",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788997381678",
+  "field": "authors",
+  "value": "찰리 매커시 글·그림;이진경 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000832485",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788997381678",
+  "field": "contents",
+  "value": "일러스트레이터 찰리 맥커시가 쓰고 그린 그림 우화다. 집으로 가는 길에 소년이 케이크를 좋아하는 두더지, 상처 입은 여우, 경험 많은 말을 만나 함께 걸으며 용기와 삶에 중요한 것에 대해 이야기를 나눈다. 힘들 때 도움을 청하는 것이 용기라는 생각을 중심에 둔 그림책 형식의 이야기다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9788997381678",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788937439933",
+  "field": "title",
+  "value": "사랑의 이해: 이혁진 장편소설",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000103306",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788937439933",
+  "field": "authors",
+  "value": "이혁진 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000103306",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788937439933",
+  "field": "contents",
+  "value": "이혁진의 장편소설로, 은행을 배경으로 상수, 수영, 종현, 미경 네 사람의 사내 연애를 그린다. 서로를 이해하고 싶어 하면서도 돈과 지위, 계층 같은 조건을 저울질하다 관계가 어긋나는 과정을 통해 계급과 자본이 사랑에 미치는 영향을 들여다본다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9788937439933",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791192403076",
+  "field": "title",
+  "value": "여기는 커스터드, 특별한 도시락을 팝니다",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000842003",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791192403076",
+  "field": "authors",
+  "value": "가토 겐 지음;양지윤 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000842003",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791192403076",
+  "field": "contents",
+  "value": "가토 겐의 일본 소설로, 겉보기엔 케이크 가게 같지만 도시락을 파는 가게 '커스터드'가 무대다. 마음을 꿰뚫어 보는 능력을 지닌 주인 히나타가 관계가 어긋난 뒤 자책하는 손님들에게 경품을 건네고, 손님들은 지난날의 후회를 다시 마주한다. 손님 한 명씩의 사연을 담은 다섯 장으로 이루어져 있다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791192403076",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791193024959",
+  "field": "title",
+  "value": "괴물, 용혜",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000852576",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791193024959",
+  "field": "authors",
+  "value": "김진영 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000852576",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791193024959",
+  "field": "contents",
+  "value": "김진영의 경장편 미스터리 소설로, 부모가 여덟 살 딸의 납치를 묵인하려는 장면으로 시작한다. 몸에 붉은 반점과 남다른 식욕을 숨긴 실종 전담 형사 용혜가 봉사로 이름난 목사 부부 현기와 은옥, 홀로 살아남은 딸 희영을 둘러싼 사건을 쫓으며 괴물과 인간의 차이를 묻는다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791193024959",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791190394079",
+  "field": "title",
+  "value": "유령해마 : 문목하 장편소설",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000830837",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791190394079",
+  "field": "authors",
+  "value": "문목하 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000830837",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791190394079",
+  "field": "contents",
+  "value": "문목하의 SF 장편소설로, 범용 인공지능이 쓰이는 가까운 미래가 배경이다. 여러 신체로 동시에 임무를 수행하는 초지능 '해마' 비파는 우주에 고립된 뒤, 수십 년 전 자신이 구한 기자 이미정을 계속 떠올린다. 젊은이들의 돌연사를 두고 대기업과 소송을 벌이던 그녀에게 '중앙'이 맡긴 풀 수 없는 임무의 답이 있다고 믿게 된다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791190394079",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791166686603",
+  "field": "title",
+  "value": "다섯 번째 감각  : 김보영 소설집",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000839057",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791166686603",
+  "field": "authors",
+  "value": "김보영 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000839057",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791166686603",
+  "field": "contents",
+  "value": "김보영이 2002년부터 2009년 사이에 쓴 초기 단편 열 편을 묶은 SF 소설집이다. 거의 모든 사람이 듣지 못하는 세계에서 언니의 교통사고 죽음을 파헤치던 동생이 소리를 듣기 시작하는 표제작, 지하 미궁으로 내려가는 「땅 밑에」 등 익숙해 보이는 설정을 뒤집는 이야기들이 실려 있다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791166686603",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791141600785",
+  "field": "title",
+  "value": "동경",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000400969",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791141600785",
+  "field": "authors",
+  "value": "김화진 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000400969",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791141600785",
+  "field": "contents",
+  "value": "김화진의 첫 장편소설로, 삼십 대 초반의 세 친구 한아름, 최민아, 이해든이 한 여름에서 이듬해 여름까지 보내는 일 년을 따라간다. 선택을 망설이고 꿈을 거부하는 등 저마다 다른 세 사람이 서로에게 솔직하지 못한 채 우정의 알맞은 거리를 찾아 흔들리는 마음을 그린다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791141600785",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791171717279",
+  "field": "title",
+  "value": "계화의 여름",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000851505",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791171717279",
+  "field": "authors",
+  "value": "배명은 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000851505",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791171717279",
+  "field": "contents",
+  "value": "배명은의 소설로, 금기를 어겨 용이 되지 못하고 뱀의 몸으로 떨어진 천 년 묵은 이무기와 비늘증을 앓는 소녀 계화의 첫사랑을 그린다. 1970년대 한여름의 시골 마을을 배경으로, 계화가 '여름'이라 이름 붙인 뱀과 맺은 인연이 십 년 뒤까지 이어지는 판타지 로맨스이며 위즈덤하우스 단편 시리즈 위픽의 한 권이다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791171717279",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791170521730",
+  "field": "title",
+  "value": "미키7 : 애드워드 애슈턴 SF 장편소설",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000841438",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791170521730",
+  "field": "authors",
+  "value": "애드워드 애슈턴 지음;배지혜 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000841438",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791170521730",
+  "field": "contents",
+  "value": "에드워드 애슈턴의 SF 장편소설로, 얼음 행성을 개척하러 간 탐사대에서 위험한 일을 도맡다 죽으면 기억을 이어받은 새 몸으로 다시 출력되는 소모용 인력 미키의 이야기다. 일곱 번째 미키가 죽을 고비에서 살아 돌아오지만 이미 미키8이 만들어져 있고, 식량이 부족한 기지에서 두 복제본은 들키지 않고 살아남아야 하는 처지가 된다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791170521730",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791158791971",
+  "field": "title",
+  "value": "우중괴담: 미쓰다 신조 소설",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000103582",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791158791971",
+  "field": "authors",
+  "value": "미쓰다 신조 지음 ; 현정수 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000103582",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791158791971",
+  "field": "contents",
+  "value": "미쓰다 신조의 괴담 소설집으로, 작가 자신을 닮은 호러 작가가 화자로 나와 사람들이 들려주는 기이한 체험담을 엮는다. 결계로 둘러싸인 외딴 저택, 종교 단체 시설의 야간 경비, 비 오는 산책길 등을 무대로 한 다섯 편이 실려 있으며, 현실과 허구의 경계를 흐리는 일본 호러·미스터리다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791158791971",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791170523550",
+  "field": "title",
+  "value": "직장 상사 악령 퇴치부",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000400670",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791170523550",
+  "field": "authors",
+  "value": "이사구 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000400670",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791170523550",
+  "field": "contents",
+  "value": "이사구의 데뷔작인 연작소설집으로, 소심하고 평범한 회사 디자이너 김하용과 유튜브 채널을 운영하는 젊은 무당 명일이 짝을 이뤄 귀신을 쫓는 코믹 퇴마물이다. 악명 높던 팀장이 갑자기 착해진 일을 시작으로, 층간 소음과 부업 등 일상 곳곳에 스며든 악귀 사건을 여러 편의 이야기로 이어 간다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791170523550",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788936438999",
+  "field": "title",
+  "value": "러브 몬스터",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000843969",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788936438999",
+  "field": "authors",
+  "value": "이두온 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000843969",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788936438999",
+  "field": "contents",
+  "value": "이두온의 장편소설로, 찾지 말라는 메시지만 남기고 사라진 엄마 염보라를 쫓던 딸 엄지민이 작은 도시 연오시의 마을회관 수영장에 닿으면서 시작된다. 수영 강사 조우경과 엄마의 연인 오진홍의 아내 허인회 등이 얽히며 치정과 범죄, 수상한 교회로 번져 가는 사랑을 그린 서스펜스다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9788936438999",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791193024485",
+  "field": "title",
+  "value": "마지막 증명",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000400512",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791193024485",
+  "field": "authors",
+  "value": "이하진 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000400512",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791193024485",
+  "field": "contents",
+  "value": "이하진의 경장편으로, 우주와의 첫 접촉 이후 생긴 거대한 공백이 지구에 대파멸을 일으킨 근미래 2044년을 배경으로 한 SF 로맨스다. 천체물리학자 백영이 공백 너머로 사라진 옛 동료 양서아에게 부치지 못할 편지를 쓰며 그녀를 되찾을 방법을 찾아 나선다. 안전가옥 쇼-트 시리즈의 한 권이다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791193024485",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788937473296",
+  "field": "title",
+  "value": "더 셜리 클럽",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000833197",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788937473296",
+  "field": "authors",
+  "value": "박서련 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000833197",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788937473296",
+  "field": "contents",
+  "value": "박서련의 장편소설로, 워킹홀리데이로 오스트레일리아 멜버른에 간 스무 살 한국인 설희(셜리)가 같은 이름 '셜리'를 가진 할머니들의 모임에 임시 명예회원으로 들어가며 겪는 일을 그린다. 축제에서 만난 S와의 인연, 울루루까지 이어지는 여정을 따라가는 밝은 분위기의 성장 이야기다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9788937473296",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791171713721",
+  "field": "title",
+  "value": "나의 작은 무법자",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000851822",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791171713721",
+  "field": "authors",
+  "value": "크리스 휘타커 지음;김해온 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000851822",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791171713721",
+  "field": "contents",
+  "value": "크리스 휘타커의 범죄소설로, 한적한 해안 도시 케이프 헤이븐에 한 소녀를 죽인 죄로 30년을 복역한 남자가 돌아오면서 시작된다. 스스로 무법자라 부르며 어린 남동생을 지키는 열세 살 더치스와, 출소자의 옛 친구인 마을 경찰서장이 새로 벌어진 사건에 휘말리는 스릴러다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791171713721",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791196554866",
+  "field": "title",
+  "value": "패배의 신호",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000840766",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791196554866",
+  "field": "authors",
+  "value": "프랑수아즈 사강 지음;장소미 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000840766",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791196554866",
+  "field": "contents",
+  "value": "프랑수아즈 사강이 서른 살 무렵 발표한 장편소설(원제 La Chamade)이다. 스무 살 연상의 부유한 샤를과 함께 편안하고 자유로운 삶을 누리던 서른 살 루실이 동갑내기 편집자 앙투안과 사랑에 빠지면서, 안락함과 사랑 사이에서 흔들리는 마음을 그린 연애소설이다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791196554866",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791167375629",
+  "field": "title",
+  "value": "치유의 빛",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000402771",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791167375629",
+  "field": "authors",
+  "value": "강화길 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000402771",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791167375629",
+  "field": "contents",
+  "value": "강화길의 장편 서스펜스로, 열다섯 살에 살이 찌며 처음 세상에 존재감을 얻었다가 학교 수영장 사건 뒤 다시 어긋난 박지수가 주인공이다. 몸에서 벗어나려 마르고 통제된 여성이 된 그녀는 원인 모를 통증의 뿌리를 찾아 가장 오래된 기억이 남은 장소로 돌아간다. 쇠락한 소도시와 만병통치약을 파는 교회 등이 무대다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791167375629",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791168340947",
+  "field": "title",
+  "value": "저주토끼",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000844719",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791168340947",
+  "field": "authors",
+  "value": "정보라 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000844719",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791168340947",
+  "field": "contents",
+  "value": "정보라의 소설집으로, 저주 용품을 만드는 집안의 이야기인 표제작을 비롯해 변기에서 솟아오른 머리, 덫에 걸린 여우의 거래 등을 다룬 단편 10편이 실렸다. 민담과 동화, 전설의 형식을 빌려 복수와 그 대가를 그로테스크하게 그린 환상·호러 단편집이다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791168340947",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791158886356",
+  "field": "title",
+  "value": "얼음나무 숲",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000225749",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791158886356",
+  "field": "authors",
+  "value": "하지은 지음",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000225749",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791158886356",
+  "field": "contents",
+  "value": "하지은의 장편소설로, 음악을 귀하게 여기는 도시 에단의 얼음나무 숲에서 벌어진 끔찍한 살인 사건을 다룬다. 마에스트로 칭호를 세 번 연속 지킨 바이올리니스트 바옐과, 그의 음악의 유일한 청중이 되려는 피아니스트 고요 드 모르페를 중심으로 클래식 음악과 수수께끼를 엮은 미스터리 판타지다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791158886356",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788937473104",
+  "field": "title",
+  "value": "자기 개발의 정석 : 임성순 장편소설",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000084584",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788937473104",
+  "field": "authors",
+  "value": "임성순 [지음]",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000084584",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788937473104",
+  "field": "contents",
+  "value": "임성순의 경장편으로, 아내와 아이를 캐나다에 보내고 혼자 사는 대기업 영업부장 '이 부장'이 주인공이다. 만성 전립선염 치료 중 뜻밖의 쾌감을 처음 경험한 마흔여섯 살의 그가 쾌락을 좇는 기묘한 '자기 개발'에 나서는 과정을 통해 자기계발 문화를 풍자하는 블랙코미디다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9788937473104",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791169083812",
+  "field": "title",
+  "value": "분실물이 돌아왔습니다 : 김혜정 장편소설",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000848528",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791169083812",
+  "field": "authors",
+  "value": "김혜정 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000848528",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791169083812",
+  "field": "contents",
+  "value": "김혜정이 어른 독자를 위해 쓴 첫 장편소설로, 입시 학원에서 일하는 스물일곱 살 혜원이 잃어버린 물건을 찾아가라는 연락을 받으며 시작된다. 어린 시절의 필통을 되찾은 순간 초등학생 시절로 돌아가게 되고, 이후 또 다른 분실물을 찾아 과거를 오가는 시간 여행 판타지다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791169083812",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788973814725",
+  "field": "title",
+  "value": "멋진 신세계",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000079566",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788973814725",
+  "field": "authors",
+  "value": "올더스 헉슬리 지음 ;안정효 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000079566",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788973814725",
+  "field": "contents",
+  "value": "올더스 헉슬리의 장편소설로, 인간을 계급별로 만들어 내고 조건반사 교육과 약물 소마로 행복을 유지하는 미래 사회를 그린다. 보호구역에서 자란 '야만인' 존이 이 세계로 들어와 인공적인 행복에 환멸을 느끼며 통제관 무스타파 몬드와 맞서는 과정을 담은 디스토피아 SF 고전이다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9788973814725",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791198173898",
+  "field": "title",
+  "value": "비가 오면 열리는 상점",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000104405",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791198173898",
+  "field": "authors",
+  "value": "유영광 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000104405",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791198173898",
+  "field": "contents",
+  "value": "유영광의 장편소설로, 비 오는 날에만 문을 여는 신비한 상점에서 자신의 불행을 원하는 행복과 바꿀 수 있다는 설정이다. 행복을 찾는 고등학생 세린이 레인보우 타운의 폐가를 거쳐 안내묘 잇샤와 도깨비들이 꾸려 가는 상점을 누비는 힐링 판타지다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791198173898",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791130698205",
+  "field": "title",
+  "value": "고통에 관하여",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000846766",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791130698205",
+  "field": "authors",
+  "value": "정보라 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000846766",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791130698205",
+  "field": "contents",
+  "value": "정보라의 장편소설로, 중독과 부작용이 없는 진통제 'NSTRA-14'가 나온 뒤 고통이 신체 통증 정도로 여겨지게 된 세계를 배경으로 한다. 이 진통제로 큰돈을 번 제약회사가 고통의 의미에 매달리는 신흥종교 교단의 테러를 겪고, 12년 뒤 그 테러와 이어진 살인사건이 벌어진다. 형사, 테러범, 제약회사 상속인, 교단 신도의 시점을 오가는 SF 스릴러다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791130698205",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791193024652",
+  "field": "title",
+  "value": "로맨스 도파민",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#CEM000297441",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791193024652",
+  "field": "authors",
+  "value": "최영원 [외]지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#CEM000297441",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791193024652",
+  "field": "contents",
+  "value": "2023 안전가옥 스토리 공모 '로맨스 도파민' 수상작 다섯 편을 묶은 로맨스 앤솔로지로, 최영원·조수연·오조·김이숨·우재윤이 썼다. 악인만 먹는 식인귀와 맛 칼럼니스트의 소개팅, 좀비 떼가 나타난 템플스테이, 전 연인이 출연한 연애 프로그램, 목소리로 상대를 찾아 주는 데이팅 기기, 한강에서 구한 파란 외계인 이야기 등 기묘한 설정의 로맨스 코미디가 실렸다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791193024652",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791193078068",
+  "field": "title",
+  "value": "라스트 젤리 샷",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000846711",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791193078068",
+  "field": "authors",
+  "value": "청예 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000846711",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791193078068",
+  "field": "contents",
+  "value": "청예의 SF 장편소설로, 인간을 닮은 로봇 '인봇'이 일상에 들어온 사회를 배경으로 한다. 연구자 갈라테아가 만든 인봇 삼 남매 데우스, 엑스, 마키나는 사회화 훈련을 위해 각기 다른 가정에 보내지지만 맡은 임무에 실패하고 인간에게 해를 입혀 윤리심판에 회부된다. 예술과 신앙, 가족을 축으로 인간이란 무엇인지 묻는 법정 블랙코미디다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791193078068",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791170610182",
+  "field": "title",
+  "value": "이상한 그림",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000846066",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791170610182",
+  "field": "authors",
+  "value": "우케쓰 지음;김은모 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000846066",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791170610182",
+  "field": "contents",
+  "value": "우케쓰의 장편 미스터리로, 아내가 출산 도중 세상을 떠난 뒤 남편이 아내가 남긴 그림들에 숨은 진실을 깨닫고 갑자기 멈춘 블로그에서 이야기가 시작된다. 오컬트 동아리원 구리하라와 사사키가 이 블로그를 발견하고 그림 속 비밀을 쫓는다. 그림을 단서로 한 네 개의 장이 각각 미스터리로 읽히다가 하나의 사건으로 모이는 구성이다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791170610182",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788937464584",
+  "field": "title",
+  "value": "버진 수어사이드",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000402409",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788937464584",
+  "field": "authors",
+  "value": "제프리 유제니디스 지음;이화연 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000402409",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788937464584",
+  "field": "contents",
+  "value": "제프리 유제니디스의 장편소설로, 1970년대 미국 디트로이트의 한 동네에서 엄격한 어머니 밑에 자란 리즈번 가 다섯 자매가 서실리아를 시작으로 잇따라 스스로 목숨을 끊은 일을 다룬다. 자매에게 마음을 두었던 동네 소년들이 어른이 되어 소문과 증언을 모아 그 이유를 되짚는 '우리'의 시점으로 서술되는 성장소설이다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9788937464584",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788936438739",
+  "field": "title",
+  "value": "마법소녀 은퇴합니다",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000840083",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788936438739",
+  "field": "authors",
+  "value": "박서련 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000840083",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788936438739",
+  "field": "contents",
+  "value": "박서련의 판타지 소설로, 기후 재난이 가속되며 멸망을 앞둔 지구에서 마법소녀들이 협동조합을 꾸려 재난 대응 등에 나서는 세계를 그린다. 신용카드 빚에 몰려 죽으려던 '나'는 예언의 마법소녀 아로아에게서 시간의 마법소녀가 될 운명이라는 말을 듣지만 좀처럼 각성하지 못하고, 그사이 자신이 시간의 마법소녀라는 이미래가 인류 멸망을 선언한다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9788936438739",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791130693927",
+  "field": "title",
+  "value": "작은 땅의 야수들: 김주혜 장편소설",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000103292",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791130693927",
+  "field": "authors",
+  "value": "김주혜 지음 ; 박소현 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000103292",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791130693927",
+  "field": "contents",
+  "value": "김주혜의 장편소설로, 1917년 겨울 평안도 산속에서 사냥꾼이 호랑이에게 습격당한 일본인 장교를 구한 일을 계기로 여러 인물의 삶이 얽힌다. 기방에 팔려 기생이 된 옥희, 경성 거리에서 자라 공산주의 활동에 뛰어드는 정호, 인력거를 끄는 고학생 한철 등이 일제강점기부터 1960년대까지 반세기를 살아가는 역사 대하소설이다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791130693927",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791191193237",
+  "field": "title",
+  "value": "아홉수 가위",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000838250",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791191193237",
+  "field": "authors",
+  "value": "범유진 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000838250",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791191193237",
+  "field": "contents",
+  "value": "범유진의 단편 네 편을 묶은 소설집으로, 가정과 학교, 직장에서 부당한 대우를 견디던 10~20대 청년들이 감정이 한계에 이를 때 숨은 힘이나 기이한 존재와 마주한다. 지하철 1호선의 '빌런' 할머니에게 씨앗을 받은 직장인, 날개를 숨긴 쌍둥이 자매, 할머니의 외딴집에서 귀신과 지내게 된 스물아홉 살 청년 등이 나오며 블랙코미디, 판타지, 스릴러가 섞여 있다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791191193237",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788937473289",
+  "field": "title",
+  "value": "내가 말하고 있잖아",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000832608",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788937473289",
+  "field": "authors",
+  "value": "정용준 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000832608",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788937473289",
+  "field": "contents",
+  "value": "정용준의 장편소설로, 1999년 세기말 서울을 배경으로 말을 심하게 더듬는 열네 살 소년이 화자다. 학교에서 외톨이이고 어머니와 그 옛 애인 사이에서 상처받던 소년은 마지못해 언어 교정원에 다니며 여러 사람을 만나고, 낙서와 일기를 거쳐 자신만의 언어를 찾아간다. 말하기와 소통의 어려움을 다룬 성장소설이다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9788937473289",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788952775184",
+  "field": "title",
+  "value": "앨리스 죽이기",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000091646",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788952775184",
+  "field": "authors",
+  "value": "고바야시 야스미 지음;김은모 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000091646",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788952775184",
+  "field": "contents",
+  "value": "고바야시 야스미의 장편 미스터리로, 『이상한 나라의 앨리스』의 세계와 현실이 꿈으로 이어진 설정이다. 대학원생 아리는 꿈속에서 앨리스가 되는데, 이상한 나라에서 험프티 덤프티가 추락사하자 용의자로 몰리고 현실에서도 대학 연구원이 옥상에서 떨어져 숨진다. 같은 꿈을 꾸는 동기 이모리와 함께 두 세계를 오가며 진범을 쫓는 본격 미스터리다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9788952775184",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788954680004",
+  "field": "title",
+  "value": "이토록 평범한 미래",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000904998",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788954680004",
+  "field": "authors",
+  "value": "김연수 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000904998",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788954680004",
+  "field": "contents",
+  "value": "김연수의 소설집으로, 표제작과 「난주의 바다 앞에서」, 「진주의 결말」 등 단편 여덟 편이 실렸다. 1999년 여름의 한국, 추자도, 몽골 고비사막, 1949년 북한 등 여러 시공간을 무대로, 상실과 재난 이후를 사는 인물들이 서로에게 이야기를 들려주고 누군가를 기억하며 시간과 미래를 새롭게 상상하는 모습을 그린다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9788954680004",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791192738529",
+  "field": "title",
+  "value": "지뢰 글리코",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000402766",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791192738529",
+  "field": "authors",
+  "value": "아오사키 유고 지음;김은모 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000402766",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791192738529",
+  "field": "contents",
+  "value": "아오사키 유고의 미스터리로, 도립 호지로 고등학교 1학년 이모리야 마토가 학교 축제 자리를 건 게임을 계기로 학생회와 얽히며 잇달아 승부를 벌이는 이야기다. 가위바위보로 계단 오르기, 무궁화 꽃이 피었습니다 같은 익숙한 놀이에 변형 규칙을 더한 게임마다 규칙의 허점을 찾고 상대의 수를 읽는 두뇌 대결이 펼쳐지며, 게임별 에피소드가 이어지는 연작 형식이다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791192738529",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791168127104",
+  "field": "title",
+  "value": "나의 미치광이 이웃",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000853416",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791168127104",
+  "field": "authors",
+  "value": "이소호 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000853416",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791168127104",
+  "field": "contents",
+  "value": "이소호의 단편소설로, 한 권에 한 편만 담는 위즈덤하우스 '위픽' 시리즈의 한 권이다. 기후변화와 식량 위기 속에 2073년 '문화 폭동'으로 예술 작품이 모두 사라진 근미래, 소실된 명화를 복구하는 미디어 아티스트 유리가 첫 해외 전시를 위해 베를린을 찾으며 예술대학 시절 룸메이트였던 무국적 난민 미아를 떠올리고 그 시절을 고백하는 이야기다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791168127104",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788956057842",
+  "field": "title",
+  "value": "당신 인생의 이야기",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000821342",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788956057842",
+  "field": "authors",
+  "value": "테드 창 지음;김상훈 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000821342",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788956057842",
+  "field": "contents",
+  "value": "테드 창의 첫 SF 소설집으로, 「바빌론의 탑」, 「지옥은 신의 부재」, 「네 인생의 이야기」, 「이해」, 「영으로 나누면」, 「일흔두 글자」 등 단편 여덟 편이 실렸다. 이 가운데 「네 인생의 이야기」는 드니 빌뇌브 감독의 영화 「컨택트」의 원작이다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9788956057842",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791164050277",
+  "field": "title",
+  "value": "숨 : 테드 창 소설",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000829889",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791164050277",
+  "field": "authors",
+  "value": "테드 창 지음;김상훈 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000829889",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791164050277",
+  "field": "contents",
+  "value": "테드 창의 두 번째 소설집으로, 『당신 인생의 이야기』 이후 쓴 표제작 「숨」과 「상인과 연금술사의 문」, 「소프트웨어 객체의 생애 주기」, 「옴팔로스」 등 아홉 편을 담았다. 시간여행, 인공지능, 외계지성, 평행우주, 자유의지, 기억 같은 소재로 새로운 기술이 인간과 사회를 어떻게 바꾸는지 묻는 SF 단편들이다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791164050277",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791168418455",
+  "field": "title",
+  "value": "포스 윙",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000849881",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791168418455",
+  "field": "authors",
+  "value": "레베카 야로스 지음;이수현 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000849881",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791168418455",
+  "field": "contents",
+  "value": "레베카 야로스의 판타지 장편소설로, 400년째 전쟁 중인 나바르 왕국의 군사학교 바스지아스를 무대로 한 시리즈 첫 권이다. 기록관 서기가 되려던 바이올렛 소른게일은 사령관인 어머니의 명령으로 드래곤 라이더 과정에 들어가, 작은 체구와 부족한 전투 경험을 기억력과 지략으로 메우며 목숨을 건 훈련과 경쟁을 견딘다. 로맨스가 결합된 로맨타지다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791168418455",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791171714636",
+  "field": "title",
+  "value": "연고자들",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000403284",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791171714636",
+  "field": "authors",
+  "value": "백온유 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000403284",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9791171714636",
+  "field": "contents",
+  "value": "백온유의 단편소설로, 위즈덤하우스 '위픽' 시리즈의 한 권이다. 보육원에서 함께 자라 성인이 된 윤아와 태화 가운데 태화가 숨져 무연고 시신으로 분류되는데, 죽은 태화가 2주 동안 밤마다 윤아의 집을 찾아오고 윤아는 그에게 밥상을 차려 주며 이야기를 듣는다. 어긋났던 두 사람의 관계를 다시 이어 가는 이야기다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9791171714636",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788937473074",
+  "field": "title",
+  "value": "한국이 싫어서",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000080618",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788937473074",
+  "field": "authors",
+  "value": "장강명 지음.",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000080618",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "isbn": "9788937473074",
+  "field": "contents",
+  "value": "장강명의 장편소설로, 종합금융회사에 다니던 20대 후반 여성 계나가 한국에서의 삶에 지쳐 사표를 내고 호주로 떠나는 이야기다. 계나는 호주에서 아르바이트와 어학원, 회계학 공부를 이어 가고, 한국에 잠시 돌아와 옛 남자친구 지명과 지내기도 한다. 계나가 들려주는 1인칭 수다체로 행복을 찾는 개인의 선택을 그린다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/adult-fiction-20261221/summaries.json#9788937473074",
+  "checked_on": "2026-12-21"
+ }
+]
