@@ -25,7 +25,8 @@ class Yes24BookServiceTest {
     static final String ISBN = "9788954697941";
     static final String FOUND = """
             {"success":true,"errorCode":null,"data":{"items":[{"isbn13":"9788954697941","pages":336,"starScore":9.1,
-            "link":"https://www.yes24.com/product/goods/1","contentDetail":{
+            "link":"https://www.yes24.com/product/goods/1","cover":"https://image.yes24.com/goods/1/L",
+            "sideCover":"https://image.yes24.com/goods/1/SIDE/L","backCover":"https://image.yes24.com/goods/1/BACK/L","contentDetail":{
             "bookIntroduction":"<b>소개</b>입니다.<br/>둘째 줄 &amp; 끝","tableOfContents":"1장 <어린 왕자>\\r\\n2장 "}}]}}""";
 
     final AtomicInteger calls = new AtomicInteger();
@@ -74,6 +75,7 @@ class Yes24BookServiceTest {
         assertEquals(9.1, first.starScore());
         assertEquals("소개입니다.\n둘째 줄 & 끝", first.introduction());
         assertEquals("1장 <어린 왕자>\n2장", first.tableOfContents());
+        assertEquals("https://image.yes24.com/goods/1/SIDE/L", first.covers().side());
         assertEquals(first, second);
         assertEquals(1, calls.get());
         assertEquals("test-key", sentKey);
@@ -125,6 +127,24 @@ class Yes24BookServiceTest {
         redis.store.clear();
         body = FOUND.replace("https://www.yes24.com/", "https://example.org/");
         assertTrue(service("test-key").find(ISBN).block().isEmpty());
+    }
+
+    @Test
+    void imagesFromAnotherHostAreDroppedButTheBookStays() {
+        body = FOUND.replace("https://image.yes24.com/goods/1/SIDE", "https://example.org/SIDE");
+
+        assertNull(service("test-key").find(ISBN).block().orElseThrow().covers());
+    }
+
+    @Test
+    void aBookCachedBeforeCoversWereAddedStillLoads() {
+        template.opsForValue().set("yes24:book:" + ISBN,
+                "{\"pages\":336,\"starScore\":9.1,\"link\":\"https://www.yes24.com/product/goods/1\"}", Duration.ofHours(1));
+
+        var book = service("test-key").find(ISBN).block().orElseThrow();
+        assertEquals(336, book.pages());
+        assertNull(book.covers());
+        assertEquals(0, calls.get());
     }
 
     @Test

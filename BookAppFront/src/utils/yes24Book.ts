@@ -1,9 +1,13 @@
+import type { BookCovers } from './bookShape';
+
 export interface Yes24Book {
   pages: number | null;
   starScore: number | null;
   introduction: string | null;
   tableOfContents: string | null;
   link: string;
+  /** 배포 전에 저장된 캐시에는 없다. */
+  covers?: BookCovers | null;
 }
 
 const cutOff = /(\.{3}|…)$/;
