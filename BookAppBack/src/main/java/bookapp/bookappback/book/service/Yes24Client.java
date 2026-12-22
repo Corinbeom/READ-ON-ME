@@ -23,6 +23,7 @@ public class Yes24Client {
     }
 
     private static final String PRODUCT_URL = "https://www.yes24.com/";
+    private static final String IMAGE_URL = "https://image.yes24.com/";
 
     private final String apiKey;
     private final Duration timeout;
@@ -75,9 +76,17 @@ public class Yes24Client {
             int pages = item.path("pages").asInt();
             double starScore = item.path("starScore").asDouble();
             return new Yes24BookInfo(pages > 0 ? pages : null, starScore > 0 ? starScore : null,
-                    plainText(content.path("bookIntroduction")), plainText(content.path("tableOfContents")), link);
+                    plainText(content.path("bookIntroduction")), plainText(content.path("tableOfContents")), link, covers(item));
         }
         return null;
+    }
+
+    private static Yes24BookInfo.Covers covers(JsonNode item) {
+        String front = item.path("cover").asText("");
+        String side = item.path("sideCover").asText("");
+        String back = item.path("backCover").asText("");
+        return front.startsWith(IMAGE_URL) && side.startsWith(IMAGE_URL) && back.startsWith(IMAGE_URL)
+                ? new Yes24BookInfo.Covers(front, side, back) : null;
     }
 
     /** 소개와 목차에는 HTML 태그가 섞여 온다. "<어린 왕자>" 같은 제목은 태그가 아니므로 남긴다. */

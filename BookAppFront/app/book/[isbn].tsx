@@ -13,6 +13,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useHeaderHeight } from '@react-navigation/elements';
 import { Spacing } from '@/src/styles/designTokens';
 import BookCover from '@/components/BookCover';
+import SpinningBook from '@/components/SpinningBook';
 import { getIsbn13 } from '@/src/utils/bookUtils';
 import { serifAccentFontStyle } from '@/src/utils/serifAccent';
 
@@ -270,7 +271,9 @@ export default function BookDetailScreen() {
     <>
       {/* ── Cover ── */}
       <View style={styles.coverSection}>
-        <BookCover uri={book?.thumbnail} lookupIsbn={bookIsbn} style={styles.cover} />
+        <SpinningBook covers={yes24?.covers} title={book?.title ?? ''} height={styles.cover.height}>
+          <BookCover uri={book?.thumbnail} lookupIsbn={bookIsbn} style={styles.cover} />
+        </SpinningBook>
       </View>
 
       {/* ── Title / Meta ── */}

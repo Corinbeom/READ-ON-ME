@@ -42,7 +42,7 @@ class Yes24BookControllerTest {
     @Test
     void visitorsGetTheBookInfo() throws Exception {
         when(yes24Books.find("9788954697941")).thenReturn(Mono.just(Optional.of(
-                new Yes24BookInfo(336, 9.1, "소개", "목차", "https://www.yes24.com/product/goods/1"))));
+                new Yes24BookInfo(336, 9.1, "소개", "목차", "https://www.yes24.com/product/goods/1", null))));
 
         var pending = mvc.perform(get(PATH)).andExpect(request().asyncStarted()).andReturn();
         mvc.perform(asyncDispatch(pending)).andExpect(status().isOk())
