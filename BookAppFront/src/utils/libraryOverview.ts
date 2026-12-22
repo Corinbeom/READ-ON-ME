@@ -5,6 +5,8 @@ export interface UserLibrary {
   readingBooks: BookDto[];
   toReadBooks: BookDto[];
   completedBooks: BookDto[];
+  /** 책 id별로 읽은 쪽. 적지 않은 책은 없다. */
+  currentPages?: Record<number, number>;
 }
 
 export interface ReadingKeyword {

@@ -14,8 +14,8 @@ function deferred() {
   return { promise, resolve, reject };
 }
 function setup() {
-  const calls = { load: 0, save: [], remove: [] };
-  const handlers = { load: async () => emptyLibrary(), save: async () => ({ data: {} }), remove: async () => undefined };
+  const calls = { load: 0, save: [], remove: [], page: [] };
+  const handlers = { load: async () => emptyLibrary(), save: async () => ({ data: {} }), remove: async () => undefined, page: async (page) => ({ data: { data: page || null } }) };
   const api = { getUserLibrary: (options) => {
     assert.equal(options.handleErrorLocally, true);
     calls.load++;
@@ -24,6 +24,10 @@ function setup() {
     assert.equal(options.handleErrorLocally, true);
     calls.save.push({ bookId, status });
     return handlers.save();
+  }, updateReadingPage: (bookId, page, options) => {
+    assert.equal(options.handleErrorLocally, true);
+    calls.page.push({ bookId, page });
+    return handlers.page(page);
   }, removeLibraryBook: (bookId, options) => {
     assert.equal(options.handleErrorLocally, true);
     calls.remove.push(bookId);
@@ -237,4 +241,33 @@ test('an ISBN save that times out is confirmed from the library before it is rep
   await assert.rejects(qa.save({ isbn: '9788936434267', status: 'READING' }), { message: /timeout/ });
   qa.handlers.load = async () => ({ data: {} });
   await assert.rejects(qa.save({ isbn: '9788936434267', status: 'TO_READ' }), { message: /timeout/ });
+});
+
+test('a saved page updates the entry, and a failed save keeps the last confirmed page', async () => {
+  const qa = setup();
+  qa.handlers.load = async () => ({ data: { ...emptyLibrary().data, readingBooks: [{ id: 12 }], currentPages: { 12: 40 } } });
+  await qa.store.dispatch(qa.fetchLibraryStatus(target));
+  assert.equal(qa.entry().currentPage, 40);
+  await qa.store.dispatch(qa.saveReadingPage({ ...target, page: 120 }));
+  assert.equal(qa.entry().currentPage, 120);
+  assert.equal(qa.store.getState().libraryStatus.revision, 1);
+  qa.handlers.page = async () => { throw new Error('offline'); };
+  await qa.store.dispatch(qa.saveReadingPage({ ...target, page: 130 }));
+  assert.equal(qa.entry().currentPage, 120);
+  assert.equal(qa.entry().error, null);
+});
+
+test('a page is sent only for a book being read, and a late reply after logout is dropped', async () => {
+  const qa = setup();
+  qa.store.dispatch(qa.rememberShelfStatus({ ...target, status: 'TO_READ' }));
+  await qa.store.dispatch(qa.saveReadingPage({ ...target, page: 10 }));
+  assert.equal(qa.calls.page.length, 0);
+  await qa.store.dispatch(qa.saveLibraryStatus({ ...target, status: 'READING' }));
+  const pending = deferred();
+  qa.handlers.page = () => pending.promise;
+  const save = qa.store.dispatch(qa.saveReadingPage({ ...target, page: 10 }));
+  qa.store.dispatch({ type: 'auth/logout' });
+  pending.resolve({ data: { data: 10 } });
+  await save;
+  assert.equal(qa.entry(), undefined);
 });

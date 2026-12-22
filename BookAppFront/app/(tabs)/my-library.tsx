@@ -95,6 +95,7 @@ export default function MyLibraryScreen() {
   const renderBookItem = ({ item }: { item: BookDto }) => (
     <View style={styles.bookItemContainer}>
       <LibraryBookCard book={item} onPress={() => setList(null)}
+        currentPage={list?.status === ReadingStatus.READING ? userLibrary.currentPages?.[item.id] : undefined}
         availability={list?.status === ReadingStatus.TO_READ ? availability[getIsbn13(item)] : undefined}
         onManage={list?.status ? () => manage(item, list.status!) : undefined} />
     </View>
@@ -156,6 +157,7 @@ export default function MyLibraryScreen() {
           onShowAll={() => openBookListModal(item.title, item.status)} onManage={book => manage(book, item.status)}
           onImport={item.status === ReadingStatus.TO_READ ? openLibraryImport : undefined}
           availability={item.status === ReadingStatus.TO_READ ? availability : undefined}
+          currentPages={item.status === ReadingStatus.READING ? userLibrary.currentPages : undefined}
           note={item.status === ReadingStatus.TO_READ ? toReadNote : undefined}
           onNote={item.status === ReadingStatus.TO_READ && !user?.library_code ? () => router.push('/settings/library') : undefined} />
       )) : <LibraryDiscovery />}

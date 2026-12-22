@@ -3,6 +3,7 @@ package bookapp.bookappback.userbookstatus.controller;
 import bookapp.bookappback.common.dto.ApiResponse;
 import bookapp.bookappback.security.UserDetailsImpl;
 import bookapp.bookappback.userbookstatus.dto.LibraryImportDtos;
+import bookapp.bookappback.userbookstatus.dto.ReadingProgressRequest;
 import bookapp.bookappback.userbookstatus.service.LibraryImportService;
 import jakarta.validation.Valid;
 import reactor.core.publisher.Mono;
@@ -60,6 +61,15 @@ public class UserBookStatusController {
             @RequestParam ReadingStatus status) {
         UserBookStatus updatedStatus = userBookStatusService.updateStatus(userDetails.getUser().getId(), bookId, status);
         return ResponseEntity.ok(updatedStatus);
+    }
+
+    @PutMapping("/{bookId}/progress")
+    public ResponseEntity<ApiResponse<Integer>> updateProgress(
+            @AuthenticationPrincipal UserDetailsImpl userDetails,
+            @PathVariable Long bookId,
+            @RequestBody @Valid ReadingProgressRequest request) {
+        Integer page = userBookStatusService.updateCurrentPage(userDetails.getUser().getId(), bookId, request.currentPage());
+        return ResponseEntity.ok(new ApiResponse<>(true, "읽은 쪽을 저장했습니다.", page));
     }
 
     @DeleteMapping("/{bookId}")

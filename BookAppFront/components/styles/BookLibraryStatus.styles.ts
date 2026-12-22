@@ -18,6 +18,13 @@ export const getBookLibraryStatusStyles = (scheme: 'light' | 'dark') => {
     error: { color: c.danger },
     guestHint: { ...Typography.caption, color: c.inkSoft, marginTop: Spacing.xs },
     lastConfirmed: { ...Typography.caption, color: c.inkSoft, marginTop: Spacing.xs },
+    progress: { marginTop: Spacing.sm, gap: Spacing.xs },
+    progressText: { ...Typography.label, color: c.text },
+    progressTrack: { height: 6, borderRadius: 3, backgroundColor: c.line, overflow: 'hidden' },
+    progressFill: { height: '100%', backgroundColor: c.text },
+    progressForm: { flexDirection: 'row', gap: Spacing.xs, marginTop: Spacing.xxs },
+    progressInput: { flex: 1 },
+    progressDone: { flexDirection: 'row', alignItems: 'center', gap: Spacing.xs },
     recovery: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.xs, marginTop: Spacing.sm },
   });
 };
