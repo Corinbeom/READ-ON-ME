@@ -432,6 +432,9 @@ export const bookApi = {
   updateBookStatusByIsbn: (isbn: string, status: ReadingStatus, options?: LocalRequestOptions) =>
     api.post<number>(`/api/library/isbn/${isbn}`, null, { params: { status }, ...options }),
 
+  updateReadingPage: (bookId: number, currentPage: number, options?: LocalRequestOptions) =>
+    api.put<{ data: number | null }>(`/api/library/${bookId}/progress`, { currentPage }, options),
+
   removeLibraryBook: (bookId: number, options?: LocalRequestOptions) => api.delete(`/api/library/${bookId}`, options),
 
   getUserLibrary: (options?: LocalRequestOptions) => api.get('/api/library', options),

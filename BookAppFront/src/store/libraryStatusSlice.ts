@@ -12,6 +12,7 @@ export const readingStatusLabels: Record<ReadingStatus, string> = {
 export type LibraryStatusTarget = { userId: number; bookId: number };
 export type LibraryStatusEntry = {
   status: ReadingStatus | null;
+  currentPage: number | null;
   loaded: boolean;
   loading: boolean;
   saving: boolean;
@@ -21,7 +22,7 @@ export type LibraryStatusEntry = {
   requestId?: string;
 };
 export const emptyLibraryStatus: LibraryStatusEntry = {
-  status: null, loaded: false, loading: false, saving: false, saved: false, requestedStatus: null, error: null,
+  status: null, currentPage: null, loaded: false, loading: false, saving: false, saved: false, requestedStatus: null, error: null,
 };
 type LibraryStatusState = { entries: Record<string, LibraryStatusEntry>; revision: number };
 type StateView = {
@@ -33,16 +34,16 @@ export const libraryStatusKey = ({ userId, bookId }: LibraryStatusTarget) => `${
 const isCurrentUser = (state: StateView, target: LibraryStatusTarget) =>
   state.auth.isAuthenticated && state.auth.user?.id === target.userId;
 
-export const fetchLibraryStatus = createAsyncThunk<ReadingStatus | null, LibraryStatusTarget, { state: StateView }>(
+export const fetchLibraryStatus = createAsyncThunk<Pick<LibraryStatusEntry, 'status' | 'currentPage'>, LibraryStatusTarget, { state: StateView }>(
   'libraryStatus/fetch',
   async ({ bookId }) => {
     const { data } = await bookApi.getUserLibrary({ handleErrorLocally: true });
     if (![data?.toReadBooks, data?.readingBooks, data?.completedBooks].every(Array.isArray)) throw new Error('Invalid library response');
     const library = data as UserLibrary;
-    if (library.toReadBooks.some((book) => book.id === bookId)) return ReadingStatus.TO_READ;
-    if (library.readingBooks.some((book) => book.id === bookId)) return ReadingStatus.READING;
-    if (library.completedBooks.some((book) => book.id === bookId)) return ReadingStatus.COMPLETED;
-    return null;
+    const has = (books: { id: number }[]) => books.some((book) => book.id === bookId);
+    const status = has(library.toReadBooks) ? ReadingStatus.TO_READ : has(library.readingBooks) ? ReadingStatus.READING
+      : has(library.completedBooks) ? ReadingStatus.COMPLETED : null;
+    return { status, currentPage: library.currentPages?.[bookId] ?? null };
   },
   { condition: (target, { getState }) => {
     const state = getState();
@@ -62,6 +63,16 @@ export const saveLibraryStatus = createAsyncThunk<ReadingStatus, LibraryStatusTa
     const entry = state.libraryStatus.entries[libraryStatusKey(target)];
     return isCurrentUser(state, target) && !!entry?.loaded && !entry.loading && !entry.saving && entry.error !== 'load' && entry.error !== 'remove'
       && (entry.error === 'save' ? target.status === entry.requestedStatus : target.status !== entry.status);
+  } }
+);
+
+export const saveReadingPage = createAsyncThunk<number | null, LibraryStatusTarget & { page: number }, { state: StateView }>(
+  'libraryStatus/savePage',
+  async ({ bookId, page }) => (await bookApi.updateReadingPage(bookId, page, { handleErrorLocally: true })).data.data,
+  { condition: (target, { getState }) => {
+    const state = getState();
+    const entry = state.libraryStatus.entries[libraryStatusKey(target)];
+    return isCurrentUser(state, target) && entry?.status === ReadingStatus.READING && !entry.loading && !entry.saving;
   } }
 );
 
@@ -153,7 +164,7 @@ const libraryStatusSlice = createSlice({
     .addCase(fetchLibraryStatus.fulfilled, (state, action) => {
       const entry = state.entries[libraryStatusKey(action.meta.arg)];
       if (entry?.requestId !== action.meta.requestId) return;
-      Object.assign(entry, { status: action.payload, loaded: true, loading: false, requestedStatus: null, requestId: undefined });
+      Object.assign(entry, { ...action.payload, loaded: true, loading: false, requestedStatus: null, requestId: undefined });
     })
     .addCase(fetchLibraryStatus.rejected, (state, action) => {
       const entry = state.entries[libraryStatusKey(action.meta.arg)];
@@ -175,6 +186,12 @@ const libraryStatusSlice = createSlice({
       if (entry?.requestId !== action.meta.requestId) return;
       Object.assign(entry, { saving: false, error: 'save', requestId: undefined });
     })
+    .addCase(saveReadingPage.fulfilled, (state, action) => {
+      const entry = state.entries[libraryStatusKey(action.meta.arg)];
+      if (!entry) return;
+      entry.currentPage = action.payload;
+      state.revision++;
+    })
     .addCase(removeLibraryBook.pending, (state, action) => {
       const entry = state.entries[libraryStatusKey(action.meta.arg)];
       Object.assign(entry, { saving: true, saved: false, error: null, requestId: action.meta.requestId });
@@ -182,7 +199,7 @@ const libraryStatusSlice = createSlice({
     .addCase(removeLibraryBook.fulfilled, (state, action) => {
       const entry = state.entries[libraryStatusKey(action.meta.arg)];
       if (entry?.requestId !== action.meta.requestId) return;
-      Object.assign(entry, { status: null, saving: false, requestId: undefined });
+      Object.assign(entry, { status: null, currentPage: null, saving: false, requestId: undefined });
       state.revision++;
     })
     .addCase(commitLibraryImport.fulfilled, (state, action) => {

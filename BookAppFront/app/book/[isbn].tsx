@@ -284,7 +284,7 @@ export default function BookDetailScreen() {
         ) : null}
       </View>
 
-      {isAuthenticated && user && book ? (book.id ? <BookLibraryStatus bookId={book.id} userId={user.id} />
+      {isAuthenticated && user && book ? (book.id ? <BookLibraryStatus bookId={book.id} userId={user.id} totalPages={yes24?.pages ?? null} />
         : <NewBookLibraryStatus key={bookIsbn} isbn={bookIsbn} userId={user.id} onSaved={id => setBook(current =>
             current?.isbn13 === bookIsbn ? { ...current, id } : current)} />)
         : !isAuthenticated && bookIsbn ? <GuestBookLibraryStatus isbn={bookIsbn} /> : null}

@@ -4,6 +4,7 @@ import bookapp.bookappback.book.entity.Book;
 import bookapp.bookappback.book.service.BookService;
 import bookapp.bookappback.book.repository.BookRepository;
 import bookapp.bookappback.common.exception.BookExceptions;
+import bookapp.bookappback.common.exception.ReadingProgressExceptions;
 import bookapp.bookappback.common.exception.UserExceptions;
 import bookapp.bookappback.user.entity.User;
 import bookapp.bookappback.user.repository.UserRepository;
@@ -55,6 +56,15 @@ public class UserBookStatusService {
     }
 
     @Transactional
+    public Integer updateCurrentPage(Long userId, Long bookId, int page) {
+        UserBookStatus entry = userBookStatusRepository.findByUserIdAndBookId(userId, bookId)
+                .filter(found -> found.getStatus() == ReadingStatus.READING)
+                .orElseThrow(ReadingProgressExceptions.NotReadingException::new);
+        entry.setCurrentPage(page == 0 ? null : page);
+        return entry.getCurrentPage();
+    }
+
+    @Transactional
     public void removeBook(Long userId, Long bookId) {
         libraryWatchRepository.deleteByUserIdAndBookId(userId, bookId);
         userBookStatusRepository.removeLibraryEntry(userId, bookId);
@@ -81,7 +91,11 @@ public class UserBookStatusService {
                 .map(this::convertToDto) // Map Book to BookDto
                 .collect(Collectors.toList());
 
-        return new UserLibraryResponse(toReadBooks, readingBooks, completedBooks);
+        Map<Long, Integer> currentPages = userBookStatuses.stream()
+                .filter(ubs -> ubs.getCurrentPage() != null)
+                .collect(Collectors.toMap(ubs -> ubs.getBook().getId(), UserBookStatus::getCurrentPage));
+
+        return new UserLibraryResponse(toReadBooks, readingBooks, completedBooks, currentPages);
     }
 
     private BookDto convertToDto(Book stored) {

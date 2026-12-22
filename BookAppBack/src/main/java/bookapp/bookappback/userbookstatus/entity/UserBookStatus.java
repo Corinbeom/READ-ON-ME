@@ -32,6 +32,9 @@ public class UserBookStatus {
     @Column(nullable = false)
     private ReadingStatus status;
 
+    @Column(name = "current_page")
+    private Integer currentPage;
+
     @Column(name = "updated_at")
     private LocalDateTime updatedAt;
 

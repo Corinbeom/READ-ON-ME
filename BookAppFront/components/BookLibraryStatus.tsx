@@ -3,6 +3,7 @@ import { ActivityIndicator, Text, View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
 import { useDispatch, useSelector } from 'react-redux';
 import AppButton from '@/components/ui/AppButton';
+import ReadingProgressEditor from '@/components/ReadingProgressEditor';
 import { Colors } from '@/constants/Colors';
 import { useColorScheme } from '@/hooks/useColorScheme';
 import type { AppDispatch, RootState } from '@/src/store';
@@ -46,7 +47,7 @@ export function NewBookLibraryStatus({ isbn, userId, onSaved }: { isbn: string; 
       : saving ? '서재에 저장하고 있어요.' : emptyStatusMessage} />;
 }
 
-export default function BookLibraryStatus({ bookId, userId }: { bookId: number; userId: number }) {
+export default function BookLibraryStatus({ bookId, userId, totalPages }: { bookId: number; userId: number; totalPages: number | null }) {
   const dispatch = useDispatch<AppDispatch>();
   const scheme = useColorScheme() ?? 'light';
   const styles = getBookLibraryStatusStyles(scheme);
@@ -69,6 +70,10 @@ export default function BookLibraryStatus({ bookId, userId }: { bookId: number; 
   return (
     <LibraryStatusControl status={entry.status} busy={busy} error={!!entry.error}
       disableOptions={!!entry.error} message={message} onSave={save}>
+      {entry.status === ReadingStatus.READING && entry.loaded && !entry.error ? (
+        <ReadingProgressEditor key={`${userId}:${bookId}`} bookId={bookId} userId={userId} currentPage={entry.currentPage}
+          totalPages={totalPages} disabled={busy} onComplete={() => save(ReadingStatus.COMPLETED)} />
+      ) : null}
       {entry.error && entry.status ? <Text style={styles.lastConfirmed}>마지막으로 확인한 상태: {label}</Text> : null}
       {entry.error ? (
         <View style={styles.recovery}>
