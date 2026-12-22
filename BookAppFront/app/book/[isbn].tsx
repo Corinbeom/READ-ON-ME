@@ -1,4 +1,8 @@
 import BookSourceLink from '@/components/BookSourceLink';
+import BookTableOfContents from '@/components/BookTableOfContents';
+import { ExternalLink } from '@/components/ExternalLink';
+import { useYes24Book } from '@/hooks/useYes24Book';
+import { chooseDescription, yes24Facts } from '@/src/utils/yes24Book';
 import { readBookAttribution } from '@/src/utils/bookAttribution';
 import AppButton from '@/components/ui/AppButton';
 import BookLibraryStatus, { GuestBookLibraryStatus, NewBookLibraryStatus } from '@/components/BookLibraryStatus';
@@ -61,7 +65,6 @@ export default function BookDetailScreen() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [book, setBook] = useState<(Omit<BookDto, 'id'> & { id: number | null }) | null>(null);
-  const { description, source } = readBookAttribution(book?.contents);
   const [newReviewComment, setNewReviewComment] = useState('');
   const [newReviewRating, setNewReviewRating] = useState(0);
   const [sort, setSort] = useState('latest');
@@ -85,6 +88,10 @@ export default function BookDetailScreen() {
   const activeIsbn = useRef(normalizedIsbn);
   activeIsbn.current = normalizedIsbn;
   const bookIsbn = book ? getIsbn13(book) : '';
+  const yes24 = useYes24Book(normalizedIsbn);
+  const { description: ownDescription, source } = readBookAttribution(book?.contents);
+  const description = chooseDescription(ownDescription, !!source, yes24);
+  const facts = yes24Facts(yes24);
 
   useFocusEffect(useCallback(() => {
     if (book && bookIsbn && bookIsbn === normalizedIsbn && !loading && !error) {
@@ -270,6 +277,11 @@ export default function BookDetailScreen() {
       <View style={styles.titleSection}>
         <Text style={[styles.title, { fontStyle: serifAccentFontStyle(book?.title, Platform.OS) }]}>{book?.title}</Text>
         <Text style={styles.meta}>{book?.authors}</Text>
+        {facts.length > 0 ? (
+          <View style={styles.facts} testID="book-facts">
+            {facts.map(fact => <Text key={fact.text} style={styles.fact} accessibilityLabel={fact.label}>{fact.text}</Text>)}
+          </View>
+        ) : null}
       </View>
 
       {isAuthenticated && user && book ? (book.id ? <BookLibraryStatus bookId={book.id} userId={user.id} />
@@ -292,7 +304,7 @@ export default function BookDetailScreen() {
           numberOfLines={isDescriptionExpanded ? undefined : 6}
           ellipsizeMode="tail"
         >
-          {description || '소개 정보가 없습니다.'}
+          {(isDescriptionExpanded ? description : description.replace(/\n{2,}/g, '\n')) || '소개 정보가 없습니다.'}
         </Text>
         {source && <BookSourceLink source={source} />}
         {description.length > 200 && (
@@ -300,6 +312,13 @@ export default function BookDetailScreen() {
             style={{ alignSelf: 'flex-start', paddingHorizontal: 0 }} onPress={() => setIsDescriptionExpanded((prev) => !prev)} />
         )}
       </View>
+
+      {yes24?.tableOfContents ? <BookTableOfContents key={normalizedIsbn} contents={yes24.tableOfContents} /> : null}
+      {yes24 ? (
+        <View style={styles.credit}>
+          <ExternalLink href={yes24.link as `https://${string}`} style={styles.creditText}>도서 정보 제공: 예스24</ExternalLink>
+        </View>
+      ) : null}
 
       {/* ── Reviews Header ── */}
       <View style={styles.reviewHeaderRow}>

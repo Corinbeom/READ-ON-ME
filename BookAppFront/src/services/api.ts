@@ -8,6 +8,7 @@ import { ReadingStatus } from '../types/readingStatus'
 import type { HomeRecommendations } from '../types/homeRecommendations';
 import type { ImportCommitResponse, ImportPreviewResponse } from '../types/libraryImport';
 import type { BookDto } from '../types/BookDto';
+import type { Yes24Book } from '../utils/yes24Book';
 import type { GuestBorrowable } from '../utils/guestTrial';
 import type { AiSearchTiming } from '../utils/aiSearchTiming';
 import type { AiSearchSource } from '../utils/myListSearch';
@@ -419,6 +420,8 @@ export const bookApi = {
 
   getBookDetail: (isbn: string, signal?: AbortSignal, options?: Pick<LocalRequestOptions, 'handleErrorLocally'>) =>
     api.get(`/api/books/detail/${isbn}`, { signal, ...options }),
+  getYes24Book: (isbn: string, signal: AbortSignal) =>
+    api.get<{ data: Yes24Book | null }>(`/api/books/${isbn}/yes24`, { signal, handleErrorLocally: true } as LocalRequestOptions),
   test: () => api.get('/api/books/test'),
 
   getBookEditions: (isbn: string) => api.get(`/api/books/${isbn}/editions`),

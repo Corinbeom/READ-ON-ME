@@ -25,6 +25,7 @@ import java.time.Duration;
  * - POST /api/ai/search, /api/ai/jobs : 사용자별 분당 20회 (조회 폴링 제외)
  * - POST /api/library/import/preview, /commit : 사용자별 분당 10회 (둘이 한도를 공유)
  * - POST /api/library-availability/batch : 사용자별 분당 10회 (요청마다 최대 50권)
+ * - GET /api/books/{isbn}/yes24 : 사용자(비로그인은 IP)별 분당 60회
  * - GET /api/libraries : 사용자(비로그인은 IP)별 분당 30회
  * - POST /api/guest/borrowable : IP별 분당 5회 (요청마다 최대 20권), /api/guest/pick : IP별 분당 3회 (하루 한도는 서비스에서)
  *
@@ -40,6 +41,7 @@ public class RateLimitFilter extends OncePerRequestFilter {
     private final GalpiAvailability availability;
 
     private static final long BOOK_SEARCH_LIMIT = 60;
+    private static final long YES24_BOOK_LIMIT = 60;
     private static final long AI_SEARCH_LIMIT    = 20;
     private static final long KAKAO_LOGIN_LIMIT = 30;
     private static final long FEEDBACK_LIMIT = 20;
@@ -66,6 +68,9 @@ public class RateLimitFilter extends OncePerRequestFilter {
             if (!consumeOrRespond(request, response, endpoint, BOOK_SEARCH_LIMIT)) {
                 return;
             }
+        } else if ("GET".equals(request.getMethod()) && path.startsWith("/api/books/") && path.endsWith("/yes24")) {
+            // 한 사람이 예스24 하루 한도와 Redis 캐시 공간을 다 쓰지 못하게 한다.
+            if (!consumeOrRespond(request, response, "yes24-book", YES24_BOOK_LIMIT)) return;
         } else if ("POST".equals(request.getMethod()) &&
                 (path.equals("/api/users/kakao/start") || path.equals("/api/users/kakao/exchange"))) {
             if (!consumeOrRespond(request, response, path.endsWith("/start") ? "kakao-start" : "kakao-exchange", KAKAO_LOGIN_LIMIT)) {
