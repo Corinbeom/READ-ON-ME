@@ -76,6 +76,7 @@ public class SecurityConfig {
                         .requestMatchers("/api/books/search", "/api/books/detail/**", "/api/books/popular/naru", "/api/books/*/editions", "/api/books/test", "/api/books/details").permitAll() // 책 조회는 인증 없이 허용
                         .requestMatchers(HttpMethod.GET, "/api/ai/availability", "/api/books/reading-keyword-picks", "/api/books/daily-choices").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/books/*/reviews").permitAll() // 리뷰 조회는 인증 없이 허용
+                        .requestMatchers(HttpMethod.GET, "/api/books/*/yes24").permitAll() // RateLimitFilter가 IP별로 막는다
                         // 가입 전 체험: 도서관 고르기 → 목록 대출 여부 → 갈피 두 권 (RateLimitFilter가 IP별로 막는다)
                         .requestMatchers(HttpMethod.GET, "/api/libraries").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/guest/borrowable", "/api/guest/pick").permitAll()
