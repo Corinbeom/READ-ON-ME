@@ -271,6 +271,28 @@ finish_release() {
     rm "$state/in-progress"
 }
 
+# Each release leaves about 0.5 GB behind; unpruned images filled 88% of the disk (2026-12-23).
+# A small cap keeps the 1 GB VM responsive, and a backlog clears over the next releases.
+max_pruned_images=6
+
+prune_images() {
+    local keep service known ref removed=0
+    keep=$(cat "$state/active.yml" "$state/rollback.yml") || return 1
+    for service in spring ai; do
+        # An incomplete record must never make the running image look old.
+        grep -q "\"$registry/$service@sha256:[0-9a-f]\{64\}\"" "$state/active.yml" || return 1
+        known=$(docker images --digests --format '{{.Repository}}@{{.Digest}}' "$registry/$service") || return 1
+        while read -r ref; do
+            [[ $ref =~ ^$registry/$service@sha256:[0-9a-f]{64}$ && $keep != *"$ref"* ]] || continue
+            (( removed < max_pruned_images )) || break 2
+            # Without --force Docker refuses an image that any container still uses.
+            docker image rm "$ref" >/dev/null || return 1
+            removed=$((removed + 1))
+        done <<< "$known"
+    done
+    if (( removed > 0 )); then printf 'Removed %s old release images\n' "$removed"; fi
+}
+
 if [[ "${1:-}" != --check ]]; then
     [[ -d deploy-status ]] || { echo 'Create the deploy-status directory before deploying' >&2; exit 1; }
     if [[ -f "$state/in-progress" ]]; then
@@ -359,6 +381,7 @@ if apply_images "$state/candidate.yml" "$spring" "$ai"; then
     if [[ $(cat "$state/in-progress") == drained ]]; then write_phase verified-drained; else write_phase verified; fi
     finish_release
     printf 'Applied server revision %s\n' "$revision"
+    prune_images || echo 'Could not remove old release images. The new release is serving.' >&2
 else
     attempt_recovery
     exit 1
