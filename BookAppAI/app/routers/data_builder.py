@@ -154,7 +154,7 @@ async def ai_search(
             rerank_ms, other_ms, total_ms, timings["candidate_ms"], timings["input_db_ms"],
             timings["evidence_db_ms"], timings["evidence_insert_ms"], tx_exit_ms,
             timings.get("candidate_import_ms", 0.0), timings.get("vector_score_ms", 0.0),
-            provider if provider in ("GEMINI", "GROQ", "FALLBACK") else "NONE",
+            provider if provider in ("CLAUDE", "GEMINI", "GROQ", "FALLBACK") else "NONE",
         )
     response.headers["X-Search-Outcome"] = outcome.get("status", "NO_MATCH")
     response.headers["X-Search-Reason"] = outcome.get("reason_code", "NONE")

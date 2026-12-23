@@ -13,11 +13,11 @@ from app.services import reviewed_release
 
 PINNED = {
     "corpus_policy.py": "0f59f34647cd913a6bbbaab3868374d00fc6254e10f36e1ae929f41ddc7cf43a",
-    "services/reviewed_corpus.py": "252c17ea66f6a393c098b938efe3212cdcb216eef2a8468507aaf98c42116990",
-    "services/reranker.py": "e79af6cf91a1be2a1c5b424dd88a829e6e9b1d5ae1aa82ddd6680d6ecd5ead0b",
+    "services/reviewed_corpus.py": "2175b8b0c106218ed95a229fca2b739fd51778203b18dc228a2aaa7086ae7094",
+    "services/reranker.py": "a594fb3b99c300d219e6e1ba050875ffeaa9546aaeb1a42c445cfb8284c821d8",
     "services/intent_classifier.py": "98fe47f86deefe16526f90780ebf6639a2cdb89f9bf906bf2eaa85fa99f8873e",
     "services/reference_search.py": "381f7e8a6b0269f887492f184cac35aa3659a0af38d807546107d1dd281e5ff8",
-    "services/reviewed_release.py": "2a76f36dec64572a9ef79bcd173e6c0214ee426d3c04ceab667ed6e6c7ffd6ed",
+    "services/reviewed_release.py": "a710092a49e024bb33e2a05863773177254a5af1c7d23868ea8351ea15b5306f",
 }
 ROOT = Path(__file__).resolve().parents[1] / "app"
 

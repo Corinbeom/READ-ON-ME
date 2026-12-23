@@ -177,7 +177,7 @@ async def rank_reviewed(db, query, isbns, outcome=None, requested_form="ANY", ch
         isbn = refs[row["isbn"]]
         book = {**row, "isbn": isbn}
         if "reason" in book:
-            model = reranker.GROQ_RERANK_MODEL if book.get("ranking_status") == "GROQ" else reranker.RERANK_MODEL
+            model = reranker.ranking_model(book.get("ranking_status"))
             async def reason(_fields):
                 return {"reason": book["reason"], "evidence": book["reason_evidence"]}
             receipt = await derived(db, isbn, MODEL_USES, "reason", model, reason, context)

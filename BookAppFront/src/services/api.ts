@@ -130,7 +130,7 @@ export interface AiSearchBook {
   thumbnail?: string | null;
   reason?: string | null;
   reason_evidence?: string | null;
-  ranking_status?: 'GEMINI' | 'GROQ' | 'FALLBACK';
+  ranking_status?: 'CLAUDE' | 'GEMINI' | 'GROQ' | 'FALLBACK';
   origin?: AiSearchSource;
 }
 

@@ -10,6 +10,8 @@
 
 Gemini 태깅과 검색 재정렬의 기본 모델은 `gemini-3.5-flash-lite`입니다. 필요하면 AI 서비스의 `GEMINI_FAST_MODEL`, `GEMINI_DETAILED_MODEL`, `GEMINI_CLASSIFIER_MODEL`로 각각 변경할 수 있습니다. 모델을 바꾼 뒤에는 AI 서버를 재시작해야 합니다.
 
+`ANTHROPIC_API_KEY`는 선택 설정입니다. 설정하면 추천 후보 재정렬을 Claude에 먼저 맡기고, 실패하면 Gemini, Groq 순서로 넘깁니다. 없으면 Gemini가 1순위입니다. 기본 모델은 `claude-sonnet-5-6`(`CLAUDE_RERANK_MODEL`)이고, 전체 대기 시간은 `CLAUDE_RERANK_TIMEOUT_SECONDS` 기본 10초입니다. 429는 1~5분, 연속된 5xx·시간 초과·잘못된 응답은 30초 쉬고, 키 만료나 크레딧 소진 같은 그 밖의 4xx는 한 시간 뒤 다시 시도합니다. Claude가 정상적으로 빈 결과를 반환하면 다른 모델로 넘기지 않습니다. 모델 이름과 `reranker.py`는 갈피 판본 지문에 들어가므로, 바꾸면 고정 질문 평가를 다시 통과한 새 판본과 함께 배포해야 합니다.
+
 `GROQ_API_KEY`는 선택 설정입니다. 설정하면 Gemini 추천 후보 재정렬이 429, 5xx, 연결 오류 또는 타임아웃으로 실패하거나 재정렬 쿨다운 중일 때 Groq을 한 번 호출합니다. 기본 모델은 `openai/gpt-oss-120b`이며 `GROQ_RERANK_MODEL`로 변경할 수 있지만 엄격한 JSON 스키마 출력 지원 모델이어야 합니다. `GROQ_RERANK_TIMEOUT_SECONDS` 기본값은 8초입니다. Groq 응답에도 ISBN·도서 소개 인용 검증을 적용하며, Groq도 실패하면 기존 규칙 기반 결과를 반환합니다. 두 제공자의 쿨다운은 별도이고 Groq 429 응답의 `Retry-After`는 최대 5분까지 반영합니다. Groq 인증·요청 형식 오류는 서버 재시작 전까지 다시 호출하지 않습니다. 성공 호출의 입력·출력 토큰 수는 모델별로 로그에 남깁니다. Groq 키가 없으면 호출하지 않습니다. Gemini가 정상적으로 빈 결과를 반환하거나 잘못된 요청(400)을 반환한 경우에는 Groq으로 전환하지 않습니다. Gemini 임베딩 오류는 재정렬 전에 발생하므로 이 설정으로 복구되지 않습니다.
 
 임베딩 제공자는 AI 서비스의 `EMBEDDING_PROVIDER`로 선택합니다. 기본값 `local`은 기존 SentenceTransformer와 `embedding` 열을 사용합니다. `gemini`는 `gemini-embedding-001`의 768차원 벡터를 `gemini_embedding` 열에 저장하고 검색합니다. `GEMINI_EMBEDDING_TIMEOUT_SECONDS`의 기본값은 5초입니다. Gemini 모드에서 임베딩 요청이 실패하면 검색은 `503`을 반환하고 도서 편입 작업은 기존 재시도 정책을 따릅니다. Docker 빌드 인자에도 같은 제공자를 전달하므로 Gemini 모드의 이미지에는 로컬 모델 패키지를 설치하지 않습니다. 제공자를 바꿀 때는 이미지를 다시 빌드해야 합니다.

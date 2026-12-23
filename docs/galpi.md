@@ -7,7 +7,7 @@
 ## 현재 구성 (2026-12)
 
 - **두 가지 고르기:** 서재의 ‘읽고 싶은 책’에서 고르는 *내 목록에서 고르기*(`MY_LIST`)와, 사람이 검수한 *추천 목록에서 고르기*(`CORPUS`). 검수 목록은 판본(`GALPI_REVIEWED_RELEASE`)으로 고정해 배포하며 절차는 [코퍼스 전환](../deploy/CORPUS_TRANSITION.md)에 있어요.
-- **모델:** 임베딩과 재정렬은 Gemini. 재정렬이 429·5xx·시간 초과로 실패하면 `GROQ_API_KEY`가 있을 때만 Groq으로 한 번 넘기고, 둘 다 실패하면 규칙 기반 대체 결과를 써요.
+- **모델:** 임베딩은 Gemini. 재정렬은 `ANTHROPIC_API_KEY`가 있으면 Claude Sonnet 5.6이 먼저 맡고, 실패하면 Gemini가 이어받아요. Gemini 재정렬이 429·5xx·시간 초과로 실패하면 `GROQ_API_KEY`가 있을 때만 Groq으로 한 번 넘기고, 모두 실패하면 규칙 기반 대체 결과를 써요.
 - **임베딩 제공자:** 로컬 기본값은 `EMBEDDING_PROVIDER=local`(SentenceTransformer), 운영은 `gemini`.
 - **동시 처리:** Spring이 작업을 PostgreSQL(`ai_search_jobs`)에 저장하고 `ai.search.max-concurrent`(기본 2, 운영 1)만큼만 FastAPI로 넘겨요. 결과는 24시간 뒤 삭제돼요.
 
