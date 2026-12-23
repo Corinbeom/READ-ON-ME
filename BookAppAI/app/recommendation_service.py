@@ -1,9 +1,13 @@
-import httpx
+import logging
 import os
+
+import httpx
 from dotenv import load_dotenv
 from collections import Counter
 
 load_dotenv()
+
+logger = logging.getLogger(__name__)
 
 SPRING_BOOT_URL = os.getenv("SPRING_BOOT_URL", "http://localhost:8080")
 INTERNAL_API_TOKEN = os.getenv("INTERNAL_API_TOKEN", "")
@@ -24,10 +28,11 @@ async def fetch_user_libraries() -> dict[int, list[int]]:
                 # JSON의 키가 문자열이므로, 정수형 user_id로 변환합니다.
                 return {int(k): v for k, v in response.json().items()}
             except ValueError as ve:
-                print(f"Error converting user_id to int: {ve}. Response: {response.text}")
+                # 응답 본문은 모든 사용자의 서재라서 로그에 남기지 않는다.
+                logger.error("user_libraries_invalid error=%s", type(ve).__name__)
                 return {}
         except httpx.RequestError as exc:
-            print(f"An error occurred while requesting {exc.request.url!r}: {exc}")
+            logger.error("user_libraries_request_failed url=%s error=%s", exc.request.url, type(exc).__name__)
             return {}
 
 def calculate_jaccard_similarity(set1: set, set2: set) -> float:
