@@ -181,7 +181,7 @@ export default function TryScreen() {
                 <View style={styles.picks}>
                   <Text style={styles.note}>{pickNote(picks.scope, picks.books.length)}</Text>
                   {picks.books.map((book, index) => (
-                    <AiBookChoiceCard key={book.isbn} book={book} position={index + 1} showEvidence
+                    <AiBookChoiceCard key={book.isbn} book={book} position={index + 1} detailed
                       onDetails={() => router.push(`/book/${book.isbn}`)} />
                   ))}
                 </View>

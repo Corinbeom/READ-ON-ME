@@ -464,7 +464,7 @@ function BookSelection() {
             <View style={wide ? styles.cardsGrid : undefined}>
               {compareBooks.map((book, index) => (
                 <View key={`${book.isbn}-${index}`} style={wide ? styles.cardCell : undefined}>
-                  <AiBookChoiceCard book={book} position={index + 1} showEvidence onDetails={() => openDetail(book.isbn)} onChoose={() => chooseBook(book.isbn)} />
+                  <AiBookChoiceCard book={book} position={index + 1} detailed onDetails={() => openDetail(book.isbn)} onChoose={() => chooseBook(book.isbn)} />
                 </View>
               ))}
             </View>
