@@ -1,5 +1,7 @@
 package bookapp.bookappback.operations;
 
+import bookapp.bookappback.book.repository.PopularNaruBookRepository;
+import bookapp.bookappback.book.scheduler.PopularRankingSchedule;
 import bookapp.bookappback.operations.OperationsAlerts.Alert;
 import bookapp.bookappback.operations.OperationsAlerts.Signals;
 import bookapp.bookappback.operations.OperationsInsights.GuestTrial;
@@ -55,13 +57,16 @@ public class OperationsInsightsService {
     private final JdbcClient jdbc;
     private final StringRedisTemplate redis;
     private final OperationsAccess access;
+    private final PopularNaruBookRepository popularBooks;
     private final long naruDailyLimit;
 
     public OperationsInsightsService(JdbcClient jdbc, StringRedisTemplate redis, OperationsAccess access,
+                                     PopularNaruBookRepository popularBooks,
                                      @Value("${library.api.daily-limit:25000}") long naruDailyLimit) {
         this.jdbc = jdbc;
         this.redis = redis;
         this.access = access;
+        this.popularBooks = popularBooks;
         this.naruDailyLimit = naruDailyLimit;
     }
 
@@ -209,7 +214,9 @@ public class OperationsInsightsService {
         var signals = new Signals(recent.size(), errors, OperationsInsights.p95(recent),
                 attention.naruCallsToday(), attention.naruDailyLimit(),
                 attention.newFeedback(), attention.oldestNewFeedbackAt(),
-                OperationsAlerts.latestComplete(growth(now).cohorts()));
+                OperationsAlerts.latestComplete(growth(now).cohorts()),
+                PopularRankingSchedule.overdue(popularBooks.findActiveSnapshots(),
+                        now.minusHours(OperationsAlerts.RANKING_GRACE_HOURS)));
         return OperationsAlerts.evaluate(signals, now);
     }
 

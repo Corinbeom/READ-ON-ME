@@ -27,6 +27,8 @@ final class OperationsAlerts {
     static final double NARU_WARNING = 0.8;
     static final double NARU_CRITICAL = 0.95;
     static final int FEEDBACK_WAIT_DAYS = 2;
+    // The scheduler retries every 3 hours, so a ranking still behind after a day has failed about 8 times.
+    static final int RANKING_GRACE_HOURS = 24;
 
     private OperationsAlerts() {}
 
@@ -37,9 +39,10 @@ final class OperationsAlerts {
         }
     }
 
-    /** Last 24 hours of Galpi jobs, today's Naru usage (null when Redis could not be read), waiting feedback and the newest complete cohort. */
+    /** Last 24 hours of Galpi jobs, today's Naru usage (null when Redis could not be read), waiting feedback, the newest complete cohort and the age groups whose popular ranking missed its weekly refresh. */
     record Signals(long completedJobs, long errors, Long p95Ms, Long naruCalls, long naruLimit,
-                   long newFeedback, OffsetDateTime oldestNewFeedbackAt, Cohort latestCompleteCohort) {}
+                   long newFeedback, OffsetDateTime oldestNewFeedbackAt, Cohort latestCompleteCohort,
+                   List<Integer> staleRankings) {}
 
     static List<Alert> evaluate(Signals s, ZonedDateTime now) {
         List<Alert> alerts = new ArrayList<>();
@@ -72,6 +75,11 @@ final class OperationsAlerts {
                 alerts.add(new Alert("feedback-wait", "warning", "확인 안 한 의견 " + s.newFeedback() + "건",
                         "가장 오래된 의견이 " + days + "일째 기다리고 있어요"));
             }
+        }
+        if (!s.staleRankings().isEmpty()) {
+            String groups = String.join("·", s.staleRankings().stream().map(age -> age == 0 ? "전체" : age + "대").toList());
+            alerts.add(new Alert("popular-ranking", "warning", "인기 도서 순위 " + s.staleRankings().size() + "개가 갱신되지 않았어요",
+                    groups + " · 갱신일이 하루 넘게 지났고 3시간마다 다시 시도하고 있어요"));
         }
         Cohort cohort = s.latestCompleteCohort();
         if (cohort != null && cohort.signups() >= MIN_COHORT_SIGNUPS) {

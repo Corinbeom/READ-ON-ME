@@ -16,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class OperationsAlertsTest {
     private static final ZonedDateTime NOW = ZonedDateTime.parse("2026-12-09T10:00:00+09:00[Asia/Seoul]");
     private static final Signals CALM = new Signals(40, 1, 9000L, 100L, 25000, 0, null,
-            new Cohort("2026-11-23", 10, 5, 3, true));
+            new Cohort("2026-11-23", 10, 5, 3, true), List.of());
 
     @Test
     void aQuietDayRaisesNothing() {
@@ -62,9 +62,18 @@ class OperationsAlertsTest {
     }
 
     @Test
+    void rankingsLeftBehindAreListedByAgeGroup() {
+        Alert stale = OperationsAlerts.evaluate(new Signals(0, 0, null, 100L, 25000, 0, null, null, List.of(0, 20, 50)), NOW).get(0);
+        assertEquals("popular-ranking", stale.key());
+        assertEquals("warning", stale.level());
+        assertEquals("인기 도서 순위 3개가 갱신되지 않았어요", stale.title());
+        assertTrue(stale.detail().startsWith("전체·20대·50대 · "), stale.detail());
+    }
+
+    @Test
     void criticalItemsComeFirstAndThePushSummarisesTheTopTwo() {
         var alerts = OperationsAlerts.evaluate(new Signals(20, 0, 30000L, 24900L, 25000, 3,
-                OffsetDateTime.parse("2026-12-01T09:00:00+09:00"), null), NOW);
+                OffsetDateTime.parse("2026-12-01T09:00:00+09:00"), null, List.of()), NOW);
         assertEquals(List.of("naru-quota", "galpi-latency", "feedback-wait"), alerts.stream().map(Alert::key).toList());
         String[] push = OperationsAlerts.pushMessage(alerts);
         assertEquals("Read On Me 운영 · 확인할 것 3건 (위험 1)", push[0]);
@@ -72,18 +81,18 @@ class OperationsAlertsTest {
     }
 
     private static Signals jobs(long completed, long errors, Long p95) {
-        return new Signals(completed, errors, p95, 100L, 25000, 0, null, null);
+        return new Signals(completed, errors, p95, 100L, 25000, 0, null, null, List.of());
     }
 
     private static Signals naru(Long calls) {
-        return new Signals(0, 0, null, calls, 25000, 0, null, null);
+        return new Signals(0, 0, null, calls, 25000, 0, null, null, List.of());
     }
 
     private static Signals feedback(OffsetDateTime oldest) {
-        return new Signals(0, 0, null, 100L, 25000, 2, oldest, null);
+        return new Signals(0, 0, null, 100L, 25000, 2, oldest, null, List.of());
     }
 
     private static Signals cohort(Cohort cohort) {
-        return new Signals(0, 0, null, 100L, 25000, 0, null, cohort);
+        return new Signals(0, 0, null, 100L, 25000, 0, null, cohort, List.of());
     }
 }
