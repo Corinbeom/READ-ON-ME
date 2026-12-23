@@ -316,7 +316,8 @@ export default function BookDetailScreen() {
         )}
       </View>
 
-      {yes24?.tableOfContents ? <BookTableOfContents key={normalizedIsbn} contents={yes24.tableOfContents} /> : null}
+      {yes24?.tableOfContents ? <BookTableOfContents key={normalizedIsbn} contents={yes24.tableOfContents}
+        style={styles.descriptionSection} labelStyle={styles.sectionLabel} /> : null}
       {yes24 ? (
         <View style={styles.credit}>
           <ExternalLink href={yes24.link as `https://${string}`} style={styles.creditText}>도서 정보 제공: 예스24</ExternalLink>

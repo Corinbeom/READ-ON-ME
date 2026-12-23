@@ -8,6 +8,9 @@ import { Colors } from '@/constants/Colors';
 import { useColorScheme } from '@/hooks/useColorScheme';
 import type { AiSearchBook } from '@/src/services/api';
 import BookCover from '@/components/BookCover';
+import BookTableOfContents from '@/components/BookTableOfContents';
+import { ExternalLink } from '@/components/ExternalLink';
+import { useYes24Book } from '@/hooks/useYes24Book';
 
 export default function AiBookChoiceCard({
   book,
@@ -17,7 +20,7 @@ export default function AiBookChoiceCard({
   onToggle,
   onChoose,
   onDetails,
-  showEvidence = false,
+  detailed = false,
   showDetailsAction = true,
 }: {
   book: AiSearchBook;
@@ -27,11 +30,14 @@ export default function AiBookChoiceCard({
   onToggle?: () => void;
   onChoose?: () => void;
   onDetails: () => void;
-  showEvidence?: boolean;
+  /** 추천 근거와 목차까지 보여 준다. */
+  detailed?: boolean;
   showDetailsAction?: boolean;
 }) {
   const theme = useColorScheme() ?? 'dark';
   const styles = getStyles(theme);
+  const yes24 = useYes24Book(book.isbn);
+  const contents = detailed ? yes24?.tableOfContents : null;
   const title = book.title?.trim() || '제목 정보 없음';
   const authors = Array.isArray(book.authors) ? book.authors.join(', ') : book.authors?.trim();
   const { source } = readBookAttribution(book.contents);
@@ -56,6 +62,7 @@ export default function AiBookChoiceCard({
         <View style={styles.bookInfo}>
           <Text style={styles.title} numberOfLines={3}>{title}</Text>
           {authors ? <Text style={styles.authors}>{authors}</Text> : null}
+          {yes24?.pages ? <Text style={styles.authors} testID="pick-pages">{yes24.pages}쪽</Text> : null}
         </View>
       </View>
       <View style={styles.reasonBlock}>
@@ -64,11 +71,15 @@ export default function AiBookChoiceCard({
           ? 'AI 추천 이유는 제공되지 않아요. 책 상세에서 소개를 확인해 주세요.'
           : '확인 가능한 추천 이유가 없어요. 책 상세에서 소개를 확인해 주세요.')}</Text>
       </View>
-      {showEvidence && reason && book.reason_evidence ? <View style={styles.evidenceBlock}>
+      {detailed && reason && book.reason_evidence ? <View style={styles.evidenceBlock}>
         <Text style={styles.reasonLabel}>책 소개에서 확인한 근거</Text>
         <Text style={styles.evidence}>{book.reason_evidence}</Text>
       </View> : null}
+      {contents ? <BookTableOfContents contents={contents} style={styles.reasonBlock} labelStyle={styles.reasonLabel} /> : null}
       {source && <BookSourceLink source={source} />}
+      {yes24 && (yes24.pages || contents) ? (
+        <ExternalLink href={yes24.link as `https://${string}`} style={styles.credit}>도서 정보 제공: 예스24</ExternalLink>
+      ) : null}
       {showDetailsAction || onChoose ? <View style={styles.actions}>
         {showDetailsAction ? <AppButton title="책 상세 보기" variant="secondary" style={styles.action} onPress={onDetails} /> : null}
         {onChoose ? <AppButton title="이 책으로 결정" style={styles.action} onPress={onChoose} accessibilityLabel={`${title} 선택하기`} /> : null}
@@ -97,6 +108,7 @@ const getStyles = (theme: 'light' | 'dark') => {
     noReason: { ...Typography.body, color: c.inkSoft },
     evidenceBlock: { marginTop: Spacing.sm, backgroundColor: c.surface2, padding: Spacing.sm, borderRadius: UI.controlRadius },
     evidence: { ...Typography.body, color: c.inkSoft },
+    credit: { ...Typography.caption, color: c.inkSoft, textDecorationLine: 'underline', marginTop: Spacing.sm },
     actions: { flexDirection: 'row', gap: Spacing.xs, marginTop: Spacing.md },
     action: { flex: 1, paddingHorizontal: Spacing.xs },
   });
