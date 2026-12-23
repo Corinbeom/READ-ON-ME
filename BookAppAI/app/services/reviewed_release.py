@@ -11,7 +11,7 @@ from app.corpus_policy import CorpusPermissionError, EMBEDDING_USES
 from app.services.reviewed_corpus import read_input_batch
 from app.services.embedding_backend import GEMINI_EMBEDDING_MODEL
 from app.services.gemini_tagger import GEMINI_DEFAULT_MODEL
-from app.services.reranker import GROQ_RERANK_MODEL, RERANK_MODEL
+from app.services.reranker import CLAUDE_RERANK_MODEL, GROQ_RERANK_MODEL, RERANK_MODEL
 
 
 @dataclass
@@ -63,7 +63,7 @@ def _fingerprint(index):
                  "services/intent_classifier.py", "services/reference_search.py", "services/reviewed_release.py"):
         version.update((root / path).read_bytes())
     version.update(json.dumps([GEMINI_EMBEDDING_MODEL, GEMINI_DEFAULT_MODEL, RERANK_MODEL,
-                               GROQ_RERANK_MODEL, entries], sort_keys=True).encode())
+                               GROQ_RERANK_MODEL, CLAUDE_RERANK_MODEL, entries], sort_keys=True).encode())
     return version.hexdigest()
 
 

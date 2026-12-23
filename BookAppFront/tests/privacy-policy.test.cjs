@@ -22,7 +22,7 @@ test('privacy policy names every kind of personal data the service stores', () =
 });
 
 test('privacy policy discloses each service that receives personal data abroad', () => {
-  for (const vendor of ['Google LLC', 'Groq', 'Cloudflare', 'Oracle', '브라우저 알림 서비스']) {
+  for (const vendor of ['Anthropic', 'Google LLC', 'Groq', 'Cloudflare', 'Oracle', '브라우저 알림 서비스']) {
     assert.ok(text.includes(vendor), `missing: ${vendor}`);
   }
 });

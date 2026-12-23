@@ -62,7 +62,7 @@ async def pick_from_list(db, query, books, index, request_id=None, outcome=None,
         isbn = refs[row["isbn"]]
         book = {**row, "isbn": isbn}
         if isbn in allowed:
-            model = reranker.GROQ_RERANK_MODEL if book.get("ranking_status") == "GROQ" else reranker.RERANK_MODEL
+            model = reranker.ranking_model(book.get("ranking_status"))
             async def reason(_fields, book=book):
                 return {"reason": book["reason"], "evidence": book["reason_evidence"]}
             receipt = await derived(db, isbn, MODEL_USES, "reason", model, reason, context)

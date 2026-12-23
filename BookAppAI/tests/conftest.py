@@ -13,6 +13,7 @@ def default_embedding_provider(monkeypatch):
     """Keep tests offline when the developer's .env selects Gemini."""
     monkeypatch.setenv("EMBEDDING_PROVIDER", "local")
     monkeypatch.delenv("LIBRARY_BIGDATA_API_KEY", raising=False)
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
 
 
 @pytest.fixture

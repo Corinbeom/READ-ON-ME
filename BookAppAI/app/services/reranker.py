@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import html
 import json
 import logging
@@ -30,6 +31,13 @@ GROQ_API_BASE = "https://api.groq.com/openai/v1/chat/completions"
 GROQ_RERANK_MODEL = os.getenv("GROQ_RERANK_MODEL", "openai/gpt-oss-120b")
 GROQ_RERANK_TIMEOUT = float(os.getenv("GROQ_RERANK_TIMEOUT_SECONDS", "8"))
 groq_cooldown = llm_cooldown.ProviderCooldown()
+CLAUDE_API_BASE = "https://api.anthropic.com/v1/messages"
+CLAUDE_API_VERSION = "2026-10-21"
+CLAUDE_RERANK_MODEL = os.getenv("CLAUDE_RERANK_MODEL", "claude-sonnet-5-6")
+CLAUDE_RERANK_TIMEOUT = float(os.getenv("CLAUDE_RERANK_TIMEOUT_SECONDS", "10"))
+CLAUDE_MAX_TOKENS = 4000
+CLAUDE_REJECTED_PAUSE = 3600
+claude_cooldown = llm_cooldown.ProviderCooldown()
 RERANK_CANDIDATE_LIMIT = 10
 FINAL_RESULT_LIMIT = 5
 EVIDENCE_LIMIT = 280
@@ -58,7 +66,7 @@ SELECTION_SCHEMA = {
         "required": ["isbn", "reason", "evidence_quote"],
     },
 }
-GROQ_SELECTION_SCHEMA = {
+SELECTIONS_OBJECT_SCHEMA = {
     "type": "object",
     "properties": {
         "selections": {
@@ -78,6 +86,16 @@ GROQ_SELECTION_SCHEMA = {
     "required": ["selections"],
     "additionalProperties": False,
 }
+
+
+SELECTIONS_OBJECT_INSTRUCTION = (
+    "\n\n결과를 selections 배열이 있는 JSON 객체로 반환하세요. 적합한 책이 없으면 selections를 빈 배열로 두세요."
+)
+
+
+def ranking_model(status: str | None) -> str:
+    """Model that wrote a book's reason, for the stored reason receipt."""
+    return {"CLAUDE": CLAUDE_RERANK_MODEL, "GROQ": GROQ_RERANK_MODEL}.get(status, RERANK_MODEL)
 
 
 def _normalized_text(value: str) -> str:
@@ -223,6 +241,76 @@ def _selection_prompt(query: str, book_list: List[Dict[str, Any]], intro_instruc
     )
 
 
+async def _request_claude(
+    prompt: str, candidates: List[Dict[str, Any]], evidence_by_isbn: dict[str, str],
+    trace_id: str, diagnostics: dict | None,
+) -> tuple[Optional[List[Dict[str, Any]]], str]:
+    """Return Claude's selection, or None with the reason Gemini has to take over."""
+    if not claude_cooldown.available():
+        return None, "COOLDOWN"
+    # 공식 SDK는 메모리를 약 60MB 더 써서 192MB 컨테이너에 부담이라 다른 제공자처럼 직접 호출한다.
+    payload = {
+        "model": CLAUDE_RERANK_MODEL,
+        "max_tokens": CLAUDE_MAX_TOKENS,
+        "output_config": {"effort": "low", "format": {"type": "json_schema", "schema": SELECTIONS_OBJECT_SCHEMA}},
+        "messages": [{"role": "user", "content": prompt + SELECTIONS_OBJECT_INSTRUCTION}],
+    }
+    try:
+        # httpx의 timeout은 단계별이라, 예비 모델로 넘어갈 시각은 전체 시간으로 묶는다.
+        async with asyncio.timeout(CLAUDE_RERANK_TIMEOUT):
+            async with await model_http_client(CLAUDE_RERANK_TIMEOUT) as client:
+                response = await client.post(CLAUDE_API_BASE, json=payload, headers={
+                    "x-api-key": os.environ["ANTHROPIC_API_KEY"], "anthropic-version": CLAUDE_API_VERSION,
+                })
+                response.raise_for_status()
+        data = response.json()
+        if data["stop_reason"] != "end_turn":
+            raise ValueError("Incomplete Claude selection")
+        raw = next(block["text"] for block in data["content"] if block["type"] == "text")
+        selections = json.loads(raw)["selections"]
+        result = _parse_selection(json.dumps(selections, ensure_ascii=False), candidates, evidence_by_isbn, diagnostics)
+        if result is None:
+            raise ValueError("Invalid Claude selection")
+    except Exception as exc:
+        status = exc.response.status_code if isinstance(exc, httpx.HTTPStatusError) else None
+        if status == 429:
+            try:
+                delay = float(exc.response.headers.get("retry-after", ""))
+            except ValueError:
+                delay = None
+            claude_cooldown.rate_limited(delay)
+        elif status is not None and status < 500:
+            # 키 만료나 크레딧 소진은 다시 채워질 수 있어, 재시작 없이도 돌아오게 한 시간만 쉰다.
+            claude_cooldown.pause(CLAUDE_REJECTED_PAUSE)
+        else:
+            claude_cooldown.transient_failure()
+        if status:
+            reason = f"HTTP_{status}"
+        elif isinstance(exc, (TimeoutError, httpx.TimeoutException)):
+            reason = "TIMEOUT"
+        elif isinstance(exc, httpx.RequestError):
+            reason = "REQUEST_ERROR"
+        else:
+            reason = "INVALID_RESPONSE"
+        if diagnostics is not None:
+            diagnostics["claude_error_reason"] = reason
+        logger.warning("Reranker provider=CLAUDE failed request_id=%s reason=%s error=%s",
+                       trace_id, reason, type(exc).__name__)
+        return None, reason
+    claude_cooldown.succeeded()
+    usage = data.get("usage") or {}
+    logger.info(
+        "Reranker provider=CLAUDE request_id=%s input_tokens=%s output_tokens=%s selected=%d grounded_reasons=%d",
+        trace_id, usage.get("input_tokens"), usage.get("output_tokens"),
+        len(result), sum("reason" in book for book in result),
+    )
+    if diagnostics is not None:
+        diagnostics["model_selected_isbns"] = [book["isbn"] for book in result]
+        diagnostics["claude_usage"] = {"input_tokens": usage.get("input_tokens"),
+                                       "output_tokens": usage.get("output_tokens")}
+    return result, "NONE"
+
+
 async def _rerank_with_groq(
     prompt: str, candidates: List[Dict[str, Any]], evidence_by_isbn: dict[str, str],
     trace_id: str, trigger: str, diagnostics: dict | None,
@@ -240,12 +328,12 @@ async def _request_groq(
         return None
     payload = {
         "model": GROQ_RERANK_MODEL,
-        "messages": [{"role": "user", "content": prompt + "\n\n결과를 selections 배열이 있는 JSON 객체로 반환하세요. 적합한 책이 없으면 selections를 빈 배열로 두세요."}],
+        "messages": [{"role": "user", "content": prompt + SELECTIONS_OBJECT_INSTRUCTION}],
         "reasoning_effort": "low",
         "max_completion_tokens": 1200,
         "response_format": {
             "type": "json_schema",
-            "json_schema": {"name": "book_selections", "strict": True, "schema": GROQ_SELECTION_SCHEMA},
+            "json_schema": {"name": "book_selections", "strict": True, "schema": SELECTIONS_OBJECT_SCHEMA},
         },
     }
     try:
@@ -364,9 +452,9 @@ async def _rank_candidates(
             outcome.update(status="NO_MATCH", reason_code="NO_CANDIDATES")
         logger.info("Reranker skipped request_id=%s reason=NO_CANDIDATES", trace_id)
         return []
-    if not GEMINI_API_KEY:
+    claude_configured = bool(os.getenv("ANTHROPIC_API_KEY"))
+    if not GEMINI_API_KEY and not claude_configured:
         return use_fallback("NO_API_KEY")
-    gemini_cooldown = not llm_cooldown.available()
 
     model_candidates = [
         book for book in candidates if not _is_training_book(book, allow_school_curriculum=school_audience)
@@ -414,7 +502,21 @@ async def _rank_candidates(
             )
         return [{**book, "ranking_status": "GROQ"} for book in groq_result]
 
-    if gemini_cooldown:
+    gemini_reason = "NONE"
+    if claude_configured:
+        claude_result, claude_reason = await _request_claude(prompt, top, evidence_by_isbn, trace_id, diagnostics)
+        if claude_result is not None:
+            if outcome is not None:
+                outcome.update(
+                    status="MODEL" if claude_result else "NO_MATCH",
+                    reason_code="NONE" if claude_result else "MODEL_NO_MATCH",
+                )
+            return [{**book, "ranking_status": "CLAUDE"} for book in claude_result]
+        if not GEMINI_API_KEY:
+            return await use_groq_or_fallback("NO_API_KEY")
+        gemini_reason = f"GEMINI_AFTER_{claude_reason}"
+
+    if not llm_cooldown.available():
         return await use_groq_or_fallback("COOLDOWN")
     url = f"{GEMINI_API_BASE}/models/{RERANK_MODEL}:generateContent"
     try:
@@ -440,7 +542,7 @@ async def _rank_candidates(
             if outcome is not None:
                 outcome.update(
                     status="MODEL" if result else "NO_MATCH",
-                    reason_code="NONE" if result else "MODEL_NO_MATCH",
+                    reason_code=gemini_reason if result else "MODEL_NO_MATCH",
                 )
             logger.info(
                 "Reranker selected request_id=%s candidates=%d selected=%d grounded_reasons=%d",

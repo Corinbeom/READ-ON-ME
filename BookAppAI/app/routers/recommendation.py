@@ -51,7 +51,7 @@ async def pick_from_list(
         ) else "-"
         logging.getLogger("uvicorn.error").info(
             "pick_from_list request_id=%s books_in=%d picked=%d ranker=%s rerank_ms=%.1f total_ms=%.1f",
-            trace_id, len(request.books), len(picks), provider if provider in ("GEMINI", "GROQ") else "NONE",
+            trace_id, len(request.books), len(picks), provider if provider in ("CLAUDE", "GEMINI", "GROQ") else "NONE",
             timings.get("rerank_ms", 0.0), (perf_counter() - started) * 1000,
         )
     response.headers["X-Search-Outcome"] = outcome.get("status", "NO_MATCH")

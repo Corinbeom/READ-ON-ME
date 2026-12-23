@@ -58,7 +58,7 @@ public class RecommendationFeedbackController {
                        (SELECT COALESCE(jsonb_agg(jsonb_build_object(
                                    'isbn', book ->> 'isbn', 'title', book ->> 'title',
                                    'authors', book -> 'authors', 'reason', CASE
-                                       WHEN book ->> 'ranking_status' IN ('GEMINI', 'GROQ')
+                                       WHEN book ->> 'ranking_status' IN ('CLAUDE', 'GEMINI', 'GROQ')
                                            AND btrim(book ->> 'reason_evidence') <> ''
                                        THEN NULLIF(btrim(book ->> 'reason'), '')
                                    END

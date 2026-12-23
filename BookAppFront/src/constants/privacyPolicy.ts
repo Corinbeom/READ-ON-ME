@@ -7,7 +7,7 @@ export const PRIVACY_CONTACT = {
   email: 'readonme.help@gmail.com',
 };
 
-export const PRIVACY_EFFECTIVE_DATE = '2026년 12월 8일';
+export const PRIVACY_EFFECTIVE_DATE = '2026년 12월 24일';
 
 export const PRIVACY_POLICY: PolicySection[] = [
   {
@@ -69,8 +69,9 @@ export const PRIVACY_POLICY: PolicySection[] = [
       ],
       '아래 회사는 해외에 있어 정보가 국외로 전송돼요. 전송은 서비스를 쓸 때마다 암호화된 네트워크로 이뤄지고, 각 회사의 정책에 따라 보관돼요.',
       [
-        'Google LLC(미국) · Gemini API: 갈피 질문과 추천 후보 책 정보(내 목록에서 고를 때는 내 목록의 책 제목 포함)를 보내 추천을 만들어요.',
-        'Groq, Inc.(미국): Gemini가 응답하지 못할 때만, 갈피 추천 후보 중 책을 고르려고 질문과 후보 책 정보를 보내요.',
+        'Anthropic, PBC(미국) · Claude API: 갈피 질문과 추천 후보 책 정보(내 목록에서 고를 때는 내 목록의 책 제목 포함)를 보내 책을 고르고 추천 이유를 만들어요.',
+        'Google LLC(미국) · Gemini API: 갈피 질문을 보내 후보 책을 찾아요. Claude가 응답하지 못할 때는 추천 후보 책 정보(내 목록에서 고를 때는 내 목록의 책 제목 포함)도 보내 책을 골라요.',
+        'Groq, Inc.(미국): Claude와 Gemini가 모두 응답하지 못할 때만, 갈피 추천 후보 중 책을 고르려고 질문과 후보 책 정보를 보내요.',
         'Cloudflare, Inc.(미국): 웹사이트를 전송하는 과정에서 접속 IP와 브라우저 정보가 처리돼요.',
         '브라우저 알림 서비스(Google, Apple, Mozilla 등, 미국): 알림을 켠 경우 알림 내용을 전달해요.',
       ],

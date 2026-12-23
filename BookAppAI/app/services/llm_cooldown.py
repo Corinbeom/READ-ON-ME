@@ -31,6 +31,10 @@ class ProviderCooldown:
     def succeeded(self) -> None:
         self.transient_failures = 0
 
+    def pause(self, seconds: float) -> None:
+        """Rest a provider that rejects us for a reason only its account owner can fix."""
+        self.blocked_until = max(self.blocked_until, time.monotonic() + seconds)
+
     def disable(self) -> None:
         """Stop retrying a configuration error until the process is restarted."""
         self.blocked_until = float("inf")
