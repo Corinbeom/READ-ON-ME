@@ -38,7 +38,18 @@ def desired_corpus(service):
             if pins:
                 return pins[0 if service == "backend" else 1]
     return os.environ.get("DESIRED_CORPUS", "d" * 64)
-if args[:2] == ["image", "inspect"]:
+store = Path("image-store.json")
+if args[0] == "images":
+    if os.getenv("FAIL_IMAGE_LIST"):
+        sys.exit(1)
+    for ref in json.loads(store.read_text()) if store.exists() else []:
+        if ref.startswith(args[-1] + "@"):
+            print(ref)
+elif args[:2] == ["image", "rm"]:
+    if os.getenv("FAIL_IMAGE_RM"):
+        sys.exit(1)
+    store.write_text(json.dumps([ref for ref in json.loads(store.read_text()) if ref != args[-1]]))
+elif args[:2] == ["image", "inspect"]:
     print(os.environ["LABELS"])
 elif args[0] == "inspect":
     if "project" in args[2]:
@@ -172,6 +183,49 @@ class PullServerReleaseTest(unittest.TestCase):
         self.assertTrue((self.root / ".oci-deploy/db-backup.dump").is_file())
         self.assertEqual(self.mutations(), [("stop", "backend"), ("stop", "ai"), ("up", "backend"), ("up", "ai")])
         self.assertEqual((self.root / "drain-events").read_text().splitlines(), ["pause", "resume"])
+
+    def store_images(self, *refs):
+        (self.root / "image-store.json").write_text(json.dumps(refs))
+
+    def stored_images(self):
+        return json.loads((self.root / "image-store.json").read_text())
+
+    @staticmethod
+    def image(service, number):
+        return f"{REGISTRY}/{service}@sha256:{number:064x}"
+
+    def test_success_keeps_only_the_running_and_previous_release_images(self):
+        previous = {"backend": self.image("spring", 1), "ai": self.image("ai", 1)}
+        (self.root / "containers.json").write_text(json.dumps(previous))
+        other = "ghcr.io/corinbeom/another-app/ai@sha256:" + "9" * 64
+        kept = [SPRING, AI, *previous.values(), "readonme-back:git-3547f88", other]
+        self.store_images(*kept, self.image("spring", 2), self.image("ai", 2), self.image("ai", 3))
+        result = self.deploy()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(self.stored_images(), kept)
+        self.assertIn("Removed 3 old release images", result.stdout)
+
+    def test_backlog_is_removed_a_few_images_at_a_time(self):
+        self.store_images(SPRING, AI, *(self.image("spring", n) for n in range(1, 11)))
+        self.assertEqual(self.deploy().returncode, 0)
+        self.assertEqual(len(self.stored_images()), 6)
+
+    def test_failed_release_removes_nothing(self):
+        images = [SPRING, AI, self.image("spring", 2), self.image("ai", 2)]
+        self.store_images(*images)
+        self.assertNotEqual(self.deploy(FAIL_AI="1").returncode, 0)
+        self.assertEqual(self.stored_images(), images)
+
+    def test_cleanup_failure_does_not_fail_the_published_release(self):
+        for failure in ("FAIL_IMAGE_RM", "FAIL_IMAGE_LIST"):
+            with self.subTest(failure):
+                self.setUp()
+                self.store_images(SPRING, AI, self.image("ai", 2))
+                result = self.deploy(**{failure: "1"})
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertIn("Could not remove old release images", result.stderr)
+                self.assertTrue((self.root / "deploy-status/server-release.json").exists())
+                self.assertFalse((self.root / ".oci-deploy/in-progress").exists())
 
     def test_waits_for_ai_release_verification_before_spring_availability(self):
         (self.root / "warm-failures").write_text("2")
