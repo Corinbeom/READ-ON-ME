@@ -19,9 +19,11 @@ import BookCarousel from '@/components/BookCarousel';
 import AppButton from '@/components/ui/AppButton';
 import HomeAiPrompt from '@/components/HomeAiPrompt';
 import GalpiAvailability from '@/components/GalpiAvailability';
+import HomeBestsellers from '@/components/HomeBestsellers';
 import HomeBookCollection from '@/components/HomeBookCollection';
 import HomeGalpiExample from '@/components/HomeGalpiExample';
 import HomeRecentBooks from '@/components/HomeRecentBooks';
+import SectionSource from '@/components/SectionSource';
 import TabScreen, { TabHeader } from '@/components/TabScreen';
 import { useColorScheme } from '@/hooks/useColorScheme';
 import { useWideLayout } from '@/hooks/useWideLayout';
@@ -89,13 +91,8 @@ export default function HomeScreen() {
           )}
         </View>
         {popular.books[0]?.loanRanking && (
-          <Text style={styles.birthYearHint}>
-            {[
-              popular.books[0].loanRanking.source,
-              popular.books[0].loanRanking.date && `${popular.books[0].loanRanking.date} 기준`,
-              popular.books[0].loanRanking.ageGroup ? `${popular.books[0].loanRanking.ageGroup}대` : '전체 연령',
-            ].filter(Boolean).join(' · ')}
-          </Text>
+          <SectionSource source={popular.books[0].loanRanking.source} date={popular.books[0].loanRanking.date}
+            note={popular.books[0].loanRanking.ageGroup ? `${popular.books[0].loanRanking.ageGroup}대` : '전체 연령'} />
         )}
         {isAuthenticated && !user?.birth_year && (
           <Text style={styles.birthYearHint}>
@@ -110,6 +107,8 @@ export default function HomeScreen() {
           error={popular.error} onRetry={popular.retry} loadingLabel="인기 책 목록을 불러오고 있어요"
         />
       </View>
+
+      <HomeBestsellers libraryBooks={popular.books} />
 
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center' }}>
         <AppButton title="의견 보내기" compact variant="ghost" onPress={() => router.push('/feedback')} />

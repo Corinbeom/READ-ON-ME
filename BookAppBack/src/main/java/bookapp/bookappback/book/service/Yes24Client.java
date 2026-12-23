@@ -1,6 +1,8 @@
 package bookapp.bookappback.book.service;
 
 import bookapp.bookappback.book.dto.Yes24BookInfo;
+import bookapp.bookappback.book.dto.Yes24Bestsellers;
+import bookapp.bookappback.library.service.LibraryLookupService;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -11,8 +13,10 @@ import org.springframework.web.util.HtmlUtils;
 import reactor.core.publisher.Mono;
 
 import java.time.Duration;
+import java.util.ArrayList;
+import java.util.List;
 
-/** 예스24 Open API 상품 상세 호출과 응답 해석. 캐시는 Yes24BookService가 맡는다. */
+/** 예스24 Open API 상품 상세·베스트셀러 호출과 응답 해석. 캐시는 각 서비스가 맡는다. */
 @Component
 public class Yes24Client {
 
@@ -24,6 +28,8 @@ public class Yes24Client {
 
     private static final String PRODUCT_URL = "https://www.yes24.com/";
     private static final String IMAGE_URL = "https://image.yes24.com/";
+    // 국내도서 종합 순위는 상위권에 수험서가 많아 "국내도서 > 소설/시/희곡"을 쓴다.
+    private static final String LITERATURE = "001001046";
 
     private final String apiKey;
     private final Duration timeout;
@@ -59,16 +65,9 @@ public class Yes24Client {
     }
 
     Yes24BookInfo parse(int status, String body, String isbn13) {
-        JsonNode response;
-        try {
-            response = objectMapper.readTree(body);
-        } catch (JsonProcessingException failure) {
-            throw new Yes24Exception("invalid_json_" + status);
-        }
+        JsonNode response = json(status, body);
         if (status == 404 && "GOODS_002".equals(response.path("errorCode").asText())) return null;
-        if (status != 200 || !response.path("success").asBoolean()) {
-            throw new Yes24Exception("http_" + status + "_" + response.path("errorCode").asText("unknown"));
-        }
+        requireSuccess(status, response);
         for (JsonNode item : response.path("data").path("items")) {
             String link = item.path("link").asText("");
             if (!isbn13.equals(item.path("isbn13").asText()) || !link.startsWith(PRODUCT_URL)) continue;
@@ -79,6 +78,50 @@ public class Yes24Client {
                     plainText(content.path("bookIntroduction")), plainText(content.path("tableOfContents")), link, covers(item));
         }
         return null;
+    }
+
+    /** 소설/시/희곡 종합 베스트셀러. 성인 상품과 ISBN·링크가 맞지 않는 항목은 빼므로 넉넉히 받는다. */
+    public Mono<List<Yes24Bestsellers.Entry>> bestsellers(int size) {
+        return webClient.get()
+                .uri(uri -> uri.path("/v1/category/bestseller").queryParam("categoryId", LITERATURE)
+                        .queryParam("pageSize", size * 2).build())
+                .header("X-Api-Key", apiKey)
+                .exchangeToMono(response -> response.bodyToMono(String.class).defaultIfEmpty("")
+                        .map(body -> parseBestsellers(response.statusCode().value(), body, size)))
+                .timeout(timeout);
+    }
+
+    private List<Yes24Bestsellers.Entry> parseBestsellers(int status, String body, int size) {
+        JsonNode response = json(status, body);
+        requireSuccess(status, response);
+        List<Yes24Bestsellers.Entry> books = new ArrayList<>();
+        for (JsonNode item : response.path("data").path("items")) {
+            String isbn13 = item.path("isbn13").asText("");
+            String title = item.path("title").asText("").strip();
+            String link = item.path("link").asText("");
+            String cover = item.path("cover").asText("");
+            int rank = item.path("sortOrder").asInt();
+            if (books.size() == size) break;
+            if (rank < 1 || title.isEmpty() || !LibraryLookupService.isIsbn13(isbn13) || !link.startsWith(PRODUCT_URL)
+                    || !"N".equals(item.path("adultYn").asText())) continue;
+            books.add(new Yes24Bestsellers.Entry(rank, isbn13, title, item.path("author").asText("").strip(),
+                    cover.startsWith(IMAGE_URL) ? cover : null, link));
+        }
+        return books;
+    }
+
+    private JsonNode json(int status, String body) {
+        try {
+            return objectMapper.readTree(body);
+        } catch (JsonProcessingException failure) {
+            throw new Yes24Exception("invalid_json_" + status);
+        }
+    }
+
+    private static void requireSuccess(int status, JsonNode response) {
+        if (status != 200 || !response.path("success").asBoolean()) {
+            throw new Yes24Exception("http_" + status + "_" + response.path("errorCode").asText("unknown"));
+        }
     }
 
     private static Yes24BookInfo.Covers covers(JsonNode item) {
