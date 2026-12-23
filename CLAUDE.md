@@ -108,7 +108,6 @@ cd BookAppFront && npx expo start
 | `NotificationService.java:40` | SSE 이미터 JVM 인메모리 (서버 1대 전제) | P0 |
 | `RecommendationService.java:46` | 전체 서재 메모리 적재 (`getAllUserLibrariesWeighted`) | P1 |
 | `AiSearchService.awaitProbe` | 갈피 가용성 확인의 `.block(4초)` 1곳 (연산자 타임아웃 3초 + 대기 상한). 검색 자체는 논블로킹 | P2 |
-| `BookAppAI/app/recommendation_service.py:27, 30` | 남은 `print()` 2곳 | P2 |
 
 해결됨(2026-12 확인): SentenceTransformer는 `_load_embedding_model()`에서 필요할 때 로드, AI 서버 스키마는 Alembic으로 관리.
 

@@ -20,6 +20,22 @@ GitHub Actions의 `Public uptime`이 15분마다 홈 HTML과 인기 도서 조�
 
 GitHub의 **Settings → Notifications → Actions**에서 이메일 수신을 설정합니다. 이메일을 시험할 때는 **Actions → Public uptime → Run workflow**에서 `test_notification`을 켭니다. 이 실행은 의도적으로 실패합니다. 실제 서비스 점검은 해당 옵션을 끈 채 실행합니다.
 
+## 지난 배포의 로그 보기
+
+Spring과 AI의 로그는 서버의 시스템 로그(journald)에 저장합니다. 배포로 컨테이너가 바뀌어도 남아 있어 이전 컨테이너의 로그까지 이어서 볼 수 있습니다. `docker logs`는 지금 컨테이너의 로그만 보여 줍니다.
+
+```sh
+ssh readonme-oci 'sudo journalctl CONTAINER_NAME=readonme-beta-backend-1 --since "2 days ago" --no-pager -o cat' | grep PopularNaru
+```
+
+운영 Compose의 `backend`와 `ai`에 `logging: {driver: journald}`가 있어야 하며, 컨테이너를 다시 만들 때 적용됩니다. 자동 배포는 운영 Compose 파일을 갱신하지 않으므로 직접 추가합니다. 로그가 디스크를 채우지 않도록 전체 크기를 500MB로 제한하고, 넘으면 오래된 로그부터 지워집니다.
+
+```sh
+sudo mkdir -p /etc/systemd/journald.conf.d
+printf '[Journal]\nStorage=persistent\nSystemMaxUse=500M\n' | sudo tee /etc/systemd/journald.conf.d/readonme.conf
+sudo systemctl restart systemd-journald
+```
+
 ## 최근 24시간의 갈피 추천
 
 OCI 접속 권한이 있는 Mac에서 아래 명령을 실행합니다. `readonme-oci`를 실제 SSH 호스트 또는 접속 설정 이름으로 바꿉니다.

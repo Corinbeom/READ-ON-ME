@@ -67,6 +67,14 @@ class PopularNaruBookSchedulerTest {
     }
 
     @Test
+    void aDayOfGraceKeepsMondayMorningQuietAndReportsWhatIsStillBehindOnTuesday() {
+        var snapshots = Stream.of(0, 10, 20, 30, 40, 50, 60).map(age -> at(age, age == 20 ? "2026-12-14T03:05+09:00" : AFTER)).toList();
+
+        assertEquals(List.of(), PopularRankingSchedule.overdue(snapshots, ZonedDateTime.parse("2026-12-21T09:00+09:00").minusHours(24)));
+        assertEquals(List.of(20), PopularRankingSchedule.overdue(snapshots, ZonedDateTime.parse("2026-12-22T09:00+09:00").minusHours(24)));
+    }
+
+    @Test
     void weeklyRefreshRunsOnKoreanTime() throws Exception {
         var schedule = PopularNaruBookScheduler.class.getMethod("weeklyRefresh").getAnnotation(Scheduled.class);
         assertEquals("Asia/Seoul", schedule.zone());

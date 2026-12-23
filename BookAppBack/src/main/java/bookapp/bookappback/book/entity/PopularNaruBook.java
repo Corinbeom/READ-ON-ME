@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import bookapp.bookappback.book.dto.LibraryBookDto;
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.annotations.ColumnDefault;
 
 import java.time.LocalDateTime;
 
@@ -49,6 +50,8 @@ public class PopularNaruBook {
     @Column(name = "book_image_url", insertable = false, updatable = false)
     private String legacyCover;
 
+    // 기본값이 없으면 개발 DB(ddl-auto=update)에 행이 있을 때 이 열을 추가하지 못한다.
+    @ColumnDefault("false")
     private boolean archived;
 
     @Column(length = 20)

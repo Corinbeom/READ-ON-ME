@@ -9,23 +9,17 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
-import java.time.DayOfWeek;
 import java.time.LocalDateTime;
-import java.time.LocalTime;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
-import java.time.temporal.TemporalAdjusters;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 @Slf4j
 @Component
 @RequiredArgsConstructor
 public class PopularNaruBookScheduler {
 
-    private static final List<Integer> AGE_GROUPS = List.of(0, 10, 20, 30, 40, 50, 60);
     private static final ZoneId KOREA = ZoneId.of("Asia/Seoul");
 
     private final PopularNaruBookRepository popularNaruBookRepository;
@@ -35,7 +29,7 @@ public class PopularNaruBookScheduler {
     public void initIfEmpty() {
         if (popularNaruBookRepository.count() == 0) {
             log.info("===== [PopularNaruBookScheduler] DB 비어있음 → 즉시 전체 나이대 데이터 수집 시작 =====");
-            fetchAndStore(AGE_GROUPS);
+            fetchAndStore(PopularRankingSchedule.AGE_GROUPS);
         } else {
             log.info("[PopularNaruBookScheduler] DB에 기존 나루 인기 도서 존재. 초기 로드 스킵.");
         }
@@ -63,17 +57,7 @@ public class PopularNaruBookScheduler {
 
     /** 가장 최근 월요일 3시 뒤로 갱신되지 않은 연령대만 가져온다. DB의 시각으로 판단해 재시작해도 이어진다. */
     void refreshOverdue(ZonedDateTime now) {
-        ZonedDateTime due = now.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY)).with(LocalTime.of(3, 0));
-        if (due.isAfter(now)) due = due.minusWeeks(1);
-        LocalDateTime dueOnServer = due.withZoneSameInstant(ZoneId.systemDefault()).toLocalDateTime();
-
-        Map<Integer, LocalDateTime> fetchedAt = new HashMap<>();
-        for (var snapshot : popularNaruBookRepository.findActiveSnapshots()) {
-            fetchedAt.put(snapshot.getAgeGroup(), snapshot.getFetchedAt());
-        }
-        List<Integer> overdue = AGE_GROUPS.stream()
-                .filter(age -> !fetchedAt.containsKey(age) || fetchedAt.get(age).isBefore(dueOnServer))
-                .toList();
+        List<Integer> overdue = PopularRankingSchedule.overdue(popularNaruBookRepository.findActiveSnapshots(), now);
         if (overdue.isEmpty()) return;
         log.info("===== [PopularNaruBookScheduler] 순위 갱신 시작 ageGroups={} =====", overdue);
         fetchAndStore(overdue);
