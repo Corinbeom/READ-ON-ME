@@ -1,6 +1,8 @@
 package bookapp.bookappback.book.controller;
 
+import bookapp.bookappback.book.dto.Yes24Bestsellers;
 import bookapp.bookappback.book.dto.Yes24BookInfo;
+import bookapp.bookappback.book.service.Yes24BestsellerService;
 import bookapp.bookappback.book.service.Yes24BookService;
 import bookapp.bookappback.library.FakeRedis;
 import org.junit.jupiter.api.BeforeEach;
@@ -14,6 +16,7 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import reactor.core.publisher.Mono;
 
+import java.util.List;
 import java.util.Optional;
 
 import static org.hamcrest.Matchers.nullValue;
@@ -33,6 +36,7 @@ class Yes24BookControllerTest {
     @Autowired MockMvc mvc;
     @MockitoBean StringRedisTemplate redis;
     @MockitoBean Yes24BookService yes24Books;
+    @MockitoBean Yes24BestsellerService yes24Bestsellers;
 
     @BeforeEach
     void setUp() {
@@ -60,6 +64,18 @@ class Yes24BookControllerTest {
         var pending = mvc.perform(get(PATH)).andExpect(request().asyncStarted()).andReturn();
         mvc.perform(asyncDispatch(pending)).andExpect(status().isOk())
                 .andExpect(jsonPath("$.data").value(nullValue()));
+    }
+
+    @Test
+    void visitorsGetTheBestsellers() throws Exception {
+        when(yes24Bestsellers.find()).thenReturn(Mono.just(Optional.of(new Yes24Bestsellers("2026-12-23", List.of(
+                new Yes24Bestsellers.Entry(1, "9788937460586", "싯다르타", "헤르만 헤세 저", null, "https://www.yes24.com/product/goods/1"))))));
+
+        var pending = mvc.perform(get("/api/books/bestsellers")).andExpect(request().asyncStarted()).andReturn();
+        mvc.perform(asyncDispatch(pending)).andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.asOf").value("2026-12-23"))
+                .andExpect(jsonPath("$.data.books[0].rank").value(1))
+                .andExpect(jsonPath("$.data.books[0].isbn13").value("9788937460586"));
     }
 
     @Test

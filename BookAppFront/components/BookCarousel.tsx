@@ -12,7 +12,7 @@ import ScreenState from '@/components/ui/ScreenState';
 import AppButton from '@/components/ui/AppButton';
 import BookCover from '@/components/BookCover';
 
-type CarouselBook = HomeBook & Partial<Pick<Book, 'id' | 'isbn10' | 'loanRanking' | 'publisher'>>;
+type CarouselBook = HomeBook & Partial<Pick<Book, 'id' | 'isbn10' | 'loanRanking' | 'publisher'>> & { rankLabel?: string; badge?: string };
 
 interface BookCarouselProps {
   title: React.ReactNode;
@@ -41,10 +41,12 @@ const BookCarousel: React.FC<BookCarouselProps> = ({
       <>
         <BookCover uri={item.thumbnail} lookupIsbn={lookupCovers ? isbn13 : undefined} style={styles.bookThumbnail} />
         {item.loanRanking && <Text style={styles.bookAuthor}>{item.loanRanking.rank}위 · {item.loanRanking.count}회 대출</Text>}
+        {item.rankLabel && <Text style={styles.bookAuthor}>{item.rankLabel}</Text>}
         <Text style={styles.bookTitle} numberOfLines={2}>{item.title}</Text>
         <Text style={styles.bookAuthor} numberOfLines={1}>
           {Array.isArray(item.authors) ? item.authors.join(', ') : item.authors || item.publisher}
         </Text>
+        {item.badge && <Text style={styles.badge}>{item.badge}</Text>}
       </>
     );
 
