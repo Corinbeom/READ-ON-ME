@@ -23,6 +23,8 @@ services:
   backend:
     image: readonme-back:beta-20261119-keyword-share
     restart: unless-stopped
+    # The default log file is deleted with the container on every deploy; the host journal is not.
+    logging: {driver: journald}
     mem_limit: 448m
     memswap_limit: 768m
     environment:
@@ -73,6 +75,7 @@ services:
   ai:
     image: readonme-ai:beta-20261119-keyword-share
     restart: unless-stopped
+    logging: {driver: journald}
     mem_limit: 192m
     memswap_limit: 384m
     environment:
