@@ -239,7 +239,8 @@ async def search_reviewed(db, query, outcome=None, *, index=None, timings=None):
     intent = await IntentAnalyzer().analyze(query)
     winners = award_candidates(query)
     practical = intent.requested_form == "PRACTICAL" or (
-        intent.requested_form != "STORY" and (intent.domain in {"비즈니스", "금융", "심리", "자기계발"} or "저축" in query)
+        intent.requested_form != "STORY" and "이야기" not in query
+        and (intent.domain in {"비즈니스", "금융", "심리", "자기계발"} or "저축" in query)
     )
     editions = []
     for isbn, edition in index.items():
