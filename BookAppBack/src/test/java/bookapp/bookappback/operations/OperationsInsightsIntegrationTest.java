@@ -251,6 +251,7 @@ class OperationsInsightsIntegrationTest {
         ValueOperations<String, String> values = mock(ValueOperations.class);
         when(redis.opsForValue()).thenReturn(values);
         when(values.get(anyString())).thenReturn("990");
+        when(values.get(RankingModelCheck.KEY)).thenReturn("HTTP_401|1|2026-12-24T00:00:00Z");
         LocalDateTime at = LocalDateTime.now().minusHours(2);
         for (int i = 0; i < 10; i++) job(9, i < 2 ? "FAILED" : "SUCCEEDED", i < 2 ? null : "MODEL", "CORPUS", at.plusMinutes(i), "q" + i);
         jdbc.sql("DELETE FROM popular_naru_books").update();
@@ -267,7 +268,8 @@ class OperationsInsightsIntegrationTest {
                 .andExpect(jsonPath("$.data[1].key").value("naru-quota"))
                 .andExpect(jsonPath("$.data[1].level").value("critical"))
                 .andExpect(jsonPath("$.data[2].key").value("popular-ranking"))
-                .andExpect(jsonPath("$.data[2].title").value("인기 도서 순위 1개가 갱신되지 않았어요"));
+                .andExpect(jsonPath("$.data[2].title").value("인기 도서 순위 1개가 갱신되지 않았어요"))
+                .andExpect(jsonPath("$.data[3].key").value("ranking-model"));
         mvc.perform(post("/api/operations/alerts/test-push").with(user(principal(5L))))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.ok").value(0));

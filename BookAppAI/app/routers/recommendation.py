@@ -11,6 +11,7 @@ from app.schemas import ContentRecommendRequest, PickFromListRequest
 from app.security import require_internal_token
 from app.services.answer_polish import for_readers
 from app.services.list_pick import pick_from_list as pick_reviewed_list
+from app.services.ranking_model_check import check_ranking_model
 from app.services.reviewed_release import configured_release, verified_index
 
 router = APIRouter()
@@ -20,6 +21,11 @@ MIN_LIST_BOOKS = 2
 @router.post("/recommendations/content", response_model=List[str])
 async def get_content_recommendations(request: ContentRecommendRequest):
     return []
+
+
+@router.post("/api/ai/ranking-model-check", dependencies=[Depends(require_internal_token)])
+async def ranking_model_check():
+    return {"status": await check_ranking_model()}
 
 
 @router.post("/api/ai/pick-from-list", dependencies=[Depends(require_internal_token)])

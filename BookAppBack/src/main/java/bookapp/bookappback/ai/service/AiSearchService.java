@@ -23,6 +23,7 @@ public class AiSearchService {
 
     private static final Duration PROBE_TIMEOUT = Duration.ofSeconds(3);
     private static final Duration PROBE_WAIT_CAP = Duration.ofSeconds(4);
+    private static final Duration MODEL_CHECK_TIMEOUT = Duration.ofSeconds(20);
 
     private final WebClient webClient;
     private final String internalToken;
@@ -89,6 +90,17 @@ public class AiSearchService {
             log.warn("ai_probe_wait_capped cap_ms={} error={}", PROBE_WAIT_CAP.toMillis(), e.toString());
             return fallback;
         }
+    }
+
+    /** OK when the first-choice ranking model answered; otherwise why it did not. An error means the AI server itself could not say. */
+    public Mono<String> rankingModelStatus() {
+        return webClient.post().uri("/api/ai/ranking-model-check")
+                .header("X-Internal-Token", internalToken)
+                .retrieve().bodyToMono(com.fasterxml.jackson.databind.JsonNode.class)
+                .map(body -> body.path("status").asText())
+                .filter(status -> !status.isBlank())
+                .switchIfEmpty(Mono.error(new IllegalStateException("AI server returned no model status")))
+                .timeout(MODEL_CHECK_TIMEOUT);
     }
 
     public Mono<List<?>> search(String query) {

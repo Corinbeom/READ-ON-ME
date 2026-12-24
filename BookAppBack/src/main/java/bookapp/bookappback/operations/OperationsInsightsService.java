@@ -58,15 +58,17 @@ public class OperationsInsightsService {
     private final StringRedisTemplate redis;
     private final OperationsAccess access;
     private final PopularNaruBookRepository popularBooks;
+    private final RankingModelCheck rankingModel;
     private final long naruDailyLimit;
 
     public OperationsInsightsService(JdbcClient jdbc, StringRedisTemplate redis, OperationsAccess access,
-                                     PopularNaruBookRepository popularBooks,
+                                     PopularNaruBookRepository popularBooks, RankingModelCheck rankingModel,
                                      @Value("${library.api.daily-limit:25000}") long naruDailyLimit) {
         this.jdbc = jdbc;
         this.redis = redis;
         this.access = access;
         this.popularBooks = popularBooks;
+        this.rankingModel = rankingModel;
         this.naruDailyLimit = naruDailyLimit;
     }
 
@@ -216,7 +218,7 @@ public class OperationsInsightsService {
                 attention.newFeedback(), attention.oldestNewFeedbackAt(),
                 OperationsAlerts.latestComplete(growth(now).cohorts()),
                 PopularRankingSchedule.overdue(popularBooks.findActiveSnapshots(),
-                        now.minusHours(OperationsAlerts.RANKING_GRACE_HOURS)));
+                        now.minusHours(OperationsAlerts.RANKING_GRACE_HOURS)), rankingModel.current());
         return OperationsAlerts.evaluate(signals, now);
     }
 
