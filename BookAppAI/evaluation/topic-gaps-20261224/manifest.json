@@ -1,0 +1,2027 @@
+[
+ {
+  "isbn": "9788937417801",
+  "field": "title",
+  "value": "조선잡사",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000833828",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788937417801",
+  "field": "authors",
+  "value": "강문종 외 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000833828",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788937417801",
+  "field": "contents",
+  "value": "조선 시대 보통 사람들이 무슨 일을 해서 먹고살았는지 67가지 직업으로 살펴본다. 강문종을 비롯한 한국학 연구자들이 삯바느질꾼과 화장품을 팔던 매분구, 호랑이를 잡던 착호갑사, 심마니, 소방 일을 맡은 금화군, 소설을 읽어 주던 전기수 등을 소개한다. 선비와 농부에 가려진 시장과 뒷골목, 바다의 노동을 들여다볼 수 있다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261224/summaries.json#9788937417801",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791159256189",
+  "field": "title",
+  "value": "시시콜콜한 조선의 일기들",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000262386",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791159256189",
+  "field": "authors",
+  "value": "박영서 지음",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000262386",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791159256189",
+  "field": "contents",
+  "value": "조선 사람들이 남긴 개인 일기를 통해 그들의 하루와 속마음을 읽는 책이다. 박영서는 과거 시험장에서 벌어진 일, 갓 관직에 나간 이들의 고생, 탐관오리를 향한 분노, 암행어사가 된 사람의 사정, 가족 사이의 갈등과 땅 문제를 다룬다. 왕조의 공식 기록에는 잘 드러나지 않는 생활과 감정에 초점을 맞춘다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261224/summaries.json#9791159256189",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791156121626",
+  "field": "title",
+  "value": "역사책에 없는 조선사 : 유생들의 일기에서 엿본 조선 사람들의 희로애락",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000099785",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791156121626",
+  "field": "authors",
+  "value": "이상호;이정철 [공]지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000099785",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791156121626",
+  "field": "contents",
+  "value": "경상도 유학자들이 쓴 일기 20권에서 조선 사람들의 일상을 찾아낸 책이다. 이상호와 이정철은 무거운 세금, 병자호란 뒤 돌아온 여성들의 처지, 노비와 혼인한 사람의 삶, 가마를 메야 했던 승려, 호패 제도를 둘러싼 반발, 살인 사건 처리 과정을 이야기한다. 나라의 제도가 개인의 삶에 어떻게 닿았는지 보여 준다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261224/summaries.json#9791156121626",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788959894543",
+  "field": "title",
+  "value": "조선시대 살아보기 : 우리가 미처 몰랐던 조선생활사",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000822106",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788959894543",
+  "field": "authors",
+  "value": "반주원 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000822106",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788959894543",
+  "field": "contents",
+  "value": "왕과 정치 사건 대신 조선 시대 사람들이 어떻게 씻고 먹고 입고 놀았는지를 주제별로 설명한다. 반주원은 곡물 가루로 하던 목욕과 버드나무 가지 양치, 여름 보양식과 얼음 창고, 김장과 온돌, 남녀의 옷차림, 이혼 기록, 노인을 대하는 제도 등을 다룬다. 조선에 머문 외국인의 눈에 비친 모습도 소개한다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261224/summaries.json#9788959894543",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788976965448",
+  "field": "title",
+  "value": "조선의 일상, 법정에 서다",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000102047",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788976965448",
+  "field": "authors",
+  "value": "한국고문서학회 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000102047",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788976965448",
+  "field": "contents",
+  "value": "조선 시대 사람들이 무엇 때문에 다투고 재판까지 갔는지를 고문서로 살펴본 생활사 책이다. 한국고문서학회 연구자들이 매매와 상속 분쟁, 첩이 낳은 자녀의 신분 문제, 묘지 다툼, 마을의 물싸움 사례를 풀이한다. 당시 법정의 모습과 소송 절차, 수령의 재판, 변호사 구실을 하던 사람들도 설명한다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261224/summaries.json#9788976965448",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788954689878",
+  "field": "title",
+  "value": "한양의 도시인 : 선비는 연애하고 노비는 시를 짓네",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000323842",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788954689878",
+  "field": "authors",
+  "value": "안대회 지음",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000323842",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788954689878",
+  "field": "contents",
+  "value": "18~19세기 한양에 살던 사람들의 취향과 연애, 돈벌이를 당대 문헌과 한시로 그려 낸 책이다. 안대회는 서울 음식을 유난히 좋아한 미식가 심노숭, 시를 지은 나무꾼 노비 정초부, 비구니와 사랑에 빠진 부자 남휘를 소개한다. 명품과 사치, 밤늦게 문을 연 술집, 골목 사람들을 통해 상업 도시로 변해 가던 조선을 보여 준다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261224/summaries.json#9788954689878",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788993119572",
+  "field": "title",
+  "value": "조선 노비들, 천하지만 특별한",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000062015",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788993119572",
+  "field": "authors",
+  "value": "김종성 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000062015",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788993119572",
+  "field": "contents",
+  "value": "노비 열여덟 명의 이야기로 조선 노비의 삶과 제도를 설명하는 책이다. 김종성은 학문으로 선비들의 존경을 받은 박인수, 재상에 오른 반석평, 노비가 된 경혜공주 등을 통해 노비가 되는 이유와 결혼, 직업, 재산, 의무, 신분에서 벗어나는 길을 살핀다. 머슴이나 서양의 노예, 농노와 무엇이 달랐는지도 비교한다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261224/summaries.json#9788993119572",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791191438109",
+  "field": "title",
+  "value": "조선의 살림하는 남자들",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000837060",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791191438109",
+  "field": "authors",
+  "value": "정창권 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000837060",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791191438109",
+  "field": "contents",
+  "value": "조선 시대 양반 남자들이 집안일을 얼마나 맡았는지 일기와 편지로 확인하는 책이다. 정창권은 농사 관리와 가축 기르기, 음식 만들기와 장 담그기, 재산 늘리기, 노비 관리, 제사와 손님맞이를 차례로 살펴본다. 살림을 여자만의 일로 보는 생각이 조선 시대 내내 당연했던 것은 아니라고 주장한다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261224/summaries.json#9791191438109",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788984355811",
+  "field": "title",
+  "value": "조선의 밥상 : 우리의 밥상은 어떻게 만들어져 왔을까",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000338917",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788984355811",
+  "field": "authors",
+  "value": "김상보 지음",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000338917",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788984355811",
+  "field": "contents",
+  "value": "임진왜란 이후부터 구한말까지 조선 사람들이 무엇을 어떻게 먹었는지 정리한 음식문화사다. 김상보는 궁중과 양반가, 중인의 상차림 차이와 음양오행에 바탕을 둔 식사, 혼례와 제사 음식, 장터 국밥과 술집, 여성들의 화전놀이를 다룬다. 쌀과 소금, 젓갈, 장 같은 기본 식품과 개별 음식도 설명한다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261224/summaries.json#9788984355811",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788996123965",
+  "field": "title",
+  "value": "68년의 나날들, 조선의 일상사/",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000028467",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788996123965",
+  "field": "authors",
+  "value": "문숙자 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000028467",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788996123965",
+  "field": "contents",
+  "value": "무관 노상추가 68년 동안 쓴 일기로 조선 후기 한 사람과 집안의 생애를 되살린 책이다. 문숙자는 출산과 죽음, 혼인과 재혼, 아내와 첩, 무과 준비와 급제, 관직 생활, 은퇴한 뒤의 귀향을 따라간다. 경상도 선산에 살던 가족과 친척, 이웃, 하인의 생활이 함께 나와 당시 마을의 모습도 알 수 있다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261224/summaries.json#9788996123965",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788993905335",
+  "field": "title",
+  "value": "조선 여성의 일생 /",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000040282",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788993905335",
+  "field": "authors",
+  "value": "규장각한국학연구원 엮음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000040282",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788993905335",
+  "field": "contents",
+  "value": "조선 시대 여성들이 어떤 삶을 살았는지 여러 연구자가 주제를 나누어 쓴 책이다. 규장각한국학연구원이 엮었으며 신사임당의 이미지가 만들어진 과정, 여성 지식인과 기생, 베 짜기와 삯바느질 같은 노동, 혼인과 제사의 규칙을 다룬다. 이름난 인물뿐 아니라 평범한 여성의 생활과 여성을 향한 통제도 살펴본다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261224/summaries.json#9788993905335",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791189946845",
+  "field": "title",
+  "value": "(한 권으로 읽는)쇄미록",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000835995",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791189946845",
+  "field": "authors",
+  "value": "오희문 지음;신병주 해설",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000835995",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791189946845",
+  "field": "contents",
+  "value": "16세기 양반 오희문이 임진왜란을 피해 전라도, 충청도, 강원도를 떠돌며 9년 3개월 동안 쓴 일기를 한 권으로 엮었다. 가족의 생사를 모르던 불안과 전염병, 먹고살 걱정, 의병 소식, 어머니와 다시 만난 일이 이어진다. 신병주의 해설이 실려 있으며, 싸움에 나서지 않은 사람의 눈으로 전쟁 중의 일상을 보여 준다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261224/summaries.json#9791189946845",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791166840487",
+  "field": "title",
+  "value": "조선 사람들, 자기 삶을 고백하다",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000285363",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791166840487",
+  "field": "authors",
+  "value": "정우봉 지음",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000285363",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791166840487",
+  "field": "contents",
+  "value": "조선 시대 일기와 자서전에서 개인의 고백을 골라 읽는 책이다. 정우봉은 전란을 겪은 남평 조씨와 굶주린 하급 병사, 유배지의 심노숭, 서얼 지식인 이덕무, 바다에서 표류한 장한철의 기록을 소개한다. 전쟁과 유배, 신분의 벽, 죽을 고비, 그리움과 사랑이라는 주제로 여러 처지의 사람들이 느낀 감정을 들려준다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261224/summaries.json#9791166840487",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788991205192",
+  "field": "title",
+  "value": "성균관의 공부벌레들 :조선 최고 두뇌들의 성균관 생활기 /",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000054095",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788991205192",
+  "field": "authors",
+  "value": "이한 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000054095",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788991205192",
+  "field": "contents",
+  "value": "조선 최고 교육기관이던 성균관에서 유생들이 어떻게 공부하고 생활했는지 그린 책이다. 이한은 입학 자격과 신입생 신고식, 출석을 속이는 요령, 잇따른 시험, 학생 식당의 밥과 술자리를 이야기한다. 과거 준비에 시달리면서도 꾀를 부리고 사건을 일으키던 젊은이들의 모습을 오늘날 학교생활에 견주어 설명한다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261224/summaries.json#9788991205192",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791158666316",
+  "field": "title",
+  "value": "옛 편지로 읽는 조선 사람의 감정 : 부안김씨 간찰",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000257199",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791158666316",
+  "field": "authors",
+  "value": "전경목 지음",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000257199",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791158666316",
+  "field": "contents",
+  "value": "전라도 부안김씨 집안에 전해 온 옛 편지에서 조선 양반의 감정을 읽어 낸 책이다. 전경목은 욕망과 슬픔, 짜증, 억울함, 공포, 불안, 뻔뻔함이라는 일곱 가지 감정을 골랐다. 첩을 들이려는 속셈, 가족을 잃은 마음, 끝없는 청탁, 굶주림과 돌림병, 유배 생활이 담긴 편지를 풀이하고 원문도 부록으로 실었다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261224/summaries.json#9791158666316",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788954637954",
+  "field": "title",
+  "value": "전쟁은 여자의 얼굴을 하지 않았다",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000082230",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788954637954",
+  "field": "authors",
+  "value": "스베틀라나 알렉시예비치 지음;박은정 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000082230",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788954637954",
+  "field": "contents",
+  "value": "제2차 세계대전에 참전한 여성 200여 명의 말을 모은 기록이다. 벨라루스 작가 스베틀라나 알렉시예비치는 저격수로 싸우거나 탱크를 몰고 병원에서 일한 이들을 만나 사람을 죽이는 법을 배운 경험과 전쟁이 끝난 뒤의 변화를 듣는다. 검열로 빠졌던 내용도 실어, 승리 중심의 전쟁 이야기에서 빠졌던 여성들의 경험을 전한다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261224/summaries.json#9788954637954",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791193128787",
+  "field": "title",
+  "value": "(수천 년 세계사의 흐름이 통째로 이해되는)요즘 어른을 위한 최소한의 전쟁사",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000401322",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791193128787",
+  "field": "authors",
+  "value": "김봉중 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000401322",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791193128787",
+  "field": "contents",
+  "value": "기원전부터 우크라이나 전쟁까지 18개의 전쟁으로 세계사의 흐름을 설명하는 입문서다. 김봉중은 두 차례 세계대전과 페르시아 전쟁, 백년전쟁, 미국 남북전쟁, 베트남 전쟁, 보스니아 전쟁 등이 왜 일어났고 무엇을 바꾸었는지 이야기한다. 돈과 패권, 내전, 문명의 변화처럼 주제별로 묶어 전쟁의 배경을 살핀다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261224/summaries.json#9791193128787",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791192085265",
+  "field": "title",
+  "value": "거의 모든 전쟁의 역사",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000840529",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791192085265",
+  "field": "authors",
+  "value": "제러미 블랙 지음;유나영 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000840529",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791192085265",
+  "field": "contents",
+  "value": "전쟁의 기원부터 앞으로의 전쟁까지 짧은 장으로 나누어 훑는 세계 전쟁사다. 제러미 블랙은 고대 이집트와 중국, 로마, 십자군, 몽골, 임진왜란, 나폴레옹의 전쟁, 19세기 제국주의를 차례로 다룬다. 성과 화약 무기, 요새, 바다의 지배권이 싸우는 방식을 어떻게 바꾸었는지도 설명하며 서구 바깥의 전쟁까지 살펴본다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261224/summaries.json#9791192085265",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788993952858",
+  "field": "title",
+  "value": "극한의 경험  : 유발 하라리의 전쟁 문화사",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000822684",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788993952858",
+  "field": "authors",
+  "value": "유발 하라리 지음 ;김희주 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000822684",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788993952858",
+  "field": "contents",
+  "value": "전쟁을 겪으면 남들이 모르는 진실을 깨닫는다는 생각이 언제, 어떻게 생겨났는지 추적한 문화사다. 유발 하라리는 15세기부터 현대까지 군인들이 남긴 회고록을 살피며 몸의 경험과 정신을 바라보는 관점의 변화를 짚는다. 이런 변화가 일반 병사의 지위와 군사 이론, 전쟁을 둘러싼 정치에 미친 영향도 설명한다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261224/summaries.json#9788993952858",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791190955461",
+  "field": "title",
+  "value": "폭격기의 달이 뜨면",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000838734",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791190955461",
+  "field": "authors",
+  "value": "에릭 라슨 지음;이경남 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000838734",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791190955461",
+  "field": "contents",
+  "value": "처칠이 총리가 된 1940년 5월부터 일 년 동안 독일의 공습을 견딘 영국을 그린 역사 논픽션이다. 에릭 라슨은 영국과 독일, 미국 지도자들의 판단과 두 나라 공군의 싸움을 시간 순서로 따라간다. 폭격당한 도시와 사이렌 소리, 달 밝은 밤을 두려워하던 시민들의 생활도 함께 담아 전쟁 속 일상을 보여 준다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261224/summaries.json#9791190955461",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788967358716",
+  "field": "title",
+  "value": "피에 젖은 땅 : 스탈린과 히틀러 사이의 유럽",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000835426",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788967358716",
+  "field": "authors",
+  "value": "티머시 스나이더 지음;함규진 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000835426",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788967358716",
+  "field": "contents",
+  "value": "스탈린과 히틀러가 지배하던 시기에 두 세력 사이의 동유럽에서 벌어진 대량 학살을 다룬 역사서다. 티머시 스나이더는 소련이 일으킨 굶주림과 숙청, 독소 불가침 조약, 홀로코스트, 전쟁 전후의 인종 청소를 이어서 설명한다. 여러 언어로 된 기록보관소 자료를 바탕으로 두 체제의 폭력을 함께 살펴본다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261224/summaries.json#9788967358716",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788971996041",
+  "field": "title",
+  "value": "가라앉은 자와 구조된 자 /",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000814831",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788971996041",
+  "field": "authors",
+  "value": "프리모 레비 지음;",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000814831",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788971996041",
+  "field": "contents",
+  "value": "아우슈비츠에서 살아남은 프리모 레비가 오랜 세월이 지난 뒤 수용소의 폭력을 분석한 에세이다. 기억이 바뀌는 문제, 가해자와 피해자 사이의 회색지대, 살아남은 사람의 수치심, 말이 통하지 않는 고통, 독일인들이 보낸 편지를 다룬다. 겪은 일을 증언하는 데서 나아가 권력이 인간을 어떻게 무너뜨리는지 묻는다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261224/summaries.json#9788971996041",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788994752792",
+  "field": "title",
+  "value": "산둥 수용소",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#CEM000269401",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788994752792",
+  "field": "authors",
+  "value": "랭던 길키 지음;이선숙 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#CEM000269401",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788994752792",
+  "field": "contents",
+  "value": "제2차 세계대전 때 일본이 중국 산둥에 세운 수용소에 갇힌 서양인들의 생활을 기록한 회고록이다. 그곳에 있던 신학자 랭던 길키는 지식인과 종교인을 포함한 이천여 명이 부족한 물자 속에서 작은 사회를 꾸리는 모습을 관찰한다. 서로 돕는 용기와 이기심이 부딪히는 순간을 통해 도덕과 인간 본성을 묻는다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261224/summaries.json#9788994752792",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788958624042",
+  "field": "title",
+  "value": "구술사로 읽는 한국전쟁/",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000047573",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788958624042",
+  "field": "authors",
+  "value": "한국구술사학회 편",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000047573",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788958624042",
+  "field": "contents",
+  "value": "한국전쟁을 겪은 보통 사람들의 말로 전쟁을 다시 살펴본 책이다. 한국구술사학회 연구자들이 쓴 아홉 편의 글에 서울에 남은 시민과 철원 주민, 대전형무소에서 사라진 사람들, 빨치산과 의용군, 전쟁으로 남편을 잃은 여성, 월북자 가족의 경험이 나온다. 피란과 학살, 낙인이 삶을 어떻게 바꾸었는지 보여 준다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261224/summaries.json#9788958624042",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788954645577",
+  "field": "title",
+  "value": "아연 소년들",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000090187",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788954645577",
+  "field": "authors",
+  "value": "스베틀라나 알렉시예비치 지음 ;박은정 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000090187",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788954645577",
+  "field": "contents",
+  "value": "소련이 벌인 아프가니스탄 전쟁에 참전한 이들과 전사자의 어머니들을 인터뷰한 기록이다. 스베틀라나 알렉시예비치는 아연관에 실려 돌아온 젊은 병사들의 사연과 전장의 실상, 남은 가족의 슬픔을 전한다. 영웅담으로 꾸며진 전쟁에 의문을 던지며, 이 책 때문에 작가가 겪은 재판 기록도 함께 실었다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261224/summaries.json#9788954645577",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788992053280",
+  "field": "title",
+  "value": "참호에 갇힌 제1차 세계대전 :트렌치 코트에 낭만은 없었다 /",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000032888",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788992053280",
+  "field": "authors",
+  "value": "존 엘리스 지음 ;",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000032888",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788992053280",
+  "field": "contents",
+  "value": "제1차 세계대전을 참호 속 병사들의 생활로 들여다본 책이다. 존 엘리스는 통계와 보고서, 편지, 문학 작품을 바탕으로 질병과 공포, 무모한 돌격, 식사와 배설, 고향에서 온 편지, 전우 관계를 다룬다. 정치나 전술보다 참호에서 네 해를 버틴 사람들의 몸과 마음에 집중하며 당시의 사진 자료도 보여 준다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261224/summaries.json#9788992053280",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791197791703",
+  "field": "title",
+  "value": "지금 다시, 헌법",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000402358",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791197791703",
+  "field": "authors",
+  "value": "차병직,윤재왕,윤지영 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000402358",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791197791703",
+  "field": "contents",
+  "value": "대한민국 헌법을 전문부터 부칙까지 조문 순서대로 풀이한 시민용 해설서다. 차병직과 윤재왕, 윤지영은 각 조항이 만들어진 까닭과 뜻을 쉬운 말과 사례로 설명하고, 사회에서 의견이 갈리는 문제도 짚는다. 기본권과 국회, 대통령, 법원, 헌법재판소, 지방자치를 두루 다루며 대통령 파면과 선거 연령 변경도 반영했다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261224/summaries.json#9791197791703",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791139717013",
+  "field": "title",
+  "value": "일생에 한번은 헌법을 읽어라",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000850790",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791139717013",
+  "field": "authors",
+  "value": "이효원 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000850790",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791139717013",
+  "field": "contents",
+  "value": "헌법을 처음 읽는 사람을 위해 130개 조문의 의미를 일상과 연결해 설명한 책이다. 헌법학자 이효원은 사는 곳과 직업을 고를 자유, 사생활, 평등과 정의에서 시작해 국회와 정부, 법원, 헌법재판소, 경제 조항까지 살펴본다. 헌법을 읽으며 어떤 사회에서 어떻게 살고 싶은지 돌아보자고 권한다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261224/summaries.json#9791139717013",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788959064588",
+  "field": "title",
+  "value": "헌법 쉽게 읽기",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000823842",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788959064588",
+  "field": "authors",
+  "value": "김광민 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000823842",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788959064588",
+  "field": "contents",
+  "value": "헌법 제1장과 제2장의 조항을 생활 속 문제로 풀어 쓴 기본권 안내서다. 변호사 김광민은 민주공화국의 뜻, 안락사와 평등, 변호인의 도움을 받을 권리, 스마트폰 감시와 사생활, 양심적 병역거부 같은 주제를 다룬다. 법을 잘 모르는 시민이 자기 권리를 알고 권력을 살필 수 있도록 쉬운 말로 설명한다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261224/summaries.json#9788959064588",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791160940121",
+  "field": "title",
+  "value": "헌법의 상상력 : 어느 민주공화국의 역사",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000088709",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791160940121",
+  "field": "authors",
+  "value": "심용환 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000088709",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791160940121",
+  "field": "contents",
+  "value": "1948년 제헌헌법부터 1987년 헌법까지 아홉 번의 개정을 따라가며 한국 현대사를 읽는 책이다. 심용환은 이승만 시대의 개헌을 비롯해 헌법이 바뀐 배경과 그 안에 담으려 한 가치를 설명한다. 미국의 건국과 독일 바이마르공화국 등 다른 나라의 사례, 국가와 법을 다룬 고전도 나란히 놓고 비교한다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261224/summaries.json#9791160940121",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788934940647",
+  "field": "title",
+  "value": "헌법의 자리",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#CEM000902578",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788934940647",
+  "field": "authors",
+  "value": "박한철 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#CEM000902578",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788934940647",
+  "field": "contents",
+  "value": "헌법재판소장을 지낸 박한철이 주요 재판 13건을 통해 헌법이 사회에서 하는 일을 설명한다. 제대 군인 가산점과 수도 이전, 호주제, 긴급조치, 정당 해산, 대통령 탄핵, 낙태죄 사건의 쟁점을 다룬다. 다수의견과 반대 논리를 함께 소개하고 결정 이후의 변화까지 살펴 자유와 평등이 부딪힐 때 생각할 거리를 준다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261224/summaries.json#9788934940647",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788954684200",
+  "field": "title",
+  "value": "최소한의 선의",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000838689",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788954684200",
+  "field": "authors",
+  "value": "문유석 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000838689",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788954684200",
+  "field": "contents",
+  "value": "판사 출신 작가 문유석이 헌법의 눈으로 인간의 존엄과 자유, 평등을 생각해 보는 에세이다. 사형 제도와 자신을 해칠 자유, 범죄자에게도 권리를 보장하는 이유, 과잉금지의 원칙, 공정을 둘러싼 갈등을 다룬다. 의견이 다른 사람들이 함께 살려면 어떤 약속을 공유해야 하는지 법의 사고방식으로 풀어 간다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261224/summaries.json#9788954684200",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788932320045",
+  "field": "title",
+  "value": "대한민국을 발칵 뒤집은 헌법재판소 결정 20 : 한국 사회를 뒤흔든 사건 합헌에서 위헌까지",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000146216",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788932320045",
+  "field": "authors",
+  "value": "김광민 지음",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000146216",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788932320045",
+  "field": "contents",
+  "value": "한국 사회를 바꾼 헌법재판소 결정 20건을 사건별로 설명한 책이다. 변호사 김광민은 동성동본 혼인 금지와 수도 이전, 호주제, 긴급조치, 친일 재산, 남성의 병역의무, 야간 집회, 재외국민의 투표권 등을 다룬다. 결정에 담긴 법적 판단과 함께 당시 찬반이 어떻게 갈렸고 그 뒤 사회가 어떻게 달라졌는지 살펴본다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261224/summaries.json#9788932320045",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788954677257",
+  "field": "title",
+  "value": "천문학자는 별을 보지 않는다",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000844186",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788954677257",
+  "field": "authors",
+  "value": "심채경 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000844186",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788954677257",
+  "field": "contents",
+  "value": "행성과학자 심채경이 연구와 강의, 육아를 오가며 겪은 일상을 쓴 에세이다. 비정규직 연구자의 처지, 학생과 주고받은 편지, 토성 탐사선 카시니의 자료, 관측하기 좋은 날, 달과 화성, 행성에서 빠진 명왕성 이야기가 나온다. 화려한 우주 탐사 소식 뒤에서 천문학자가 실제로 어떤 일을 하는지 보여 준다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261224/summaries.json#9788954677257",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791139725391",
+  "field": "title",
+  "value": "드디어 만나는 천문학 수업",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000403140",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791139725391",
+  "field": "authors",
+  "value": "캐럴린 콜린스 피터슨 지음;이강환 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000403140",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791139725391",
+  "field": "contents",
+  "value": "복잡한 수식 없이 우주의 기본을 익히는 천문학 입문서다. 캐럴린 콜린스 피터슨은 태양과 여덟 행성, 명왕성에서 시작해 항성과 은하, 블랙홀, 암흑 물질, 빅뱅, 외계 생명체로 범위를 넓혀 간다. 행성마다 다른 특징을 짧게 나누어 설명하고 사진과 밤하늘을 관측하는 요령도 실어 처음 배우는 사람이 따라가기 좋다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261224/summaries.json#9791139725391",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788925573939",
+  "field": "title",
+  "value": "블랙홀",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000852151",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788925573939",
+  "field": "authors",
+  "value": "브라이언 콕스,제프 포셔 [공]지음;박병철 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000852151",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788925573939",
+  "field": "contents",
+  "value": "블랙홀이 무엇이고 그 안에서 무슨 일이 일어나는지를 현대 물리학으로 설명하는 책이다. 물리학자 브라이언 콕스와 제프 포셔는 휘어진 시공간과 사건지평선, 회전하는 블랙홀, 호킹 복사, 화이트홀과 웜홀, 홀로그램 우주를 다룬다. 상대성이론과 양자역학, 열역학이 함께 나와 블랙홀을 깊이 알고 싶은 독자에게 맞는다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261224/summaries.json#9788925573939",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788934986980",
+  "field": "title",
+  "value": "우리 우주  : 천문학자의 가이드",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000836448",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788934986980",
+  "field": "authors",
+  "value": "조 던클리 지음;이강환 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000836448",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788934986980",
+  "field": "contents",
+  "value": "우주가 어떻게 움직이고 천문학자는 그것을 어떻게 알아냈는지 원리 중심으로 설명하는 입문 강의다. 천체물리학자 조 던클리는 우주에서 지구의 위치와 별의 일생, 눈에 보이지 않는 물질, 우주의 시작과 앞날을 차례로 다룬다. 천체의 크기와 거리를 익숙한 물건에 빗대고 간단한 그림을 곁들여 이해를 돕는다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261224/summaries.json#9788934986980",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791191311020",
+  "field": "title",
+  "value": "나는 어쩌다 명왕성을 죽였나",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000835619",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791191311020",
+  "field": "authors",
+  "value": "마이크 브라운 지음;지웅배 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000835619",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791191311020",
+  "field": "contents",
+  "value": "명왕성이 2006년에 행성에서 빠지게 된 과정을 그 계기를 만든 천문학자가 직접 쓴 회고록이다. 마이크 브라운은 태양계 끝에서 새로운 천체를 찾던 밤들과 에리스의 발견, 다른 연구진과의 갈등, 사람들의 항의를 들려준다. 하늘을 관측해 천체를 찾아내는 일과 행성을 무엇으로 정의할지에 대한 고민이 담겼다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261224/summaries.json#9791191311020",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791157689200",
+  "field": "title",
+  "value": "90일 밤의 우주",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#CEM000500443",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791157689200",
+  "field": "authors",
+  "value": "김명진 [외]지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#CEM000500443",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791157689200",
+  "field": "contents",
+  "value": "한국천문연구원 천문학자 여덟 명이 우주 이야기를 90일 분량으로 짧게 나누어 쓴 책이다. 김명진을 비롯한 저자들은 은하와 별, 월식, 혜성과 별똥별, 운석, 망원경과 중력파, 외계 행성, 시간 여행, 옛 천문학을 다룬다. 컬러 사진과 함께 하루에 한 편씩 볼 수 있어 잠들기 전에 조금씩 읽기 좋다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261224/summaries.json#9791157689200",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791197681172",
+  "field": "title",
+  "value": "별빛이 우리에게 알려주는 것들",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#CEM000294137",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791197681172",
+  "field": "authors",
+  "value": "노다 사치요 지음 ; 허정숙 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#CEM000294137",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791197681172",
+  "field": "contents",
+  "value": "우주를 처음 접하는 사람에게 밤하늘과 천체를 쉬운 말로 풀어 주는 교양서다. 노다 사치요는 지구의 물과 공기, 달의 차고 기움과 월식, 태양, 별똥별과 소행성, 별의 일생을 이야기한다. 멀리 있는 별빛을 보면 과거를 알게 된다는 점도 설명하며, 우주의 시간 속에서 지금 살아 있는 의미를 생각하게 한다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261224/summaries.json#9791197681172",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791171711772",
+  "field": "title",
+  "value": "은하의 모든 순간 : 처음 은하를 관측한 우리 천문학자의 코스모스",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000350530",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791171711772",
+  "field": "authors",
+  "value": "안홍배 지음",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000350530",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791171711772",
+  "field": "contents",
+  "value": "한국에서 은하 관측 연구를 시작한 천문학자 안홍배가 연구 인생과 현대 우주론의 발전을 함께 들려준다. 소백산과 보현산 천문대, 하와이 마우나케아에서 관측한 경험, 빛을 나누어 천체를 분석하는 분광학, 초신성, 은하 중심의 거대한 블랙홀이 나온다. 관측 결과로 이론을 확인하고 논쟁하던 현장을 볼 수 있다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261224/summaries.json#9791171711772",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788962631814",
+  "field": "title",
+  "value": "천문대의 시간 천문학자의 하늘",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000826024",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788962631814",
+  "field": "authors",
+  "value": "전영범 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000826024",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788962631814",
+  "field": "contents",
+  "value": "보현산천문대에서 일한 천문학자 전영범이 관측 현장과 직접 찍은 천체 사진을 함께 담은 책이다. 천문대의 하루와 날씨, 변광성을 발견하고 자료를 분석하는 과정, 별까지의 거리, 유성우와 혜성 관측을 이야기한다. 계절마다 밤하늘을 보는 방법과 칠레의 망원경을 찾아간 일도 실어 천문학자의 일을 자세히 알 수 있다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261224/summaries.json#9788962631814",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788967355333",
+  "field": "title",
+  "value": "우주의 지도를 그리다 : 천문학자의 은하 여행",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000094903",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788967355333",
+  "field": "authors",
+  "value": "제임스 기치 지음;안진희;홍경탁 [공]옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000094903",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788967355333",
+  "field": "contents",
+  "value": "멀리 있는 은하의 빛에서 무엇을 읽어 낼 수 있는지 관측천문학자의 눈으로 설명한 책이다. 제임스 기치는 우리 은하 밖에 다른 은하가 있다는 사실을 밝힌 역사와 빛을 나누어 살피는 분광학, 거리를 재는 문제를 다룬다. 가스에서 별이 태어나고 은하가 변해 가는 과정, 우주를 흉내 낸 컴퓨터 모형도 소개한다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261224/summaries.json#9788967355333",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788983717160",
+  "field": "title",
+  "value": "별빛 방랑 : 천체 사진가 황인준의 별하늘 사진 일기",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000098727",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788983717160",
+  "field": "authors",
+  "value": "황인준 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000098727",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788983717160",
+  "field": "contents",
+  "value": "천체 사진가 황인준이 별을 찍으러 다닌 여정을 사진과 일기로 엮은 책이다. 일식을 보러 떠난 원정과 남반구의 밤하늘, 사막에서의 관측을 들려주고 태양계 천체와 은하수의 성운, 성단, 외부 은하의 사진을 차례로 보여 준다. 망원경과 적도의, 카메라 정보도 실려 있어 별 사진에 관심 있는 사람이 참고할 수 있다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261224/summaries.json#9788983717160",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788983718266",
+  "field": "title",
+  "value": "(모든 사람을 위한)빅뱅 우주론 강의",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000069017",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788983718266",
+  "field": "authors",
+  "value": "이석영 지음",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000069017",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788983718266",
+  "field": "contents",
+  "value": "우주가 빅뱅에서 시작되었다는 이론을 강의하듯 차근차근 설명한 책이다. 천문학자 이석영은 우주의 크기와 팽창, 탄생 직후 3분과 38만 년, 우주 배경 복사, 암흑 물질과 암흑 에너지, 우주의 앞날을 다룬다. 빅뱅 이론이 풀지 못한 문제와 급팽창 이론도 짚고, 강의 사이에 여러 나라 대학과 연구소 이야기를 넣었다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261224/summaries.json#9788983718266",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788931475685",
+  "field": "title",
+  "value": "지워진 천문학자들",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000852048",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788931475685",
+  "field": "authors",
+  "value": "쇼히니 고스 지음;박성래 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000852048",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788931475685",
+  "field": "contents",
+  "value": "천문학과 물리학에 기여하고도 충분히 알려지지 않은 여성 과학자들의 삶을 소개한다. 물리학자 쇼히니 고스는 별을 분류한 애니 점프 캐넌, 별빛을 연구한 헨리에타 레빗, 방사능을 연구한 마리 퀴리 등을 다룬다. 배울 기회조차 막히던 차별과 그 속에서 이어 간 연구를 우주 탐사와 원자핵 분야까지 넓혀 이야기한다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261224/summaries.json#9788931475685",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791193937990",
+  "field": "title",
+  "value": "처음 만나는 양자의 세계",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000106074",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791193937990",
+  "field": "authors",
+  "value": "채은미 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000106074",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791193937990",
+  "field": "contents",
+  "value": "양자역학을 처음 접하는 사람에게 기본 개념과 쓰임을 비유로 설명하는 책이다. 물리학자 채은미는 입자이면서 파동인 성질, 불확정성 원리, 중첩과 얽힘을 이야기하고 LED와 레이저, 원자시계, GPS 같은 생활 속 기술로 연결한다. 후반부에서는 양자 컴퓨터의 원리와 만드는 방식, 앞으로의 활용을 다룬다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261224/summaries.json#9791193937990",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788983718914",
+  "field": "title",
+  "value": "김상욱의 양자 공부 : 완전히 새로운 현대 물리학 입문",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000824263",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788983718914",
+  "field": "authors",
+  "value": "김상욱 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000824263",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788983718914",
+  "field": "contents",
+  "value": "원자의 세계를 설명하는 양자역학의 핵심 개념과 역사를 다룬 입문서다. 물리학자 김상욱은 중첩과 슈뢰딩거의 고양이, 관측 문제, 불확정성 원리, 얽힘을 차례로 설명한다. 후반부에서는 양자 컴퓨터와 카오스, 다세계 해석, 생명 현상과의 관계로 넓혀 가며 용어 해설과 더 읽을 책도 실었다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261224/summaries.json#9788983718914",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791165348472",
+  "field": "title",
+  "value": "나 없이는 존재하지 않는 세상",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000847767",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791165348472",
+  "field": "authors",
+  "value": "카를로 로벨리 지음;김정훈 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000847767",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791165348472",
+  "field": "contents",
+  "value": "양자론이 말하는 현실이 무엇인지 관계라는 관점에서 풀어 간 책이다. 물리학자 카를로 로벨리는 젊은 하이젠베르크가 헬골란트섬에서 떠올린 생각에서 출발해 중첩과 얽힘, 여러 해석을 살펴본다. 사물은 홀로 있는 실체가 아니라 상호작용 속에서 드러난다고 보며, 나가르주나의 철학과 의식의 문제로도 나아간다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261224/summaries.json#9791165348472",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791173573002",
+  "field": "title",
+  "value": "우리집 강아지에게 양자역학 가르치기",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000854174",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791173573002",
+  "field": "authors",
+  "value": "채드 오젤 지음;이덕환 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000854174",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791173573002",
+  "field": "contents",
+  "value": "물리학자가 반려견과 나누는 대화로 양자역학을 설명하는 입문서다. 채드 오젤은 강아지 에미의 엉뚱한 질문에 답하며 입자와 파동의 이중성, 불확정성 원리, 코펜하겐 해석, 다세계 해석, 얽힘과 터널 효과를 소개한다. 뼈다귀와 과자 같은 비유를 써서 물리에 익숙하지 않은 사람도 개념을 따라갈 수 있게 했다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261224/summaries.json#9791173573002",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791164051403",
+  "field": "title",
+  "value": "퀀텀의 세계",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000838662",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791164051403",
+  "field": "authors",
+  "value": "이순칠 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000838662",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791164051403",
+  "field": "contents",
+  "value": "양자역학의 기초에서 양자컴퓨터까지를 다섯 번의 세미나 형식으로 설명한 책이다. 카이스트에서 강의해 온 이순칠은 입자의 파동성과 중첩, 불확정성, 얽힘을 먼저 다루고 양자컴퓨터의 연산과 장치, 프로그램을 소개한다. 암호 해독과 데이터 검색, 양자통신의 원리도 사칙연산 수준의 계산으로 풀어 간다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261224/summaries.json#9791164051403",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791187525646",
+  "field": "title",
+  "value": "물리학은 처음인데요",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000092605",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791187525646",
+  "field": "authors",
+  "value": "마쓰바라 다카히코 지음;이인호 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000092605",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791187525646",
+  "field": "contents",
+  "value": "수식과 도표를 쓰지 않고 글만으로 물리학의 큰 흐름을 소개하는 입문서다. 마쓰바라 다카히코는 천동설과 지동설, 뉴턴의 역학에서 시작해 원자의 발견, 플랑크와 보어의 양자 연구, 상대성이론까지 이야기한다. 계산보다 우리가 보는 세계가 진짜 모습인지 묻는 데 관심을 두어 물리를 어려워하던 사람도 읽을 수 있다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261224/summaries.json#9791187525646",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791157846313",
+  "field": "title",
+  "value": "양자역학 이야기",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000843238",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791157846313",
+  "field": "authors",
+  "value": "팀 제임스 지음;김주희 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000843238",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791157846313",
+  "field": "contents",
+  "value": "빛의 정체를 둘러싼 논쟁부터 힉스 입자까지 양자역학과 입자물리학의 발전을 유머를 섞어 들려준다. 영국의 과학 교사 팀 제임스는 아인슈타인과 보어, 슈뢰딩거, 파인먼의 이야기와 기이한 실험들을 소개한다. 본문은 수학 공식 대신 손그림과 농담으로 개념을 설명하고, 공식과 연대표는 책 뒤에 따로 실었다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261224/summaries.json#9791157846313",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791173572692",
+  "field": "title",
+  "value": "양자역학의 결정적 순간들",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#CEM000401129",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791173572692",
+  "field": "authors",
+  "value": "박인규 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#CEM000401129",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791173572692",
+  "field": "contents",
+  "value": "양자역학이 만들어진 과정을 중요한 발견과 논쟁의 순서로 풀어낸 책이다. 물리학자 박인규는 플랑크와 보어의 초기 연구에서 슈뢰딩거 방정식, 불확정성, 스핀을 거쳐 아인슈타인과 보어의 대립, 벨의 연구까지 다룬다. 빛이 입자인지 파동인지 묻던 과학자들의 고민을 따라가며 핵심 개념과 양자 컴퓨터를 이해하게 한다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261224/summaries.json#9791173572692",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791167700209",
+  "field": "title",
+  "value": "일기 쓰는 법",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000838928",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791167700209",
+  "field": "authors",
+  "value": "조경국 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000838928",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791167700209",
+  "field": "contents",
+  "value": "일기를 자꾸 그만두는 사람에게 꾸준히 쓰는 마음가짐과 방법을 알려 주는 책이다. 2006년부터 일기를 써 온 조경국은 왜 쓰는지, 무엇을 적을지, 종이와 디지털 가운데 어떤 도구를 고를지, 쓴 일기를 남길지 없앨지를 이야기한다. 직접 쓴 그림일기와 메모, 일기를 쓰는 다른 세 사람의 인터뷰도 실었다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261224/summaries.json#9791167700209",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791160805390",
+  "field": "title",
+  "value": "기록하기로 했습니다 : 잊지 않으려고 시작한 매일의 습관",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000248147",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791160805390",
+  "field": "authors",
+  "value": "김신지 지음",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000248147",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791160805390",
+  "field": "contents",
+  "value": "하루를 기록하고 싶지만 노트 앞쪽만 쓰다 마는 사람에게 22가지 방법을 제안하는 에세이다. 김신지는 일기와 5년 다이어리, 감정 일기, 여행 노트, 월말 결산으로 습관을 만드는 법을 소개한다. 좋은 순간과 계절 사진, 농담, 마음에 남은 문장, 글감을 모으는 법도 알려 주며 직접 해 본 예시와 연습을 함께 싣는다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261224/summaries.json#9791160805390",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791140711970",
+  "field": "title",
+  "value": "기록이라는 세계",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000851203",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791140711970",
+  "field": "authors",
+  "value": "리니 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000851203",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791140711970",
+  "field": "contents",
+  "value": "기록을 어떻게 시작할지 막막한 사람에게 25가지 기록법을 소개하는 책이다. 저자 리니는 짧은 메모와 있는 그대로 쓰는 일기, 사진 기록, 루틴 점검표, 감정 어휘, 여행 기록, 필사, 미래 일기를 어떻게 쓰는지 보여 준다. 기록이 하루를 알아차리고 자신과 다른 사람을 이해하는 일로 이어진다고 말한다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261224/summaries.json#9791140711970",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791187289852",
+  "field": "title",
+  "value": "기록의 쓸모 : 마케터의 영감노트",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000832304",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791187289852",
+  "field": "authors",
+  "value": "이승희 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000832304",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791187289852",
+  "field": "contents",
+  "value": "마케터 이승희가 일하면서 배운 점과 일상의 영감을 어떻게 기록하고 활용했는지 쓴 책이다. 업무 시간에 적는 한 줄, 상사의 피드백과 메일, 사람에게서 받는 스트레스, 책과 대화에서 얻은 생각을 다룬다. 온라인 문서와 노트, 인스타그램, 블로그에 모은 기록을 나누고 자기 일과 연결하는 방식을 보여 준다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261224/summaries.json#9791187289852",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791186536889",
+  "field": "title",
+  "value": "매일 아침 여섯 시, 일기를 씁니다",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000103956",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791186536889",
+  "field": "authors",
+  "value": "박선희 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000103956",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791186536889",
+  "field": "contents",
+  "value": "아침 여섯 시에 일어나 책을 읽고 일기를 쓰며 보낸 십 년을 담은 에세이다. 박선희는 딸과 아내, 엄마라는 역할 속에서 자신이 희미해진다고 느껴 이 시간을 만들었고, 남편과 사별한 뒤에도 쓰고 걸으며 버텼다고 말한다. 나이 듦과 불안, 쓸쓸함, 가족, 길에서 만난 사소한 장면에서 느낀 마음을 적었다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261224/summaries.json#9791186536889",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791192312965",
+  "field": "title",
+  "value": "(감정에 끌려다니는 당신을 멈추게 할) 감정 일기의 힘",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000849688",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791192312965",
+  "field": "authors",
+  "value": "정윤주 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000849688",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791192312965",
+  "field": "contents",
+  "value": "화나 불안에 휘둘려 후회하는 사람에게 감정 일기 쓰는 방법을 안내하는 책이다. 정윤주는 우울과 공황을 겪은 경험을 바탕으로 감정 뒤에 있는 욕구를 알아차리는 연습을 제안한다. 기초와 심화 단계의 작성법, 행동 계획 세우기를 설명하고 사랑과 미움, 화, 짜증 같은 감정을 주차별로 써 보게 한다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261224/summaries.json#9791192312965",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791130697529",
+  "field": "title",
+  "value": "거인의 노트",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000844333",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791130697529",
+  "field": "authors",
+  "value": "김익한 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000844333",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791130697529",
+  "field": "contents",
+  "value": "기록학자 김익한이 공부와 일, 독서, 대화, 일상에서 기록을 활용하는 방법을 정리한 책이다. 많이 받아 적기보다 핵심을 골라 자기 말로 요약하고 분류하는 연습을 제안한다. 생각하는 힘을 기르는 훈련, 책을 자기 것으로 만드는 법, 하기 싫은 이유와 진짜 바라는 일을 적어 보는 방법도 다룬다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261224/summaries.json#9791130697529",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791186602515",
+  "field": "title",
+  "value": "아무튼, 메모",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000832237",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791186602515",
+  "field": "authors",
+  "value": "정혜윤 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000832237",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791186602515",
+  "field": "contents",
+  "value": "라디오 피디 정혜윤이 메모를 하지 않던 사람에서 메모를 믿는 사람으로 바뀐 과정을 쓴 에세이다. 자신이 초라하게 느껴지던 때 달라지기로 마음먹고 문장을 옮겨 적기 시작한 일, 메모를 믿는 열 가지 이유, 직접 쓴 메모에서 자란 이야기를 담았다. 사소해 보이는 기록이 꿈과 삶의 태도에 어떻게 이어지는지 들려준다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261224/summaries.json#9791186602515",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788937419416",
+  "field": "title",
+  "value": "일기시대  : 문보영 에세이",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000835825",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788937419416",
+  "field": "authors",
+  "value": "문보영 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000835825",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788937419416",
+  "field": "contents",
+  "value": "시인 문보영이 일기에 대한 애정과 일기에서 문학이 자라나는 과정을 쓴 에세이다. 자기 방과 도서관에서 보낸 시간, 시를 배우던 시절과 동아리, 꿈, 시 쓰는 방식이 엉뚱한 상상과 함께 이어진다. 손으로 쓴 일기를 독자에게 우편으로 보내 온 작가답게 일기를 시나 소설의 재료이자 그 자체로 좋은 글로 바라본다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261224/summaries.json#9788937419416",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791190786799",
+  "field": "title",
+  "value": "일기를 에세이로 바꾸는 법 : 끼적임이 울림이 되는 한 끗 차이",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000832480",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791190786799",
+  "field": "authors",
+  "value": "이유미 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000832480",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791190786799",
+  "field": "contents",
+  "value": "혼자 쓰던 일기를 다른 사람이 읽는 에세이로 바꾸고 싶은 사람을 위한 글쓰기 안내서다. 카피라이터 출신 이유미는 두 글의 같은 점과 다른 점, 일기를 쓰는 때와 일기장을 두는 자리, 글감을 구체적으로 적는 법을 설명한다. 읽는 사람을 배려한 세부 묘사가 공감을 만든다고 보고 자신의 일기 습관도 예로 든다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261224/summaries.json#9791190786799",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788926886595",
+  "field": "title",
+  "value": "매일 같이 밥 먹는 동네 : 마을과 사람을 살린 마을자치 이야기",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000316837",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788926886595",
+  "field": "authors",
+  "value": "남재걸,조재준 [공]지음",
+  "provider": "CHUNGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-24",
+  "source_ref": "https://www.data.go.kr/data/15119625/fileData.do#CNL000316837",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788926886595",
+  "field": "contents",
+  "value": "농촌의 하남 마을이 양떡메 마을로 바뀌어 간 과정을 기록한 책이다. 남재걸과 조재준은 첫 여성 이장과 주민들이 양파 대란을 계기로 마을 기업을 꾸리고, 서로 나누며 함께 식사하는 공동체를 만든 일을 들려준다. 주민 참여와 투명한 운영을 성공의 이유로 꼽고 마을자치의 의미도 설명한다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261224/summaries.json#9788926886595",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788936485917",
+  "field": "title",
+  "value": "사건으로 보는 시민운동사  : 현대사의 물줄기를 바꾼 한국시민운동 20장면",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000074509",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788936485917",
+  "field": "authors",
+  "value": "차병직 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000074509",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788936485917",
+  "field": "contents",
+  "value": "한국 시민운동이 사회를 바꾼 과정을 20개의 사건으로 돌아보는 책이다. 참여연대에서 활동한 변호사 차병직은 법조 비리 고발과 소액주주운동, 국민기초생활보장법 제정, 낙천·낙선운동, 1인 시위, 서울광장 조례 개정 등을 다룬다. 시민들이 낸 생각이 제도로 이어진 사례와 운동 안에서 벌어진 고민을 함께 보여 준다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261224/summaries.json#9788936485917",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791185823027",
+  "field": "title",
+  "value": "춤추는 마을 만들기  : 동피랑 벽화마을에서 시작된 작은 기적",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000076727",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791185823027",
+  "field": "authors",
+  "value": "윤미숙 글",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000076727",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791185823027",
+  "field": "contents",
+  "value": "재개발로 사라질 뻔한 통영 동피랑이 벽화마을로 바뀐 과정을 마을 활동가 윤미숙이 직접 쓴 책이다. 실수가 많았던 첫 벽화 행사와 주민 사이의 갈등, 마을협동조합을 만든 일을 솔직하게 들려준다. 에너지 자립을 시도한 섬 연대도와 옛 도심 강구안 골목의 사례도 담아 주민과 함께 지역을 바꾸는 어려움을 보여 준다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261224/summaries.json#9791185823027",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788997889358",
+  "field": "title",
+  "value": "밀양을 살다  : 밀양이 전하는 열다섯 편의 아리랑",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000068712",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788997889358",
+  "field": "authors",
+  "value": "밀양구술프로젝트 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000068712",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788997889358",
+  "field": "contents",
+  "value": "밀양에서 고압 송전탑 건설에 반대한 주민들의 삶을 말 그대로 옮긴 구술 기록이다. 밀양구술프로젝트 참여자들이 고령의 농민과 부부 등을 만나 살아온 이야기와 땅에 대한 마음, 농성과 경찰과의 충돌, 이웃을 잃은 아픔을 들었다. 거대한 사업에 맞선 사람들이 왜 물러서지 않았는지 주민의 처지에서 전한다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261224/summaries.json#9788997889358",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791195572526",
+  "field": "title",
+  "value": "동네도서관이 세상을 바꾼다",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000083357",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791195572526",
+  "field": "authors",
+  "value": "이소이 요시미쓰 지 음;홍성민 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000083357",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791195572526",
+  "field": "contents",
+  "value": "오사카의 작은 사무실에서 시작한 동네도서관이 일본 곳곳으로 퍼진 과정을 쓴 책이다. 이 운동을 연 이소이 요시미쓰는 집을 도서관으로 바꾼 남편, 환자를 위해 병원에 책을 들인 의사, 지진 피해 지역에 만든 숲도서관 등을 소개한다. 책보다 사람의 만남에 초점을 두고 누구나 작게 시작할 수 있다고 말한다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261224/summaries.json#9791195572526",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788997780075",
+  "field": "title",
+  "value": "마을의 귀환 : 대안적인 삶을 꿈꾸는 도시공동체 현장에 가다",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#CEM000263883",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788997780075",
+  "field": "authors",
+  "value": "오마이뉴스 특별취재팀 지음",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#CEM000263883",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788997780075",
+  "field": "contents",
+  "value": "도시에서 이웃과 함께 살 방법을 찾은 마을공동체를 서울과 영국에서 취재한 르포다. 오마이뉴스 특별취재팀은 삼각산재미난마을과 성미산마을, 에너지 자립을 꾀하는 성대골마을, 뉴타운을 대신할 길을 찾은 산새마을, 아파트와 시장의 공동체를 찾아간다. 주민이 느낀 보람뿐 아니라 고민도 함께 전한다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261224/summaries.json#9788997780075",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791173741524",
+  "field": "title",
+  "value": "우리는 무엇을 타고나는가",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000403291",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791173741524",
+  "field": "authors",
+  "value": "케빈 J. 미첼 지음;이현숙 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000403291",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791173741524",
+  "field": "contents",
+  "value": "사람의 성격과 지능이 유전자와 환경 가운데 무엇에서 비롯되는지 뇌 발달을 중심으로 설명한다. 케빈 J. 미첼은 유전 연구의 방법과 유전력의 뜻, 뇌가 만들어질 때 생기는 우연한 차이, 경험의 영향을 살펴본다. 지각과 성별, 신경 발달 질환도 다루며 특정 성질을 정하는 유전자 하나가 따로 있다는 생각을 바로잡는다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261224/summaries.json#9791173741524",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791192465111",
+  "field": "title",
+  "value": "경험은 어떻게 유전자에 새겨지는가",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000846952",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791192465111",
+  "field": "authors",
+  "value": "데이비드 무어 지음 ; 정지인 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000846952",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791192465111",
+  "field": "contents",
+  "value": "경험과 환경이 유전자가 작동하는 방식을 어떻게 바꾸는지 다루는 후성유전학 입문서다. 심리학 교수 데이비드 무어는 DNA의 기본부터 양육과 영양, 기억이 몸과 행동에 남기는 흔적, 그 영향이 다음 세대로 이어지는지에 관한 연구를 설명한다. 자세한 내용은 심층 탐구 장으로 나누었고 지나친 기대와 오해도 경계한다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261224/summaries.json#9791192465111",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788962632477",
+  "field": "title",
+  "value": "유전자 로또",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000844229",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788962632477",
+  "field": "authors",
+  "value": "캐스린 페이지 하든 지음;이동근 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000844229",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9788962632477",
+  "field": "contents",
+  "value": "타고난 유전적 차이가 학력이나 소득의 차이와 어떻게 연결되는지, 그 사실을 평등을 위해 어떻게 써야 하는지 묻는 책이다. 캐스린 페이지 하든은 유전자를 우연히 뽑힌 복권에 빗대어 연구 결과를 설명한다. 우생학에 반대하면서, 유전의 운을 무시하지 않아야 더 공정한 정책을 만들 수 있다고 주장한다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261224/summaries.json#9788962632477",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791189199210",
+  "field": "title",
+  "value": "유전자는 우리를 어디까지 결정할 수 있나",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000094863",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791189199210",
+  "field": "authors",
+  "value": "스티븐 하이네 지음;이가영 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000094863",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791189199210",
+  "field": "contents",
+  "value": "유전자가 우리의 운명을 정한다고 믿기 쉬운 이유를 문화심리학자의 눈으로 설명한 책이다. 스티븐 하이네는 우울증 유전자나 범죄 유전자라는 말이 왜 오해를 낳는지 짚고 유전자 검사와 질병, 성별과 성 지향성, 인종, 우생학을 다룬다. 유전 정보를 과장 없이 받아들이려면 어떤 태도가 필요한지도 살펴본다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261224/summaries.json#9791189199210",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791135492402",
+  "field": "title",
+  "value": "나를 나답게 만드는 것들",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000103305",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791135492402",
+  "field": "authors",
+  "value": "빌 설리번 지음 ; 김성훈 옮김",
+  "provider": "SEONGNAM_HOLDINGS_BIB",
+  "policy_version": "2026-11-28",
+  "source_ref": "https://www.data.go.kr/data/3071094/fileData.do#PEM000103305",
+  "checked_on": "2026-12-24"
+ },
+ {
+  "isbn": "9791135492402",
+  "field": "contents",
+  "value": "취향과 식욕, 중독, 기분, 사랑, 신념처럼 나를 이루는 것들이 어디에서 오는지 과학으로 살펴보는 책이다. 의대 교수 빌 설리번은 유전자와 후성유전, 몸속 미생물, 뇌 연구를 바탕으로 좋아하는 음식이 다른 까닭이나 살인 유전자가 있는지 같은 질문을 다룬다. 조상의 경험이 후손에게 미치는 영향도 소개한다.\n\n출처: 책 소개는 Read On Me가 서점·출판사 공개 정보로 사실을 확인해 새로 쓴 글.",
+  "provider": "READ_ON_ME_EDITORIAL",
+  "policy_version": "2026-11-20",
+  "source_ref": "repo:BookAppAI/evaluation/topic-gaps-20261224/summaries.json#9791135492402",
+  "checked_on": "2026-12-24"
+ }
+]
