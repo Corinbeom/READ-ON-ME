@@ -9,6 +9,7 @@ import java.time.Duration;
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
 import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -29,6 +30,9 @@ final class OperationsAlerts {
     static final int FEEDBACK_WAIT_DAYS = 2;
     // The scheduler retries every 3 hours, so a ranking still behind after a day has failed about 8 times.
     static final int RANKING_GRACE_HOURS = 24;
+    // Checks run every 3 hours, so one busy moment at the provider raises nothing.
+    static final int MODEL_FAILURES = 2;
+    private static final DateTimeFormatter SINCE = DateTimeFormatter.ofPattern("M/d H:mm");
 
     private OperationsAlerts() {}
 
@@ -39,10 +43,10 @@ final class OperationsAlerts {
         }
     }
 
-    /** Last 24 hours of Galpi jobs, today's Naru usage (null when Redis could not be read), waiting feedback, the newest complete cohort and the age groups whose popular ranking missed its weekly refresh. */
+    /** Last 24 hours of Galpi jobs, today's Naru usage (null when Redis could not be read), waiting feedback, the newest complete cohort, the age groups whose popular ranking missed its weekly refresh and the running failure of the first-choice ranking model (null when it answers). */
     record Signals(long completedJobs, long errors, Long p95Ms, Long naruCalls, long naruLimit,
                    long newFeedback, OffsetDateTime oldestNewFeedbackAt, Cohort latestCompleteCohort,
-                   List<Integer> staleRankings) {}
+                   List<Integer> staleRankings, RankingModelCheck.Failure rankingModel) {}
 
     static List<Alert> evaluate(Signals s, ZonedDateTime now) {
         List<Alert> alerts = new ArrayList<>();
@@ -81,6 +85,12 @@ final class OperationsAlerts {
             alerts.add(new Alert("popular-ranking", "warning", "인기 도서 순위 " + s.staleRankings().size() + "개가 갱신되지 않았어요",
                     groups + " · 갱신일이 하루 넘게 지났고 3시간마다 다시 시도하고 있어요"));
         }
+        RankingModelCheck.Failure model = s.rankingModel();
+        if (model != null && (model.rejected() || model.count() >= MODEL_FAILURES)) {
+            alerts.add(new Alert("ranking-model", "warning", "갈피 1순위 추천 모델(Sonnet)이 멈췄어요",
+                    modelProblem(model.reason()) + " · " + SINCE.format(model.since().atZone(OperationsInsights.SEOUL))
+                            + "부터 · 예비 모델이 대신 추천해요"));
+        }
         Cohort cohort = s.latestCompleteCohort();
         if (cohort != null && cohort.signups() >= MIN_COHORT_SIGNUPS) {
             String week = weekLabel(cohort.weekStart()) + " 가입 " + cohort.signups() + "명";
@@ -95,6 +105,17 @@ final class OperationsAlerts {
         }
         alerts.sort(Comparator.comparing((Alert alert) -> !alert.critical()));
         return alerts;
+    }
+
+    private static String modelProblem(String reason) {
+        return switch (reason) {
+            case "NOT_CONFIGURED" -> "AI 서버에 API 키가 없어요";
+            case "HTTP_401", "HTTP_403" -> "API 키가 만료됐거나 막혔어요 (" + reason.replace('_', ' ') + ")";
+            case "HTTP_400", "HTTP_402" -> "요청이 거절됐어요. 크레딧 잔액부터 확인해주세요 (" + reason.replace('_', ' ') + ")";
+            case "HTTP_429" -> "사용 한도에 걸렸어요 (HTTP 429)";
+            case "TIMEOUT", "REQUEST_ERROR" -> "응답이 없거나 연결되지 않아요";
+            default -> "모델이 오류로 답해요 (" + reason.replace('_', ' ') + ")";
+        };
     }
 
     static Cohort latestComplete(List<Cohort> cohorts) {
